@@ -1,0 +1,80 @@
+@{ ViewData["Title"] = "About us"; }
+<link rel="stylesheet" href="/css/jobmatch-about-55.css" asp-append-version="true" />
+<section class="page-container info-page about55">
+    <section class="jm-about-hero">
+        <div class="jm-about-campus">
+            <img src="/images/jobmatch/current/campus.jpg" alt="World Citi Colleges Quezon City campus" fetchpriority="high">
+            <div class="jm-about-campus-copy"><span>WORLD CITI COLLEGES</span><strong>Where education meets opportunity.</strong><p>Quezon City Campus</p></div>
+        </div>
+        <div class="jm-about-intro">
+            <p class="eyebrow">Our purpose · WCC career community</p>
+            <h1>About WCC JobMatchAI</h1>
+            <p class="jm-about-lead">Your education. Your skills. Your next chapter.</p>
+            <p>We connect WCC students and alumni with career opportunities across academic programs, from supervised OJT and part-time work to graduate careers. Employers can reach candidates through a structured recruitment process.</p>
+            <div class="page-actions"><a class="button" href="/jobs">Explore careers</a><a class="button outline" href="/getting-started">Getting started</a></div>
+            <div class="jm-about-guide"><div data-registration-mood="happy">@await Html.PartialAsync("_Robot")</div><div><strong>Meet Jay-Jay</strong><p>Your AI career companion for skills, applications and interview preparation.</p><a href="/assistant">Ask Jay-Jay →</a></div></div>
+        </div>
+    </section>
+    <section class="jm-about-paths" aria-label="Who we serve">
+        <p class="eyebrow">One community · many career paths</p><h2>Built for every stage of your career</h2>
+        <div class="jm-about-grid">
+            <article class="card"><span class="info-icon">@await Html.PartialAsync("_Icon", "graduation")</span><h3>Students</h3><p>Build your profile, discover OJT and part-time roles, and prepare for your first job.</p><a href="/jobs?type=Internship">Explore internships →</a></article>
+            <article class="card"><span class="info-icon">@await Html.PartialAsync("_Icon", "certificate")</span><h3>Alumni</h3><p>Explore career growth and opportunities that align with your skills and experience.</p><a href="/jobs">Explore careers →</a></article>
+            <article class="card"><span class="info-icon">@await Html.PartialAsync("_Icon", "briefcase")</span><h3>Employers</h3><p>Build a company profile and submit vacancies for Placement Office review.</p><a href="/employers">Employer directory →</a></article>
+        </div>
+    </section>
+    <section class="jm-about-process card"><p class="eyebrow">How it works</p><h2>From profile to opportunity</h2><div class="jm-about-grid">
+        <article><span>01</span><h3>Build your profile</h3><p>Add your program, skills and experience. Review information extracted from your resume.</p></article>
+        <article><span>02</span><h3>Discover matches</h3><p>Compare vacancies using relevant skills, qualifications and job requirements. Matching is guidance, not a hiring decision.</p></article>
+        <article><span>03</span><h3>Apply with confidence</h3><p>Review employer information, apply and follow your application status. External listings are not WCC-verified.</p></article>
+    </div></section>
+
+    <section class="a55-values" aria-labelledby="a55-values-title">
+        <header class="a55-section-head"><div><p class="eyebrow">WCC · OUR FOUNDATION</p><h2 id="a55-values-title">Built on purpose and trust.</h2><p>Our commitment to the WCC career community.</p></div></header>
+        <div class="info-grid">
+        <section class="card guide-section info-card">
+            <span class="info-icon">@await Html.PartialAsync("_Icon", "eye")</span>
+            <span class="a55-index" aria-hidden="true">01</span><h3>Vision</h3>
+            <p>Every WCC student and graduate can see which opportunities fit them, and why.</p>
+        </section>
+        <section class="card guide-section info-card">
+            <span class="info-icon">@await Html.PartialAsync("_Icon", "target")</span>
+            <span class="a55-index" aria-hidden="true">02</span><h3>Mission</h3>
+            <p>Match candidates to vacancies on clear criteria (skills, program, certifications and experience) and show the reasons behind every score.</p>
+        </section>
+        <section class="card guide-section info-card">
+            <span class="info-icon">@await Html.PartialAsync("_Icon", "certificate")</span>
+            <span class="a55-index" aria-hidden="true">03</span><h3>Privacy first</h3>
+            <p>Resume contact details are masked before extracted text is saved. Original files are encrypted; access is controlled by account permissions.</p>
+        </section>
+        <section class="card guide-section info-card">
+            <span class="info-icon">@await Html.PartialAsync("_Icon", "team")</span>
+            <span class="a55-index" aria-hidden="true">04</span><h3>Our team</h3>
+            <p>Developed as a BSIT capstone project for the WCC community.</p>
+        </section>
+    </div>
+
+    </section>
+
+    <section class="card guide-section info-location" id="campus-location" aria-labelledby="location-title">
+        <div class="a55-location-copy">
+            <p class="eyebrow">WCC · VISIT & CONNECT</p>
+            <h2 id="location-title">WCC Quezon City campus</h2>
+            <p>960 Aurora Boulevard, Quezon City, Metro Manila</p>
+            <p class="a55-location-note">Explore our campus location and open your preferred map for directions.</p>
+            <div class="page-actions">
+                <a class="button outline" href="https://www.openstreetmap.org/way/120115733" target="_blank" rel="noopener noreferrer">Open campus map ↗</a>
+                <a class="button outline" href="https://www.google.com/maps/search/?api=1&amp;query=World%20Citi%20Colleges%20960%20Aurora%20Boulevard%20Quezon%20City" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
+            </div>
+        </div>
+        <div class="a55-map"><div class="a55-map-head"><strong>Campus location</strong><span>Quezon City</span></div>
+        <iframe title="Map: World Citi Colleges, Quezon City"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=121.0592%2C14.6242%2C121.0672%2C14.6302&amp;layer=mapnik&amp;marker=14.62723%2C121.06324"
+                loading="lazy" referrerpolicy="no-referrer"></iframe>
+        </div>
+    </section>
+    <section class="a55-help jm54-banner" aria-labelledby="a55-help-title">
+        <div class="jm54-copy"><div><p class="eyebrow">YOUR WCC CAREER COMPANION</p><h2 class="jm54-title" id="a55-help-title">Your next chapter <span>starts here.</span></h2><p>Need help exploring opportunities or using JobMatchAI? Jay-Jay can guide you through your next career step.</p><div class="page-actions"><a class="button" href="/assistant">Ask Jay-Jay →</a><a class="button outline" href="/getting-started">Getting started</a></div></div></div>
+        <div class="jm54-art" aria-hidden="true"><div class="jm54-robot"><partial name="_CareerGuideMascot" model='"workspace"' /></div><div class="jm54-greeting"><strong>Hi, I’m Jay-Jay!</strong><p>Let’s explore your future together.</p></div></div>
+    </section>
+</section>

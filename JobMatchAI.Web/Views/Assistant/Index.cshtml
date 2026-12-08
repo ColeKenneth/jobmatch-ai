@@ -1,0 +1,201 @@
+@model AssistantModel
+
+<div class="skills30 jay33 jay44">
+    <div
+        class="assistant-workspace" id="jay33-chat"
+        data-assistant
+        data-consent="@(Model.Consent ? "true" : "false")"
+        data-send-url="/portal/assistant"
+        data-clear-url="/portal/assistant/clear"
+    >
+        <aside class="assistant-guide" id="jay44-tools">
+            <details
+                class="assistant-ideas"
+                data-assistant-ideas
+                open
+            >
+                <summary>Ideas &amp; quick help <span aria-hidden="true">⌄</span>
+</summary>
+                <div class="jay38-toolhead"><div class="jay38-toolicon">@await Html.PartialAsync("_Icon", "briefcase")</div><div><small>YOUR CAREER COMPANION</small><h2>Career toolkit</h2></div></div>
+                <p>Explore your skills, prepare for interviews, or find your way around JobMatch.</p>
+                <div class="assistant-prompts">
+                    <a href="/portal/contact-placement">Contact Placement Office ↗</a>
+                    <a href="/getting-started#apply-guide">How do I apply? Read the guide</a>
+                    <button
+                        type="button"
+                        data-prompt="I'd like help understanding a topic. Ask me what I want to learn about."
+                        disabled="@(!Model.Configured)"
+                    ><i class="jay38-prompt-icon" aria-hidden="true">✦</i><span class="jay38-prompt-label">Ask a general question</span> <span aria-hidden="true">↗</span>
+</button>
+                    <button
+                        type="button"
+                        data-prompt="Help me make a checklist to prepare for applying to an entry-level job. I will follow the employer's application instructions."
+                        disabled="@(!Model.Configured)"
+                    ><i class="jay38-prompt-icon" aria-hidden="true">▤</i><span class="jay38-prompt-label">Prepare to apply</span> <span aria-hidden="true">↗</span>
+</button>
+                    <button
+                        type="button"
+                        data-prompt="Help me prepare a short introduction for an entry-level interview."
+                        disabled="@(!Model.Configured)"
+                    ><i class="jay38-prompt-icon" aria-hidden="true">◉</i><span class="jay38-prompt-label">Prepare for an interview</span> <span aria-hidden="true">↗</span>
+</button>
+                    <button
+                        type="button"
+                        data-prompt="How can I describe a school project on my resume honestly and clearly?"
+                        disabled="@(!Model.Configured)"
+                    ><i class="jay38-prompt-icon" aria-hidden="true">▧</i><span class="jay38-prompt-label">Improve my resume</span> <span aria-hidden="true">↗</span>
+</button>
+                    <button
+                        type="button"
+                        data-prompt="How is my job match score calculated, and how can I raise it?"
+                        disabled="@(!Model.Configured)"
+                    ><i class="jay38-prompt-icon" aria-hidden="true">◎</i><span class="jay38-prompt-label">Understand matching scores</span> <span aria-hidden="true">↗</span>
+</button>
+                    <button
+                        type="button"
+                        data-prompt="Which JobMatch pages can I use with my account?"
+                        disabled="@(!Model.Configured)"
+                    ><i class="jay38-prompt-icon" aria-hidden="true">⌁</i><span class="jay38-prompt-label">Find my way around</span> <span aria-hidden="true">↗</span>
+</button>
+                </div>
+                <div class="assistant-note">
+<strong>You stay in control.</strong>
+                    <p>I can offer guidance, but I cannot edit your profile, apply for jobs, or make hiring decisions.
+                    </p>
+                </div>
+            </details>
+        </aside>
+
+        <section
+            class="assistant-conversation"
+            aria-labelledby="assistant-chat-title"
+        >
+            <header class="assistant-chat-header">
+                <div class="jay38-avatar" aria-hidden="true">@await Html.PartialAsync("_Robot")</div>
+                <div class="jay38-name">
+                    <h2 id="assistant-chat-title">Jay-Jay <small>AI</small></h2><p class="jay38-subtitle">Your WCC career companion</p>
+                    <span data-connection>@(Model.Configured ? "Gemini configured" : "Setup needed")</span>
+                </div>
+                <button type="button" class="jay44-tool-toggle" aria-expanded="false" aria-controls="jay44-tools">Toolkit</button>
+                <span class="jay38-header-label">CAREER GUIDANCE</span>
+            </header>
+
+            <div
+                class="assistant-messages"
+                data-messages
+                role="log"
+                aria-label="Conversation"
+                aria-live="polite"
+                aria-relevant="additions text"
+                tabindex="0"
+            >
+                <div
+                    class="assistant-welcome"
+                    data-welcome
+                    hidden="@(Model.Messages.Count > 0)"
+                >
+                    <div class="jm16-chat-art"><partial name="_CareerGuideMascot" model='"assistant"' /></div>
+                    <h3>Hi, I’m Jay-Jay!</h3><p>What would you like to achieve today?</p>
+                    <p>Ask in English, Tagalog, or Taglish.<br>We can take it one step at a time.</p>
+                </div>
+                @foreach(var message in Model.Messages) {
+                    <article class="assistant-message assistant-message--@message.Role">
+<strong>@(message.Role == "user" ? "You" : "Jay-Jay")</strong>
+<p>@message.Text</p>@if(message.Role == "model") { <button class="assistant-copy" type="button" data-copy-reply hidden>Copy reply</button> }</article>
+                }
+            </div>
+            <div
+                class="assistant-status"
+                data-status
+                role="status"
+            >@(Model.Configured ? "" : "Gemini setup is needed. Ask your administrator to configure the API key and model.")
+            </div>
+            <button
+                class="assistant-retry"
+                type="button"
+                data-retry
+                hidden
+            >Retry message</button>
+
+            <form
+                class="assistant-composer"
+                action="/portal/assistant"
+                method="POST"
+                data-chat-form
+                novalidate
+            >
+                @Html.AntiForgeryToken()
+                <button
+                    type="button"
+                    class="assistant-latest"
+                    data-latest-reply
+                    hidden
+                >Latest reply ↓</button>
+                <div
+                    class="composer-companion"
+                    data-cat-stage
+                    data-chat-cat
+                    data-mood="idle"
+                >
+                    <div
+                        class="cat-walkway"
+                        aria-hidden="true"
+                    >
+                        <div class="cat-traveler">@await Html.PartialAsync("_Robot")</div>
+                    </div>
+                    <div class="cat-encouragement">
+<strong data-cat-phrase>Ready to help with your next career step.</strong>
+<span>Your little career companion.</span>
+</div>
+                </div>
+                <label
+                    class="assistant-input-label"
+                    for="assistant-message"
+                >Your message</label>
+                <div class="assistant-input-row">
+                    <textarea
+                        id="assistant-message"
+                        name="message"
+                        rows="1"
+                        maxlength="2000"
+                        required
+                        placeholder="Ask about your next career step…"
+                        aria-describedby="assistant-privacy assistant-counter assistant-keyboard-hint"
+                        enterkeyhint="send"
+                        disabled="@(!Model.Configured)"
+                    ></textarea>
+                    <button
+                        class="button"
+                        type="submit"
+                        data-send
+                        disabled
+                    >Send <span aria-hidden="true">↑</span>
+</button>
+                </div>
+                <p class="jay45-privacy" id="assistant-privacy">Powered by Google Gemini · Messages and recent chat history are sent to Google. <a href="/privacy">Privacy</a> · Avoid personal details.</p>
+                <div class="assistant-composer-actions">
+                    <div class="assistant-send-hint">
+<span
+                            id="assistant-counter"
+                            data-counter
+                        >0 / 2,000</span>
+</div>
+
+                </div>
+                <p
+                    class="assistant-keyboard-hint"
+                    id="assistant-keyboard-hint"
+                >Enter to send · Shift + Enter for a new line · AI can make mistakes.</p>
+                <noscript>
+                    <p>Enable JavaScript to use AI chat. You can still contact the Placement Office using the support form.</p>
+                </noscript>
+            </form>
+        </section>
+    </div>
+</div>
+    <script
+        type="module"
+        src="/js/jobmatch-assistant.js?v=45"
+    >
+</script>
+

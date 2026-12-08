@@ -1,0 +1,5 @@
+@model List<AuditRow>
+<div class="jm-staff-next">
+<section class="workflow-hero jm-staff-hero jm54-banner"><div class="jm54-copy"><div><p class="eyebrow">Placement office</p><h1>Recent activity</h1><p>The latest 50 recorded account and recruitment events.</p></div><a class="button outline" href="/staff">Staff workspace</a></div><div class="jm54-art" aria-hidden="true"><div class="jm54-robot"><partial name="_CareerGuideMascot" model='"workspace"' /></div><div class="jm54-greeting"><strong>Hi, I’m Jay-Jay!</strong><p>I’m here to help you take your next step.</p></div></div></section><section class="card guide-section jm-staff-list" data-staff-list><label>Search activity<input type="search" data-staff-search placeholder="Action or target"></label><p data-staff-empty hidden role="status">No activity matches your search.</p>@if(!Model.Any()){<p>No recent activity recorded yet.</p>}@foreach(var row in Model){<article class="workflow-review-row" data-staff-row><div><h3>@row.Action</h3><p>@row.Target</p></div><time>@row.CreatedAt.ToString("dd MMM yyyy · HH:mm") UTC</time></article>}</section>
+
+</div>

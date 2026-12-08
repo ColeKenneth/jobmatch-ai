@@ -1,0 +1,26 @@
+@model JobPostingDto
+<fieldset>
+    <legend>Pay, benefits and eligibility</legend>
+    <label>Salary period
+        <select name="SalaryPeriod">
+            <option value="">Unspecified</option>
+            @foreach (var period in new[] { "Monthly", "Hourly", "Daily", "Annual", "Per project" })
+            {
+                <option value="@period" selected="@(Model.SalaryPeriod == period)">@period</option>
+            }
+        </select>
+    </label>
+    <label>Benefits<textarea name="Benefits" rows="3" maxlength="1000">@Model.Benefits</textarea></label>
+    <label>Health insurance or HMO<textarea name="HealthInsurance" rows="2" maxlength="500">@Model.HealthInsurance</textarea></label>
+    <label>Life insurance<textarea name="LifeInsurance" rows="2" maxlength="500">@Model.LifeInsurance</textarea></label>
+    <label>Curriculum eligibility
+        <select name="CurriculumEligibility">
+            <option value="">Unspecified</option>
+            @foreach (var option in new[] { "Both", "Old curriculum", "New curriculum", "Not applicable" })
+            {
+                <option value="@option" selected="@(Model.CurriculumEligibility == option)">@(option == "Both" ? "Old and new curricula" : option)</option>
+            }
+        </select>
+    </label>
+    <label>Curriculum or equivalent qualifications<textarea name="CurriculumNotes" rows="2" maxlength="500">@Model.CurriculumNotes</textarea></label>
+</fieldset>

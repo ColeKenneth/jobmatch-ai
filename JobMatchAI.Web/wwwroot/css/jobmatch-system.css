@@ -1,0 +1,2210 @@
+/*
+  JobMatch design system layer. Loaded last so every page shares one set of rules.
+  References: WCAG 2.2 (contrast 4.5:1 text / 3:1 UI, visible focus, 24px minimum targets),
+  Apple HIG and Material touch targets (44-48px), 16px form text (prevents iOS zoom), 8px spacing scale.
+*/
+:root {
+    --ds-primary: #0b3a6f;
+    --ds-primary-hover: #082d57;
+    --ds-primary-soft: #e8f0fa;
+    --ds-accent: #c99a2e;
+    --ds-text: #17212f;
+    --ds-text-muted: #485a72;      /* 7.0:1 on white */
+    --ds-text-subtle: #5d6e85;     /* 5.3:1 on white */
+    --ds-border: #d5dde8;
+    --ds-border-field: #8495ad;    /* 3.1:1 on white, meets non-text contrast */
+    --ds-surface: #ffffff;
+    --ds-canvas: #eef2f7;
+    --ds-success: #1f6b4f;
+    --ds-success-soft: #eaf6f0;
+    --ds-danger: #a63d2f;
+    --ds-danger-soft: #fdf0ed;
+    --ds-focus: #1f6fd1;
+    --ds-radius-sm: 8px;
+    --ds-radius: 12px;
+    --ds-radius-lg: 16px;
+    --ds-space-1: 4px;
+    --ds-space-2: 8px;
+    --ds-space-3: 12px;
+    --ds-space-4: 16px;
+    --ds-space-5: 24px;
+    --ds-space-6: 32px;
+    --ds-space-7: 48px;
+    --ds-shadow: 0 1px 2px #0f23400d, 0 4px 16px #0f23400a;
+    --ds-sidebar: 248px;
+}
+
+/* ---------- Base ---------- */
+body.stitch-ui {
+    color: var(--ds-text);
+    -webkit-font-smoothing: antialiased;
+}
+body.stitch-ui.portal-page {
+    background: var(--ds-canvas);
+}
+body.stitch-ui :focus-visible {
+    outline: 3px solid var(--ds-focus);
+    outline-offset: 2px;
+}
+body.stitch-ui .skip-link:focus {
+    z-index: 1000;
+}
+
+/* Readable body copy inside the workspace: 15px, muted but AA-compliant. */
+body.stitch-ui .portal-main :is(p, li, dd, td) {
+    font-size: 15px;
+    line-height: 1.6;
+}
+body.stitch-ui .portal-main :is(.card, .guide-section, .workflow-hero, .welcome) p,
+body.stitch-ui .portal-main > p {
+    color: var(--ds-text-muted);
+}
+body.stitch-ui .portal-main h1 {
+    font-size: clamp(26px, 2.4vw, 32px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--ds-text);
+}
+body.stitch-ui .portal-main h2 {
+    font-size: 20px;
+    line-height: 1.3;
+    color: var(--ds-text);
+}
+body.stitch-ui .portal-main h3 {
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--ds-text);
+}
+body.stitch-ui .eyebrow {
+    color: #7a5d1c; /* dark gold, 6:1 on white */
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* ---------- Buttons ---------- */
+body.stitch-ui .button,
+body.stitch-ui main .button {
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.3;
+    text-decoration: none;
+}
+body.stitch-ui .button:not(.outline),
+body.stitch-ui main .button:not(.outline) {
+    background: var(--ds-primary);
+    background-image: none;
+    border: 1px solid var(--ds-primary);
+    color: #fff;
+    box-shadow: none;
+}
+body.stitch-ui .button.outline,
+body.stitch-ui main .button.outline {
+    background: var(--ds-surface);
+    border: 1px solid var(--ds-border-field);
+    color: var(--ds-primary);
+    box-shadow: none;
+}
+@media (hover: hover) {
+    body.stitch-ui .button:not(.outline):hover,
+    body.stitch-ui main .button:not(.outline):hover:not(:disabled) {
+        background: var(--ds-primary-hover);
+        border-color: var(--ds-primary-hover);
+        transform: none;
+        box-shadow: none;
+    }
+    body.stitch-ui .button.outline:hover,
+    body.stitch-ui main .button.outline:hover:not(:disabled) {
+        background: var(--ds-primary-soft);
+        border-color: var(--ds-primary);
+        transform: none;
+        box-shadow: none;
+    }
+}
+body.stitch-ui main .button:focus-visible {
+    outline: 3px solid var(--ds-focus);
+    outline-offset: 2px;
+}
+/* Destructive actions read as such without shouting. */
+body.stitch-ui main .button.outline[data-confirm-action] {
+    color: var(--ds-danger);
+    border-color: #c99087;
+}
+@media (hover: hover) {
+    body.stitch-ui main .button.outline[data-confirm-action]:hover:not(:disabled) {
+        background: var(--ds-danger-soft);
+        border-color: var(--ds-danger);
+    }
+}
+
+/* ---------- Forms ---------- */
+body.stitch-ui main :is(input:not([type='checkbox']):not([type='radio']):not([type='hidden']):not([type='file']), select, textarea) {
+    min-height: 44px;
+    font-size: 16px;
+    color: var(--ds-text);
+    background: var(--ds-surface);
+    border: 1px solid var(--ds-border-field);
+    border-radius: var(--ds-radius-sm);
+}
+body.stitch-ui main textarea {
+    min-height: 96px;
+}
+body.stitch-ui main :is(input, select, textarea):focus-visible {
+    outline: 3px solid #1f6fd133;
+    outline-offset: 0;
+    border-color: var(--ds-focus);
+}
+body.stitch-ui main :is(input, textarea)[readonly] {
+    background: #f3f6fa;
+    border-style: dashed;
+    color: var(--ds-text-muted);
+}
+body.stitch-ui main :is(input, select, textarea)[aria-invalid='true'],
+body.stitch-ui main .input-validation-error {
+    border-color: var(--ds-danger);
+}
+body.stitch-ui main input[type='file'] {
+    font-size: 15px;
+    padding: 10px;
+    border: 1px dashed var(--ds-border-field);
+    border-radius: var(--ds-radius-sm);
+    background: var(--ds-surface);
+    width: 100%;
+}
+body.stitch-ui main input[type='file']::file-selector-button {
+    margin-right: 12px;
+    padding: 8px 14px;
+    border: 1px solid var(--ds-primary);
+    border-radius: var(--ds-radius-sm);
+    background: var(--ds-primary);
+    color: #fff;
+    font: 600 14px/1.2 inherit;
+    cursor: pointer;
+}
+body.stitch-ui main :is(.csharp-form-grid label, .card.guide-section form > label, .criteria-fieldset > label) {
+    color: #22344c;
+    font-size: 14px;
+    font-weight: 600;
+}
+body.stitch-ui main label small {
+    display: block;
+    margin-top: 2px;
+    color: var(--ds-text-subtle);
+    font-size: 13px;
+    font-weight: 400;
+}
+body.stitch-ui main input[type='checkbox'],
+body.stitch-ui main input[type='radio'] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--ds-primary);
+}
+body.stitch-ui .choices__inner {
+    min-height: 44px;
+    font-size: 16px;
+    border-color: var(--ds-border-field);
+    background: var(--ds-surface);
+}
+body.stitch-ui main .choices__list--single .choices__item {
+    color: var(--ds-text);
+}
+
+/* ---------- Alerts ---------- */
+body.stitch-ui .csharp-alert {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 12px 16px;
+    border-radius: var(--ds-radius);
+    border: 1px solid #e7b9b0;
+    border-left-width: 4px;
+    background: var(--ds-danger-soft);
+    color: #7c2a1f;
+    font-size: 15px;
+}
+/* ASP.NET renders an empty validation summary until there are errors; keep it hidden. */
+body.stitch-ui .csharp-alert.validation-summary-valid,
+body.stitch-ui .csharp-alert:empty {
+    display: none;
+}
+body.stitch-ui .csharp-alert ul {
+    margin: 0;
+    padding-left: 18px;
+}
+body.stitch-ui .csharp-alert.success {
+    border-color: #a9d6c2;
+    background: var(--ds-success-soft);
+    color: #17543d;
+}
+
+/* ---------- Cards and spacing ---------- */
+body.stitch-ui .portal-main .card {
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius-lg);
+    box-shadow: var(--ds-shadow);
+}
+body.stitch-ui .portal-main:not(:has([data-assistant])) > :is(section, .card, .card-grid, .csharp-two-col, .dash-grid, .stat-row, form) + :is(section, .card, .card-grid, .csharp-two-col, .dash-grid, .stat-row, form) {
+    margin-top: var(--ds-space-5);
+}
+body.stitch-ui .portal-main .badge,
+body.stitch-ui .portal-main .workflow-chip {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ---------- Page header (portal) ---------- */
+.page-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-space-4);
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-bottom: var(--ds-space-2);
+}
+.page-head > div {
+    max-width: 70ch;
+}
+.page-head h1 {
+    margin: 4px 0 6px;
+}
+.page-head p {
+    margin: 0;
+}
+.page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-space-3);
+}
+
+/* ---------- Older page parts restyled to the shared design ---------- */
+/* The old gradient banner header now reads like .page-head: title, short description, actions. */
+body.stitch-ui .workflow-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--ds-space-4);
+    margin: 0 0 var(--ds-space-2);
+    padding: 0 0 var(--ds-space-2);
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+}
+body.stitch-ui .workflow-hero > div {
+    max-width: 70ch;
+}
+body.stitch-ui .workflow-hero h1 {
+    margin: 4px 0 6px;
+    font-size: clamp(26px, 2.4vw, 32px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--ds-text);
+}
+body.stitch-ui .workflow-hero p:not(.eyebrow) {
+    margin: 0;
+    color: var(--ds-text-muted);
+    font-size: 15px;
+}
+@media (max-width: 1050px) {
+    body.stitch-ui .workflow-hero {
+        padding: 0 0 var(--ds-space-2);
+        align-items: flex-start;
+    }
+}
+/* Old counter boxes match the dashboard's summary row. */
+body.stitch-ui .workflow-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: var(--ds-space-3);
+}
+body.stitch-ui .workflow-metrics > .card {
+    display: grid;
+    gap: 2px;
+    padding: 14px 16px;
+    border-radius: var(--ds-radius);
+    box-shadow: none;
+}
+body.stitch-ui .workflow-metrics span {
+    color: var(--ds-text-muted);
+    font-size: 14px;
+}
+body.stitch-ui .workflow-metrics strong {
+    color: var(--ds-text);
+    font-size: 26px;
+    line-height: 1.2;
+}
+body.stitch-ui .workflow-actions .button:last-child {
+    margin-left: 0;
+}
+
+/* ---------- Workspace shell with sidebar ---------- */
+.app-shell {
+    display: grid;
+    grid-template-columns: var(--ds-sidebar) minmax(0, 1fr);
+    max-width: 1500px;
+    margin: 0 auto;
+    width: 100%;
+    flex: 1;
+}
+.app-shell > .portal-main {
+    max-width: 1180px;
+    margin: 0;
+    padding: var(--ds-space-6) var(--ds-space-6) var(--ds-space-7);
+}
+/* Signed-in visitors see public pages (jobs, skills, employers, about…) inside the same workspace shell. */
+body.stitch-ui.has-sidebar {
+    background: var(--ds-canvas);
+}
+.app-shell > .public-main {
+    min-width: 0;
+    background: transparent;
+}
+.app-shell > .public-main > :is(.page-container, .stitch-section) {
+    max-width: 1180px;
+    margin-inline: 0;
+    padding-inline: var(--ds-space-6);
+}
+.app-sidebar {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    max-height: 100vh;
+    overflow-y: auto;
+    padding: var(--ds-space-4) var(--ds-space-3) var(--ds-space-4) var(--ds-space-5);
+    border-right: 1px solid var(--ds-border);
+    /* Scrolls only if a very short window needs it; the scrollbar appears on hover. */
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+}
+.app-sidebar:hover,
+.app-sidebar:focus-within {
+    scrollbar-color: #c3cedc transparent;
+}
+.app-sidebar .nav-group + .nav-group {
+    margin-top: var(--ds-space-3);
+    padding-top: var(--ds-space-3);
+}
+.stitch-ui .app-sidebar .nav-group a {
+    min-height: 38px;
+    padding-block: 6px;
+}
+@media (max-width: 1099px) {
+    .app-shell {
+        display: block;
+    }
+    .app-sidebar {
+        display: none;
+    }
+    .app-shell > .portal-main {
+        max-width: 1500px;
+        padding: var(--ds-space-5) var(--ds-space-4) var(--ds-space-6);
+    }
+}
+@media (min-width: 1100px) {
+    body.has-sidebar .compact-menu {
+        display: none;
+    }
+    body.has-sidebar .site-header {
+        grid-template-columns: minmax(0, 1fr) auto auto;
+    }
+}
+
+/* ---------- Navigation groups (sidebar and compact menu) ---------- */
+.nav-group + .nav-group {
+    margin-top: var(--ds-space-4);
+    padding-top: var(--ds-space-4);
+    border-top: 1px solid #e3e9f1;
+}
+.nav-group-title {
+    margin: 0 0 6px;
+    padding: 0 10px;
+    color: var(--ds-text-subtle);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+.stitch-ui :is(.app-sidebar, .compact-menu) .nav-group a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: var(--ds-radius-sm);
+    color: #2b3e57;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    text-decoration: none;
+    box-shadow: none;
+}
+.stitch-ui :is(.app-sidebar, .compact-menu) .nav-group a::after {
+    content: none;
+}
+.stitch-ui :is(.app-sidebar, .compact-menu) .nav-group a .menu-icon {
+    display: inline-flex;
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    border-radius: 0;
+    background: none;
+    color: #5b7190;
+}
+.stitch-ui :is(.app-sidebar, .compact-menu) .nav-group a .menu-icon svg {
+    width: 20px;
+    height: 20px;
+}
+.stitch-ui :is(.app-sidebar, .compact-menu) .nav-group a .jm-icon {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    padding: 0;
+    background: none;
+}
+.stitch-ui :is(.app-sidebar, .compact-menu) .nav-group a:hover {
+    background: #e4ebf4;
+    color: var(--ds-primary);
+}
+.stitch-ui :is(.app-sidebar, .compact-menu) .nav-group a[aria-current='page'] {
+    background: var(--ds-primary);
+    color: #fff;
+    font-weight: 600;
+}
+.stitch-ui :is(.app-sidebar, .compact-menu) .nav-group a[aria-current='page'] .menu-icon {
+    color: #dbe7f7;
+}
+/* Compact menu: an opaque panel with groups in columns. */
+.stitch-ui .compact-menu nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--ds-space-4) var(--ds-space-5);
+    padding: 0;
+}
+.stitch-ui .compact-menu nav .nav-group + .nav-group {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+}
+.stitch-ui .compact-menu-panel {
+    background: var(--ds-surface);
+    max-height: min(80svh, 720px);
+}
+.stitch-ui .compact-menu > summary {
+    min-height: 44px;
+    font-size: 14px;
+}
+@media (max-width: 560px) {
+    .stitch-ui .compact-menu nav {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Header controls meet target size. */
+body.stitch-ui .site-header :is(.inbox-shortcut, .account-menu > summary) {
+    min-height: 44px;
+}
+body.stitch-ui .account-menu > a,
+body.stitch-ui .account-menu button {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+}
+
+/* ---------- Footer: links meet the 24px minimum target ---------- */
+body.stitch-ui .site-footer a {
+    display: inline-block;
+    min-height: 24px;
+    padding-block: 3px;
+}
+
+/* ---------- Empty states ---------- */
+body.stitch-ui .workflow-empty h2,
+body.stitch-ui .card.empty h2 {
+    font-size: 20px;
+}
+
+/* ---------- Progress (profile strength) ---------- */
+.strength-meter {
+    height: 10px;
+    border-radius: 999px;
+    background: #e3e9f1;
+    overflow: hidden;
+}
+.strength-meter > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--ds-primary), #2f6db3);
+}
+.next-steps {
+    list-style: none;
+    margin: var(--ds-space-4) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--ds-space-2);
+}
+.next-steps li {
+    display: flex;
+    align-items: center;
+    gap: var(--ds-space-3);
+    padding: 10px 12px;
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius);
+    background: var(--ds-surface);
+}
+.next-steps li.done {
+    background: #f6f9fc;
+}
+.next-steps .step-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    flex: none;
+    border-radius: 50%;
+    border: 2px solid var(--ds-border-field);
+    color: transparent;
+    font-size: 14px;
+    font-weight: 700;
+}
+.next-steps li.done .step-mark {
+    background: var(--ds-success);
+    border-color: var(--ds-success);
+    color: #fff;
+}
+.next-steps .step-text {
+    flex: 1;
+    min-width: 0;
+}
+.next-steps .step-text strong {
+    display: block;
+    font-size: 15px;
+    color: var(--ds-text);
+}
+.next-steps .step-text span {
+    font-size: 14px;
+    color: var(--ds-text-muted);
+}
+.next-steps li.done .step-text strong {
+    color: var(--ds-text-muted);
+}
+.next-steps a.button {
+    flex: none;
+}
+
+/* ---------- Dashboard ---------- */
+.dash-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: var(--ds-space-5);
+    align-items: start;
+}
+.stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: var(--ds-space-3);
+}
+.stat-row a,
+.stat-row div {
+    display: grid;
+    gap: 2px;
+    padding: 14px 16px;
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius);
+    background: var(--ds-surface);
+    color: var(--ds-text-muted);
+    font-size: 14px;
+    text-decoration: none;
+}
+.stat-row strong {
+    font-size: 26px;
+    line-height: 1.2;
+    color: var(--ds-text);
+}
+.stat-row a:hover {
+    border-color: var(--ds-primary);
+}
+.quick-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2px;
+}
+.quick-links a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 4px;
+    border-bottom: 1px solid #edf1f6;
+    color: var(--ds-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+.quick-links a::after {
+    content: '›';
+    color: var(--ds-text-subtle);
+    font-size: 20px;
+}
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+}
+.status-pill.ok { background: var(--ds-success-soft); color: var(--ds-success); }
+.status-pill.wait { background: #fff6e2; color: #7a5410; }
+@media (max-width: 900px) {
+    .dash-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+@media (max-width: 560px) {
+    .next-steps li {
+        flex-wrap: wrap;
+    }
+    .next-steps a.button {
+        margin-left: 38px;
+    }
+    .stat-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .stat-row strong {
+        font-size: 22px;
+    }
+    body.stitch-ui .portal-main .card.guide-section {
+        padding: 18px 16px;
+    }
+}
+
+/* ---------- Lists of records (vacancies) ---------- */
+.vacancy-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: var(--ds-space-3) var(--ds-space-4);
+    align-items: center;
+    padding: var(--ds-space-4) 0;
+    border-top: 1px solid #e8edf3;
+}
+.vacancy-row h3 {
+    margin: 0 0 2px;
+}
+.vacancy-row h3 a {
+    color: var(--ds-text);
+    text-decoration: none;
+}
+.vacancy-row h3 a:hover {
+    color: var(--ds-primary);
+    text-decoration: underline;
+}
+.vacancy-row p {
+    margin: 0;
+    font-size: 14px;
+}
+.vacancy-row form {
+    margin: 0;
+}
+@media (max-width: 700px) {
+    .vacancy-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .vacancy-row .page-actions {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ---------- Long forms: collapsible panel, sections and a clear footer ---------- */
+.create-panel > summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    cursor: pointer;
+    list-style: none;
+}
+.create-panel > summary::-webkit-details-marker {
+    display: none;
+}
+.create-panel > summary::before {
+    content: '+';
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--ds-primary-soft);
+    color: var(--ds-primary);
+    font-weight: 700;
+    align-self: center;
+}
+.create-panel[open] > summary::before {
+    content: '−';
+}
+.create-panel > summary h2 {
+    margin: 0;
+}
+.create-panel > summary span {
+    color: var(--ds-text-muted);
+    font-size: 14px;
+}
+.form-section-title {
+    margin: var(--ds-space-6) 0 0;
+    padding-top: var(--ds-space-4);
+    border-top: 1px solid #e8edf3;
+}
+.form-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ds-space-3);
+    margin-top: var(--ds-space-5);
+    padding-top: var(--ds-space-4);
+    border-top: 1px solid #e8edf3;
+}
+.form-footer p {
+    margin: 0;
+    font-size: 14px;
+}
+.form-footer .button:last-child {
+    margin-left: auto;
+}
+
+/* ---------- Job board: search, cards, list and detail panel ---------- */
+.jobs-page {
+    padding-block: var(--ds-space-6) var(--ds-space-7);
+}
+.jobs-head h1 {
+    margin: 4px 0 6px;
+    font-size: clamp(28px, 3vw, 36px);
+    color: var(--ds-text);
+}
+.jobs-head > p {
+    margin: 0;
+    color: var(--ds-text-muted);
+    font-size: 16px;
+}
+body.stitch-ui .jobs-search {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 0.8fr) auto;
+    gap: var(--ds-space-3);
+    align-items: end;
+    margin-top: var(--ds-space-5);
+    padding: var(--ds-space-4);
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius-lg);
+    background: var(--ds-surface);
+    box-shadow: var(--ds-shadow);
+}
+body.stitch-ui .jobs-search label {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    color: #22344c;
+    font-size: 13px;
+    font-weight: 600;
+}
+body.stitch-ui .jobs-search :is(input, select) {
+    min-height: 48px;
+    font-size: 16px;
+    border: 1px solid var(--ds-border-field);
+    border-radius: var(--ds-radius-sm);
+    background: var(--ds-surface);
+    padding: 0 14px;
+    width: 100%;
+}
+body.stitch-ui .jobs-search .choices {
+    margin: 0;
+}
+body.stitch-ui .jobs-search .button {
+    min-height: 48px;
+    padding-inline: 28px;
+}
+.filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-space-2);
+    margin-top: var(--ds-space-3);
+}
+.filter-chips a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 6px 14px;
+    border: 1px solid var(--ds-border-field);
+    border-radius: 999px;
+    background: var(--ds-surface);
+    color: #22344c;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+.filter-chips a:hover {
+    border-color: var(--ds-primary);
+    color: var(--ds-primary);
+}
+.filter-chips a[aria-pressed='true'] {
+    background: var(--ds-primary);
+    border-color: var(--ds-primary);
+    color: #fff;
+}
+.jobs-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--ds-space-3);
+    margin: var(--ds-space-5) 0 var(--ds-space-3);
+}
+.jobs-toolbar p {
+    margin: 0;
+    color: var(--ds-text-muted);
+    font-size: 15px;
+}
+.jobs-toolbar p a {
+    margin-left: var(--ds-space-3);
+    font-weight: 600;
+}
+body.stitch-ui .jobs-sort label {
+    display: flex;
+    align-items: center;
+    gap: var(--ds-space-2);
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #22344c;
+    white-space: nowrap;
+}
+body.stitch-ui .jobs-sort .choices {
+    margin: 0;
+    min-width: 190px;
+}
+.jobs-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ds-space-4);
+}
+.jobs-list {
+    display: grid;
+    gap: var(--ds-space-3);
+    align-content: start;
+}
+.jobs-panel {
+    display: none;
+}
+@media (min-width: 1100px) {
+    .jobs-layout {
+        grid-template-columns: minmax(340px, 420px) minmax(0, 1fr);
+        align-items: start;
+    }
+    body.stitch-ui .jobs-panel {
+        display: block;
+        position: sticky;
+        top: var(--ds-space-4);
+        max-height: calc(100vh - 32px);
+        overflow-y: auto;
+        padding: var(--ds-space-5);
+        border: 1px solid var(--ds-border);
+        border-radius: var(--ds-radius-lg);
+        background: var(--ds-surface);
+        box-shadow: var(--ds-shadow);
+        scrollbar-width: thin;
+    }
+}
+
+/* Job card: the title link covers the whole card. */
+.job-item {
+    position: relative;
+    display: flex;
+    gap: var(--ds-space-3);
+    padding: var(--ds-space-4);
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius);
+    background: var(--ds-surface);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.job-item:hover {
+    border-color: #9fb1c9;
+    box-shadow: var(--ds-shadow);
+}
+.job-item.is-selected {
+    border-color: var(--ds-primary);
+    box-shadow: inset 4px 0 0 var(--ds-primary);
+}
+.job-item:focus-within {
+    outline: 3px solid var(--ds-focus);
+    outline-offset: 2px;
+}
+.job-item-body {
+    min-width: 0;
+    flex: 1;
+}
+.job-item h3 {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.35;
+}
+.job-item-link {
+    color: var(--ds-primary);
+    text-decoration: none;
+}
+.job-item-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+}
+.job-item-link:focus-visible {
+    outline: none;
+}
+.job-item:hover .job-item-link {
+    text-decoration: underline;
+}
+.job-logo {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    flex: none;
+    border-radius: var(--ds-radius-sm);
+    background: var(--ds-primary-soft);
+    color: var(--ds-primary);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.02em;
+}
+.job-logo.large {
+    width: 64px;
+    height: 64px;
+    font-size: 20px;
+}
+.job-company {
+    margin: 2px 0 0;
+    color: var(--ds-text);
+    font-size: 15px;
+    font-weight: 500;
+}
+.job-meta {
+    margin: 2px 0 0;
+    color: var(--ds-text-muted);
+    font-size: 14px;
+}
+.job-skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: var(--ds-space-2) 0 0;
+    padding: 0;
+    list-style: none;
+}
+.job-skill-tags li {
+    padding: 2px 10px;
+    border: 1px solid var(--ds-border);
+    border-radius: 999px;
+    background: #f6f8fb;
+    color: #33465f;
+    font-size: 13px;
+}
+.job-skill-tags li.mine {
+    border-color: #a9d6c2;
+    background: var(--ds-success-soft);
+    color: var(--ds-success);
+    font-weight: 600;
+}
+.job-skill-tags li.more {
+    border-style: dashed;
+    background: transparent;
+}
+.job-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    margin: var(--ds-space-2) 0 0;
+    color: var(--ds-text-subtle);
+    font-size: 13px;
+}
+.job-foot .soon,
+.job-facts .soon {
+    color: #8a4b05;
+    font-weight: 600;
+}
+.match-badge {
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: #fff6e2;
+    color: #7a5410;
+    font-weight: 600;
+}
+.match-badge.full {
+    background: var(--ds-success-soft);
+    color: var(--ds-success);
+}
+.match-badge.none {
+    background: #f1f3f6;
+    color: var(--ds-text-muted);
+}
+.external-tag {
+    font-weight: 600;
+    color: var(--ds-text-muted);
+}
+.featured-jobs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: var(--ds-space-3);
+}
+.jobs-empty {
+    padding: var(--ds-space-6);
+    text-align: center;
+}
+
+/* Job detail (full page and panel). */
+.job-page {
+    padding-block: var(--ds-space-5) var(--ds-space-7);
+    max-width: 920px;
+}
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+}
+body.stitch-ui .job-detail-card {
+    padding: var(--ds-space-6);
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius-lg);
+    background: var(--ds-surface);
+}
+.job-detail-head {
+    display: flex;
+    gap: var(--ds-space-4);
+    align-items: flex-start;
+}
+.job-detail-head :is(h1, h2) {
+    margin: 0;
+    font-size: clamp(22px, 2.4vw, 28px);
+    line-height: 1.25;
+    color: var(--ds-text);
+}
+.job-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-space-2);
+    margin: var(--ds-space-4) 0 0;
+    padding: 0;
+    list-style: none;
+}
+.job-facts li {
+    padding: 5px 12px;
+    border-radius: var(--ds-radius-sm);
+    background: #f1f5fa;
+    color: #22344c;
+    font-size: 14px;
+    font-weight: 500;
+}
+.job-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-space-3);
+    margin: var(--ds-space-4) 0 0;
+}
+.job-detail > section {
+    margin-top: var(--ds-space-5);
+    padding-top: var(--ds-space-4);
+    border-top: 1px solid #e8edf3;
+}
+.job-detail > section h3 {
+    margin: 0 0 var(--ds-space-2);
+    font-size: 18px;
+    color: var(--ds-text);
+}
+.job-detail p {
+    color: #2b3b52;
+    font-size: 15px;
+    line-height: 1.65;
+}
+.job-dl {
+    display: grid;
+    grid-template-columns: minmax(140px, max-content) minmax(0, 1fr);
+    gap: var(--ds-space-2) var(--ds-space-5);
+    margin: 0;
+}
+.job-dl dt {
+    color: var(--ds-text-muted);
+    font-size: 14px;
+    font-weight: 600;
+}
+.job-dl dd {
+    margin: 0;
+    color: var(--ds-text);
+    font-size: 15px;
+}
+.job-dl .job-skill-tags {
+    margin: 0;
+}
+body.stitch-ui .job-detail > .job-match-box {
+    padding: var(--ds-space-4);
+    border: 1px solid #cfe0f2;
+    border-radius: var(--ds-radius);
+    background: #f4f8fd;
+}
+.skill-check {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-space-2) var(--ds-space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 15px;
+}
+.skill-check .yes span { color: var(--ds-success); font-weight: 700; }
+.skill-check .no span { color: var(--ds-danger); font-weight: 700; }
+.job-safety {
+    margin-top: var(--ds-space-5);
+    padding: var(--ds-space-3) var(--ds-space-4);
+    border-radius: var(--ds-radius);
+    background: #f6f8fb;
+    font-size: 14px !important;
+}
+.job-apply {
+    margin-top: var(--ds-space-5);
+    padding-top: var(--ds-space-5);
+    border-top: 1px solid #e8edf3;
+}
+body.stitch-ui .job-apply label {
+    display: block;
+    margin: var(--ds-space-3) 0 6px;
+    color: #22344c;
+    font-weight: 600;
+    font-size: 14px;
+}
+body.stitch-ui .job-apply textarea {
+    width: 100%;
+    min-height: 140px;
+    font-size: 16px;
+    border: 1px solid var(--ds-border-field);
+    border-radius: var(--ds-radius-sm);
+    padding: 12px;
+}
+
+/* Remote listings from other sites. */
+.remote-section {
+    margin-top: var(--ds-space-7);
+    padding-top: var(--ds-space-5);
+    border-top: 1px solid var(--ds-border);
+}
+.remote-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--ds-space-3);
+    margin-bottom: var(--ds-space-4);
+}
+.remote-head h2 {
+    margin: 0;
+    font-size: 22px;
+}
+.remote-head p {
+    margin: 4px 0 0;
+    max-width: 70ch;
+    color: var(--ds-text-muted);
+    font-size: 14px;
+}
+.remote-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: var(--ds-space-3);
+}
+.job-item.external .job-logo {
+    background: #f1f3f6;
+    color: var(--ds-text-muted);
+}
+@media (max-width: 900px) {
+    body.stitch-ui .jobs-search {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    body.stitch-ui .jobs-search label:first-child {
+        grid-column: 1 / -1;
+    }
+    body.stitch-ui .jobs-search .button {
+        grid-column: 1 / -1;
+    }
+}
+@media (max-width: 560px) {
+    body.stitch-ui .jobs-search {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--ds-space-3);
+    }
+    body.stitch-ui .job-detail-card {
+        padding: var(--ds-space-4);
+    }
+    .job-dl {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2px;
+    }
+    .job-dl dd {
+        margin-bottom: var(--ds-space-2);
+    }
+    .job-logo.large {
+        width: 48px;
+        height: 48px;
+        font-size: 16px;
+    }
+}
+
+/* ---------- News feed ---------- */
+.feed-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 640px) minmax(260px, 320px);
+    gap: var(--ds-space-5);
+    align-items: start;
+}
+.feed-main {
+    display: grid;
+    gap: var(--ds-space-4);
+    min-width: 0;
+}
+.feed-rail {
+    display: grid;
+    gap: var(--ds-space-4);
+    position: sticky;
+    top: var(--ds-space-4);
+}
+@media (max-width: 1240px) {
+    .feed-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .feed-rail {
+        position: static;
+    }
+}
+body.stitch-ui .portal-main .feed-main > * + *,
+body.stitch-ui .portal-main .feed-rail > * + * {
+    margin-top: 0;
+}
+body.stitch-ui .composer {
+    display: grid;
+    gap: var(--ds-space-3);
+    padding: var(--ds-space-4);
+}
+.composer-label {
+    font-weight: 700;
+    color: var(--ds-text);
+}
+.composer-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ds-space-3);
+}
+.composer-foot p {
+    flex: 1;
+    min-width: 200px;
+    margin: 0;
+}
+body.stitch-ui .composer-attach {
+    display: flex;
+    align-items: center;
+    gap: var(--ds-space-2);
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #22344c;
+}
+body.stitch-ui .composer-attach .choices {
+    margin: 0;
+    min-width: 180px;
+}
+.feed-tabs {
+    display: flex;
+    gap: var(--ds-space-2);
+    border-bottom: 1px solid var(--ds-border);
+}
+.feed-tabs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-bottom: 3px solid transparent;
+    color: var(--ds-text-muted);
+    font-weight: 600;
+    text-decoration: none;
+}
+.feed-tabs a:hover {
+    color: var(--ds-primary);
+}
+.feed-tabs a[aria-current='page'] {
+    border-bottom-color: var(--ds-primary);
+    color: var(--ds-primary);
+}
+body.stitch-ui .post {
+    padding: var(--ds-space-4) var(--ds-space-4) var(--ds-space-3);
+}
+.post-head {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ds-space-3);
+}
+.job-logo.office {
+    background: var(--ds-primary);
+    color: #fff;
+    font-size: 13px;
+}
+.post-author {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+}
+.post-author > a,
+.post-author > strong {
+    color: var(--ds-text);
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.post-author > a:hover {
+    color: var(--ds-primary);
+    text-decoration: underline;
+}
+.post-badge {
+    justify-self: start;
+    margin-top: 2px;
+    color: var(--ds-success);
+    font-size: 12px;
+    font-weight: 700;
+}
+.post-badge.office {
+    color: #7a5d1c;
+}
+.post-sub {
+    color: var(--ds-text-subtle);
+    font-size: 13px;
+}
+body.stitch-ui .post-follow .button {
+    min-height: 36px;
+    padding: 4px 12px;
+    font-size: 13px;
+}
+body.stitch-ui .post-follow .button.follow {
+    border-color: var(--ds-primary);
+}
+.post-menu {
+    position: relative;
+}
+.post-menu > summary {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: var(--ds-text-muted);
+    font-size: 20px;
+    line-height: 1;
+    list-style: none;
+    cursor: pointer;
+}
+.post-menu > summary::-webkit-details-marker {
+    display: none;
+}
+.post-menu > summary:hover {
+    background: #eef2f7;
+}
+.post-menu-panel {
+    position: absolute;
+    right: 0;
+    top: 40px;
+    z-index: 20;
+    width: min(320px, 80vw);
+    padding: var(--ds-space-4);
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius);
+    background: var(--ds-surface);
+    box-shadow: 0 12px 32px #0f234026;
+}
+.report-form fieldset {
+    display: grid;
+    gap: 6px;
+    margin: 0 0 var(--ds-space-3);
+    padding: 0;
+    border: 0;
+}
+.report-form legend {
+    margin-bottom: 6px;
+    font-weight: 700;
+    color: var(--ds-text);
+}
+body.stitch-ui .report-form > label {
+    display: block;
+    margin: 0 0 4px;
+    font-size: 13px;
+    font-weight: 600;
+}
+body.stitch-ui .report-form input[name='details'] {
+    width: 100%;
+    margin-bottom: var(--ds-space-3);
+}
+.post-body {
+    margin: var(--ds-space-3) 0 0;
+    color: var(--ds-text) !important;
+    font-size: 15px;
+    line-height: 1.6;
+}
+.post-job {
+    display: grid;
+    gap: 2px;
+    margin-top: var(--ds-space-3);
+    padding: var(--ds-space-3) var(--ds-space-4);
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius);
+    background: #f8fafd;
+    color: var(--ds-text);
+    text-decoration: none;
+}
+.post-job:hover {
+    border-color: var(--ds-primary);
+}
+.post-job-label {
+    color: #7a5d1c;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+.post-job strong {
+    font-size: 16px;
+    color: var(--ds-primary);
+}
+.post-job span {
+    color: var(--ds-text-muted);
+    font-size: 14px;
+}
+.post-job .post-job-cta {
+    color: var(--ds-primary);
+    font-weight: 600;
+}
+.post-stats {
+    display: flex;
+    gap: var(--ds-space-4);
+    margin: var(--ds-space-3) 0 0;
+    padding-bottom: var(--ds-space-2);
+    border-bottom: 1px solid #e8edf3;
+    color: var(--ds-text-subtle);
+    font-size: 13px !important;
+}
+.post-actions {
+    display: flex;
+    gap: var(--ds-space-2);
+    padding: 4px 0;
+}
+.post-actions form {
+    margin: 0;
+}
+.post-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: var(--ds-radius-sm);
+    background: transparent;
+    color: var(--ds-text-muted);
+    font: 600 14px/1 inherit;
+    cursor: pointer;
+}
+.post-action:hover {
+    background: #eef2f7;
+    color: var(--ds-primary);
+}
+.post-action .jm-icon {
+    width: 20px;
+    height: 20px;
+}
+.post-action[aria-pressed='true'] {
+    color: var(--ds-primary);
+}
+.post-action[aria-pressed='true'] .jm-icon {
+    fill: #cfe0f5;
+}
+.post-comments {
+    display: grid;
+    gap: var(--ds-space-2);
+    padding-top: var(--ds-space-2);
+}
+.comment {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ds-space-2);
+}
+.comment-avatar {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    flex: none;
+    border-radius: 50%;
+    background: #e8eef6;
+    color: var(--ds-primary);
+    font-size: 12px;
+    font-weight: 700;
+}
+.comment-bubble {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 12px;
+    border-radius: 0 var(--ds-radius) var(--ds-radius) var(--ds-radius);
+    background: #f1f4f8;
+}
+.comment-bubble p {
+    margin: 0;
+    font-size: 14px !important;
+    color: var(--ds-text) !important;
+}
+.comment-head time {
+    color: var(--ds-text-subtle);
+    font-size: 12px;
+}
+.comment .post-menu > summary {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+}
+.comment-form {
+    display: flex;
+    gap: var(--ds-space-2);
+    align-items: flex-end;
+}
+body.stitch-ui .comment-form textarea {
+    flex: 1;
+    min-height: 44px;
+    resize: vertical;
+    border-radius: 22px;
+    padding: 10px 16px;
+}
+.feed-more {
+    justify-self: center;
+}
+.rail-list {
+    display: grid;
+    gap: var(--ds-space-3);
+    margin: var(--ds-space-3) 0;
+    padding: 0;
+    list-style: none;
+}
+.rail-list li {
+    display: grid;
+    gap: 2px;
+}
+.rail-list li > span,
+.rail-company span span {
+    color: var(--ds-text-muted);
+    font-size: 13px;
+}
+.rail-list .match-badge {
+    justify-self: start;
+    font-size: 12px;
+}
+.rail-company {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--ds-space-2) !important;
+}
+.rail-company > span:nth-child(2) {
+    display: grid;
+}
+.rail-company .job-logo {
+    width: 40px;
+    height: 40px;
+    font-size: 14px;
+}
+body.stitch-ui .rail-company .button {
+    min-height: 36px;
+    padding: 4px 10px;
+    font-size: 13px;
+}
+.report-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--ds-space-4);
+    padding: var(--ds-space-4) 0;
+    border-top: 1px solid #e8edf3;
+}
+.report-row blockquote {
+    margin: var(--ds-space-2) 0;
+    padding: var(--ds-space-3);
+    border-left: 3px solid var(--ds-border-field);
+    background: #f6f8fb;
+    color: var(--ds-text);
+}
+@media (max-width: 700px) {
+    .report-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ---------- Candidate profile (LinkedIn-style) ---------- */
+.profile-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 760px) minmax(240px, 300px);
+    gap: var(--ds-space-5);
+    align-items: start;
+}
+.profile-main,
+.profile-rail {
+    display: grid;
+    gap: var(--ds-space-4);
+    min-width: 0;
+}
+body.stitch-ui .portal-main :is(.profile-main, .profile-rail) > * + * {
+    margin-top: 0;
+}
+@media (max-width: 1240px) {
+    .profile-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+body.stitch-ui .portal-main .profile-top {
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--ds-border);
+}
+.profile-cover {
+    height: 96px;
+    background: linear-gradient(120deg, #0b3a6f 0%, #2f6db3 60%, #c99a2e 140%);
+}
+.profile-identity {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--ds-space-4);
+    padding: 0 var(--ds-space-5) var(--ds-space-5);
+}
+.profile-avatar-lg {
+    display: grid;
+    place-items: center;
+    width: 112px;
+    height: 112px;
+    margin-top: -56px;
+    flex: none;
+    border: 4px solid #fff;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--ds-primary-soft);
+    color: var(--ds-primary);
+    font-size: 36px;
+    font-weight: 700;
+}
+.profile-avatar-lg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.profile-identity-text {
+    flex: 1;
+    min-width: 220px;
+}
+body.stitch-ui .profile-identity h1 {
+    margin: 0;
+    font-size: clamp(24px, 2.4vw, 30px);
+}
+.profile-headline {
+    margin: 4px 0 2px;
+    color: var(--ds-text) !important;
+    font-size: 16px !important;
+}
+.profile-timeline,
+.profile-list {
+    display: grid;
+    gap: var(--ds-space-4);
+    margin: var(--ds-space-3) 0 0;
+    padding: 0;
+    list-style: none;
+}
+.profile-timeline li {
+    display: flex;
+    gap: var(--ds-space-3);
+}
+.profile-timeline li + li {
+    padding-top: var(--ds-space-4);
+    border-top: 1px solid #e8edf3;
+}
+.profile-timeline li > div {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+}
+.profile-timeline strong {
+    color: var(--ds-text);
+    font-size: 16px;
+}
+.profile-timeline p {
+    margin: 6px 0 0;
+    font-size: 14px !important;
+}
+.profile-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--ds-space-3);
+}
+.profile-list li > div {
+    display: grid;
+}
+.profile-skills li {
+    font-size: 14px;
+    padding: 4px 12px;
+}
+@media (max-width: 560px) {
+    .profile-identity {
+        padding: 0 var(--ds-space-4) var(--ds-space-4);
+    }
+    .profile-avatar-lg {
+        width: 88px;
+        height: 88px;
+        margin-top: -44px;
+        font-size: 28px;
+    }
+}
+
+/* ---------- Skills catalog page, company page, photo page ---------- */
+body.stitch-ui .skills-search {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) auto;
+}
+.skill-group + .skill-group {
+    margin-top: var(--ds-space-4);
+}
+.skill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+    gap: var(--ds-space-2);
+    margin: var(--ds-space-3) 0 0;
+    padding: 0;
+    list-style: none;
+}
+.skill-grid a {
+    display: grid;
+    gap: 2px;
+    height: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius-sm);
+    background: var(--ds-surface);
+    color: var(--ds-text);
+    text-decoration: none;
+}
+.skill-grid a:hover {
+    border-color: var(--ds-primary);
+}
+.skill-grid strong {
+    color: var(--ds-primary);
+    font-size: 15px;
+}
+.skill-grid span {
+    color: var(--ds-text-muted);
+    font-size: 13px;
+    line-height: 1.45;
+}
+.profile-avatar-lg.company {
+    border-radius: var(--ds-radius-lg);
+}
+.company-top + .card,
+.job-page > .card + .card {
+    margin-top: var(--ds-space-4);
+}
+.photo-card {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-space-5);
+    align-items: flex-start;
+}
+.photo-card .profile-avatar-lg {
+    margin-top: 0;
+}
+.photo-card > div {
+    flex: 1;
+    min-width: 240px;
+}
+@media (max-width: 700px) {
+    body.stitch-ui .skills-search {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ---------- Ranked job matches ---------- */
+.match-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.match-score {
+    display: inline-grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    flex: none;
+    border-radius: 50%;
+    border: 4px solid #c7d1de;
+    background: var(--ds-surface);
+    color: var(--ds-text);
+    font-size: 15px;
+}
+.match-score.strong { border-color: #2f8f6a; color: var(--ds-success); }
+.match-score.partial { border-color: #d4a23c; color: #7a5410; }
+.match-score.low { border-color: #c7d1de; color: var(--ds-text-muted); }
+.match-score.none { border-style: dashed; color: var(--ds-text-subtle); }
+.match-score.large {
+    width: 84px;
+    height: 84px;
+    border-width: 6px;
+    font-size: 22px;
+}
+.match-band {
+    font-weight: 700;
+}
+.match-band.strong { color: var(--ds-success); }
+.match-band.partial { color: #7a5410; }
+.match-band.low { color: var(--ds-text-muted); }
+.match-hero {
+    display: flex;
+    gap: var(--ds-space-4);
+    align-items: center;
+    margin: var(--ds-space-4) 0;
+    padding: var(--ds-space-4);
+    border-radius: var(--ds-radius);
+    background: #f4f8fd;
+}
+.match-hero p {
+    margin: 4px 0 0;
+    font-size: 14px !important;
+}
+@media (max-width: 560px) {
+    .match-hero {
+        flex-wrap: wrap;
+    }
+    .match-hero > div {
+        flex-basis: 100%;
+    }
+}
+/* The match detail stays visible on phones, below the list (links jump to it). */
+body.stitch-ui .match-panel {
+    display: block;
+    padding: var(--ds-space-5);
+    scroll-margin-top: var(--ds-space-4);
+}
+.match-panel h2 {
+    margin: 4px 0;
+}
+.match-panel h3 {
+    margin: var(--ds-space-4) 0 var(--ds-space-2);
+    font-size: 16px;
+}
+.match-score-badge {
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+}
+.match-score-badge.strong { background: var(--ds-success-soft); color: var(--ds-success); }
+.match-score-badge.partial { background: #fff6e2; color: #7a5410; }
+.match-score-badge.low { background: #f1f3f6; color: var(--ds-text-muted); }
+
+/* ---------- Academic records and verification badges ---------- */
+.table-scroll {
+    overflow-x: auto;
+}
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+.data-table :is(th, td) {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e8edf3;
+    text-align: left;
+    vertical-align: top;
+}
+.data-table th {
+    color: var(--ds-text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+}
+.guide-list {
+    display: grid;
+    gap: var(--ds-space-2);
+    padding-left: 20px;
+    color: var(--ds-text-muted);
+}
+.guide-list strong {
+    color: var(--ds-text);
+}
+.upload-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-space-3);
+    align-items: end;
+}
+.upload-row label {
+    flex: 1;
+    min-width: 240px;
+}
+.roster-errors {
+    margin: 0 0 var(--ds-space-3);
+    padding-left: 20px;
+    color: #9f1d1d;
+    font-size: 14px;
+}
+.verify-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.verify-badge.verified {
+    background: #e6f4ea;
+    color: #13612e;
+}
+.verify-badge.unverified {
+    background: #f1f3f6;
+    color: #4b5563;
+}
+.verify-badge .jm-icon {
+    width: 14px;
+    height: 14px;
+}
+.locked-note {
+    display: flex;
+    gap: var(--ds-space-2);
+    align-items: center;
+    margin: 0 0 var(--ds-space-3);
+    color: var(--ds-text-muted);
+}
+input[readonly].locked,
+select.locked {
+    background: #f3f5f8;
+    color: var(--ds-text);
+    cursor: not-allowed;
+}
+
+body.stitch-ui label.check-row {
+    display: flex;
+    flex-direction: row;
+    font-weight: 500;
+    gap: var(--ds-space-2);
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: var(--ds-space-3);
+}
+body.stitch-ui label.check-row input {
+    flex: none;
+    width: 20px;
+    min-height: 0;
+    height: 20px;
+    margin: 0;
+}
+body.stitch-ui .button.danger {
+    background: #b42318;
+    border-color: #b42318;
+    color: #fff;
+}
+body.stitch-ui .button.danger:hover {
+    background: #912018;
+}
+
+/* ---------- Sign-in extras ---------- */
+.label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--ds-space-3);
+}
+.label-row a {
+    font-size: 14px;
+}
+.link-button {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ds-primary);
+    font: inherit;
+    font-size: 14px;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* ---------- Information pages (About, Getting started) ---------- */
+.info-page > * + * {
+    margin-top: var(--ds-space-4);
+}
+body.stitch-ui .info-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--ds-space-5);
+    align-items: center;
+    padding: var(--ds-space-5);
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius-lg);
+    background: var(--ds-surface);
+}
+.info-hero > img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--ds-radius);
+}
+.info-hero h2 {
+    margin: 0 0 var(--ds-space-2);
+    font-size: 22px;
+}
+.info-hero p {
+    color: var(--ds-text-muted);
+    font-size: 15px;
+    line-height: 1.65;
+}
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: var(--ds-space-4);
+}
+.info-card h2 {
+    margin: var(--ds-space-3) 0 var(--ds-space-2);
+    font-size: 18px;
+}
+.info-card p {
+    margin: 0;
+    color: var(--ds-text-muted);
+    font-size: 15px;
+}
+.info-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--ds-radius);
+    background: var(--ds-primary-soft);
+    color: var(--ds-primary);
+}
+.info-icon .jm-icon {
+    width: 22px;
+    height: 22px;
+}
+body.stitch-ui .info-location {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: var(--ds-space-5);
+    align-items: center;
+}
+.info-location iframe {
+    width: 100%;
+    min-height: 260px;
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius);
+}
+.video-hero .guide-overview-media {
+    margin: 0;
+}
+.video-hero .guide-video-frame {
+    border-radius: var(--ds-radius);
+    overflow: hidden;
+}
+.video-hero video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #0b1d33;
+}
+.guide-numbered {
+    display: grid;
+    gap: var(--ds-space-3);
+    margin: var(--ds-space-3) 0 var(--ds-space-4);
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+}
+.guide-numbered li {
+    position: relative;
+    padding-left: 44px;
+    color: var(--ds-text-muted);
+    font-size: 15px;
+    line-height: 1.6;
+    counter-increment: step;
+}
+.guide-numbered li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: -2px;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--ds-primary);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+}
+.guide-numbered strong {
+    color: var(--ds-text);
+}
+body.stitch-ui .info-help {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-space-4);
+    align-items: center;
+}
+.info-help > div:nth-child(2) {
+    flex: 1;
+    min-width: 240px;
+}
+.info-help h2 {
+    margin: 0 0 4px;
+}
+.faq {
+    border-top: 1px solid #e8edf3;
+}
+.faq > summary {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    color: var(--ds-text);
+    cursor: pointer;
+}
+.faq p {
+    margin: 0 0 var(--ds-space-3);
+    color: var(--ds-text-muted);
+}
+@media (max-width: 860px) {
+    body.stitch-ui :is(.info-hero, .info-location) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

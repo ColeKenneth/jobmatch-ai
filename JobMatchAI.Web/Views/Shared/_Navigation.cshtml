@@ -1,0 +1,87 @@
+@*
+    Role-grouped navigation, shared by the desktop sidebar and the compact menu.
+    Groups keep each role's everyday tasks first and public pages last, so people can always see where they are.
+*@
+@{
+    var signedIn = User.Identity?.IsAuthenticated == true;
+    var student = User.IsInRole("Student");
+    var alumni = User.IsInRole("Alumni");
+    var employer = User.IsInRole("Employer");
+    var admin = User.IsInRole("Admin");
+    var staff = admin || User.IsInRole("PlacementOfficer");
+    var groups = new List<(string Title, List<(string Path, string Name, string Icon)> Links)>();
+
+    if (student)
+        groups.Add(("My career", [("/dashboard", "Workspace", "chart"), ("/feed", "Feed", "feed"), ("/portal/profile", "Profile", "person"), ("/portal/resume", "Resume", "certificate"), ("/portal/skills", "Skills & certifications", "skills"), ("/portal/recommendations", "Job matches", "target")]));
+    else if (alumni)
+        groups.Add(("My career", [("/dashboard", "Workspace", "chart"), ("/feed", "Feed", "feed"), ("/portal/profile", "Profile", "person"), ("/portal/alumni-resume", "Resume", "certificate"), ("/portal/employment", "Employment history", "briefcase"), ("/portal/recommendations", "Job matches", "target")]));
+    else if (employer)
+        groups.Add(("Hiring", [("/dashboard", "Workspace", "chart"), ("/feed", "Feed", "feed"), ("/portal/company", "Company profile", "team"), ("/portal/manage-jobs", "Vacancies", "briefcase"), ("/portal/applications", "Applicants", "person"), ("/portal/placements", "Hiring outcomes", "pin")]));
+    else if (staff)
+    {
+        var operations = new List<(string, string, string)> { ("/staff", "Staff workspace", "chart"), ("/feed", "Feed", "feed"), ("/staff/feed", "Feed reports", "flag"), ("/portal/applications", "Applications", "briefcase"), ("/staff/skills", "Skills catalog", "skills"), ("/staff/academic-records", "Academic records", "school"), ("/staff/reports", "Recruitment reports", "chart"), ("/portal/placements", "Hiring outcomes", "pin"), ("/staff/activity", "Recent activity", "eye"), ("/staff/sample-data", "Sample data", "download") };
+        if (admin)
+        {
+            operations.Add(("/staff/users", "Accounts", "person"));
+            operations.Add(("/staff/alumni", "Alumni records", "team"));
+        }
+        groups.Add((admin ? "Administration" : "Placement office", operations));
+    }
+
+    if (student || alumni)
+        groups.Add(("Activity", [("/portal/applications", "Applications", "briefcase"), ("/portal/inbox", "Inbox", "chat"), .. (student ? new[] { ("/portal/placements", "Placements", "pin") } : [])]));
+    else if (signedIn)
+        groups.Add(("Messages", [("/portal/inbox", "Inbox", "chat")]));
+
+    groups.Add(("Explore", [("/jobs", "Jobs", "briefcase"), ("/skills", "Skills", "skills"), ("/employers", "Employers", "team"), ("/assistant", "AI assistant", "chat")]));
+
+    // Keep the guide visible in the signed-in sidebar as well as the compact menu.
+    // Other Help and Account links remain in their existing locations.
+    var sidebarOnly = ViewData["NavSidebar"] as bool? == true;
+    if (sidebarOnly)
+    {
+        if ((student || alumni) && groups.Count > 0)
+            groups[0].Links.Add(("/getting-started", "Getting started", "certificate"));
+        else
+            groups.Add(("Help & support", [("/getting-started", "Getting started", "certificate")]));
+    }
+    // Campus information is available to every role, including signed-in sidebar users.
+    if (sidebarOnly)
+        groups.Add(("Campus information", [("/about", "About us", "info")]));
+
+    if (!sidebarOnly)
+    {
+        groups.Add(("Help", [.. (signedIn ? Array.Empty<(string, string, string)>() : new[] { ("/", "Home", "school") }), ("/getting-started", "Getting started", "eye"), ("/about", "About us", "info")]));
+        if (signedIn)
+            groups.Add(("Account", [("/portal/account", "Account settings", "person"), .. (student || alumni || employer ? new[] { ("/portal/profile-photo", "Profile photo", "person") } : [])]));
+    }
+
+    // Highlight the most specific link for the current page, so /portal/inbox/{id} still marks Inbox.
+    var path = Context.Request.Path.Value?.TrimEnd('/') ?? "";
+    if (path.Length == 0) path = "/";
+    if (path.Equals("/portal/assistant", StringComparison.OrdinalIgnoreCase)) path = "/assistant";
+    if (alumni && path.Equals("/portal/alumni", StringComparison.OrdinalIgnoreCase)) path = "/portal/profile";
+    var current = groups.SelectMany(g => g.Links).Select(l => l.Path)
+        .Where(p => p == path || (p != "/" && path.StartsWith(p + "/", StringComparison.OrdinalIgnoreCase)))
+        .OrderByDescending(p => p.Length).FirstOrDefault();
+}
+@foreach (var group in groups)
+{
+    <div class="nav-group">
+        <p class="nav-group-title">@group.Title</p>
+        @foreach (var item in group.Links)
+        {
+            <a href="@item.Path" aria-current="@(item.Path == current ? "page" : null)">
+                <span class="menu-icon">@await Html.PartialAsync("_Icon", item.Icon)</span>
+                <span>@item.Name</span>
+            </a>
+        }
+        @if (group.Title == "Campus information" || group.Title == "Help")
+        {
+            <a href="/about#campus-location">
+                <span class="menu-icon">@await Html.PartialAsync("_Icon", "pin")</span>
+                <span>Campus location</span>
+            </a>
+        }
+    </div>
+}

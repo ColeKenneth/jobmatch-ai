@@ -1,0 +1,51 @@
+@inject JobMatchAI.Web.Services.PrivateResumeStore ResumeArchive
+@model WorkspaceModel
+@{ var hasOriginal = ResumeArchive.HasResume(Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!)); var text = string.IsNullOrWhiteSpace(Model.Student?.ResumeText) ? Model.DraftResumeText : Model.Student?.ResumeText; var hasText = !string.IsNullOrWhiteSpace(text); }
+<link rel="stylesheet" href="/css/jobmatch-resume-56.css" asp-append-version="true" />
+<div class="studio22 resume56">
+<header class="studio-hero jm54-banner"><div class="jm54-copy"><div><p class="studio-kicker">RESUME STUDIO</p><h1>Improve your resume and profile before applying.</h1><p>Review your document, skills and career details in one private workspace.</p></div></div><div class="jm54-art" aria-hidden="true"><div class="jm54-robot"><partial name="_CareerGuideMascot" model='"workspace"' /></div><div class="jm54-greeting"><strong>Hi, I’m Jay-Jay!</strong><p>Let’s get your resume career-ready.</p></div></div></header>
+<div class="studio-columns"><div class="studio-main">
+<nav class="studio-actions" aria-label="Resume actions">
+<a href="#studio-upload">@await Html.PartialAsync("_Icon", "upload")<strong>@(hasText ? "Replace resume" : "Upload resume")</strong><small>PDF or DOCX</small></a>
+@if(hasOriginal){<a href="/portal/resume/download"><span aria-hidden="true">↓</span><strong>Download original</strong><small>Your private document</small></a>}
+<a href="/portal/profile">@await Html.PartialAsync("_Icon", "user")<strong>Review profile</strong><small>Career background</small></a>
+<a href="/portal/skills">@await Html.PartialAsync("_Icon", "layers")<strong>Review skills</strong><small>Skills &amp; credentials</small></a>
+</nav>
+<div asp-validation-summary="All" class="csharp-alert" role="alert"></div>@if(Model.Error != null) { <p class="csharp-alert">@Model.Error</p> }
+@if(hasOriginal && Model.Student != null && string.IsNullOrWhiteSpace(Model.Student.ResumeText)){<form method="post" action="/portal/resume/import-saved" class="card guide-section">@Html.AntiForgeryToken()<h2>Link your saved resume</h2><p>Import the private document already on file and add its recognized skills to your profile.</p><button class="button">Import saved resume</button></form>}
+<section id="studio-upload" class="card guide-section studio-upload">
+    <h2>@(hasText ? "Replace your resume" : "Upload your resume")</h2>
+    <form method="post" action="/portal/resume" enctype="multipart/form-data">@Html.AntiForgeryToken()
+        <div class="jm-ref-resume-grid"><div class="jm-ref-upload">
+        @await Html.PartialAsync("_Icon", "upload")
+        <label for="resume-file">Resume file <small>Text-based PDF or Word (.docx), up to 30 MB. Scanned images cannot be read.</small></label>
+        <input id="resume-file" type="file" name="file" accept=".pdf,.docx" required>
+        </div><div class="jm-ref-analysis"><h3>AI resume analysis</h3><p>Review detected skills and background before updating your career profile.</p>
+        <p><label><input type="checkbox" name="useAi" value="true"> Allow Gemini to analyze the masked resume text for additional skills. Masking may not remove every personal detail. Without consent, local scanning still works.</label></p><p><label><input type="checkbox" name="shareNewSkills" value="true"> Add new skill names to my profile and the shared skills catalog. Check your resume skill list for private details first. Existing catalog skills are linked automatically.</label></p></div></div><div class="form-footer">
+            <p>Recognized catalog skills are added to <a href="/portal/skills">Skills &amp; certifications</a>, where you can review them.</p>
+            <button class="button">Upload resume</button>
+        </div>
+    </form>
+</section>
+<section class="card guide-section">
+    <h2>Extracted resume review</h2><p>Review the text used for matching. Your document remains private.</p>
+    @if (!hasText) { <p>Nothing yet. Upload a resume to see the text used for matching.</p> }
+    else { <details class="studio-raw"><summary>View extracted text</summary><p class="csharp-resume-text preserve-lines jm-extracted">@(text)</p></details> }
+    <p><small>The chat assistant does not receive this text. Optional Gemini resume analysis sends masked text only with your consent. Employers receive resume text only when you choose to share it when applying.</small></p>
+</section>
+
+<partial name="_ResumePreview" />
+</div><aside class="studio-side"><section class="card guide-section studio-check"><p class="studio-kicker">BEFORE APPLYING</p><h2>Review your career details</h2><p>Confirm only information you actually hold.</p><div class="studio-review-links"><a href="/portal/profile"><strong>Review profile</strong><small>Background and identity →</small></a><a href="/portal/skills"><strong>Review skills &amp; certifications</strong><small>Missing skills and credentials →</small></a><a href="#studio-review"><strong>Check extracted details</strong><small>Private resume review →</small></a></div></section><div id="studio-review">@if(hasText){<partial name="_StudioResumeReview" model="text" />}else{<section class="card guide-section"><h2>Automatic resume review</h2><p>Upload a resume to start your private review.</p></section>}</div>@if (hasText && User.IsInRole("Student") && JobMatchAI.Web.Services.ResumeReview.CertificationCandidates(text).Count == 0 && !Model.Certifications.Any())
+{
+    <section class="card guide-section" aria-labelledby="optional-cert-title">
+        <p class="eyebrow">Optional credentials</p>
+        <h2 id="optional-cert-title">Do you have any certifications not listed in your resume?</h2>
+        <p>No certifications were detected. You can skip this optional step without lowering your profile strength.</p>
+        <div class="jm-skill-actions">
+            <a class="button outline" href="/portal/skills?addCertification=true#certifications">Yes, add a certification</a>
+            <a class="button" href="/portal/recommendations">Skip for now</a>
+        </div>
+    </section>
+}
+
+</aside></div></div>

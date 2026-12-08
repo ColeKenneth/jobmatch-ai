@@ -1,0 +1,101 @@
+@model FeedPostView
+@{
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+    var canFollow = Model.EmployerId != null && !Model.Mine;
+}
+<article class="post card" id="post-@Model.Id" aria-labelledby="post-author-@Model.Id">
+    <header class="post-head">
+        <span class="job-logo @(Model.FromPlacementOffice ? "office" : "")" aria-hidden="true">@(Model.FromPlacementOffice ? "WCC" : Labels.Initials(Model.AuthorName))</span>
+        <div class="post-author">
+            @if (Model.EmployerId is { } employerId)
+            {
+                <a id="post-author-@Model.Id" href="/feed?company=@employerId">@Model.AuthorName</a>
+                <span class="post-badge">@(Model.AuthorName.StartsWith("[DEMO] ") ? "Demo approval · fictional" : "✓ Verified employer")</span>
+            }
+            else
+            {
+                <strong id="post-author-@Model.Id">@Model.AuthorName</strong>
+                <span class="post-badge office">@(Model.Body.StartsWith("[DEMO] ") ? "Demo announcement" : "Official")</span>
+            }
+            <span class="post-sub">@(string.IsNullOrWhiteSpace(Model.Industry) ? "" : Model.Industry + " · ")<time datetime="@Model.CreatedAt.ToString("O")" title="@Labels.Exact(Model.CreatedAt)">@Labels.Ago(Model.CreatedAt)</time></span>
+        </div>
+        @if (canFollow)
+        {
+            <form method="post" action="/feed/follow/@Model.EmployerId" class="post-follow">@Html.AntiForgeryToken()<input type="hidden" name="returnUrl" value="@returnUrl">
+                <button class="button @(Model.FollowingAuthor ? "outline" : "outline follow")" aria-pressed="@(Model.FollowingAuthor ? "true" : "false")">@(Model.FollowingAuthor ? "✓ Following" : "+ Follow")</button>
+            </form>
+        }
+        <details class="post-menu">
+            <summary aria-label="More actions for this post">⋯</summary>
+            <div class="post-menu-panel">
+                @if (Model.Mine)
+                {
+                    <form method="post" action="/feed/@Model.Id/delete">@Html.AntiForgeryToken()<input type="hidden" name="returnUrl" value="@returnUrl">
+                        <button class="button outline" data-confirm-action="Delete this post? Its likes and comments are deleted too.">Delete post</button>
+                    </form>
+                }
+                else
+                {
+                    <partial name="_ReportForm" model="(Model.Id, (Guid?)null)" />
+                }
+            </div>
+        </details>
+    </header>
+
+    <p class="post-body preserve-lines">@Model.Body</p>
+
+    @if (Model.Job is { } job)
+    {
+        <a class="post-job" href="/jobs/@job.Id">
+            <span class="post-job-label">Vacancy</span>
+            <strong>@job.Title</strong>
+            <span>@job.Location · @Labels.Of(job.EmploymentType)</span>
+            <span class="post-job-cta">View job →</span>
+        </a>
+    }
+
+    <p class="post-stats">
+        <span data-like-count="@Model.Id">@Model.Likes @(Model.Likes == 1 ? "like" : "likes")</span>
+        <span>@Model.CommentCount @(Model.CommentCount == 1 ? "comment" : "comments")</span>
+    </p>
+    <div class="post-actions">
+        <form method="post" action="/feed/@Model.Id/like" data-like-form>@Html.AntiForgeryToken()<input type="hidden" name="returnUrl" value="@returnUrl">
+            <button type="submit" class="post-action" aria-pressed="@(Model.LikedByMe ? "true" : "false")">@await Html.PartialAsync("_Icon", "like")<span>@(Model.LikedByMe ? "Liked" : "Like")</span></button>
+        </form>
+        <label class="post-action" for="comment-@Model.Id">@await Html.PartialAsync("_Icon", "comment")<span>Comment</span></label>
+    </div>
+
+    <section class="post-comments" aria-label="Comments">
+        @if (Model.CommentCount > Model.Comments.Count) { <p class="post-sub">Showing the latest @Model.Comments.Count of @Model.CommentCount comments.</p> }
+        @foreach (var comment in Model.Comments)
+        {
+            <div class="comment">
+                <span class="comment-avatar" aria-hidden="true">@Labels.Initials(comment.AuthorName)</span>
+                <div class="comment-bubble">
+                    <p class="comment-head"><strong>@comment.AuthorName</strong> <time datetime="@comment.CreatedAt.ToString("O")" title="@Labels.Exact(comment.CreatedAt)">@Labels.Ago(comment.CreatedAt)</time></p>
+                    <p class="preserve-lines">@comment.Body</p>
+                </div>
+                <details class="post-menu">
+                    <summary aria-label="More actions for this comment">⋯</summary>
+                    <div class="post-menu-panel">
+                        @if (comment.Mine)
+                        {
+                            <form method="post" action="/feed/comments/@comment.Id/delete">@Html.AntiForgeryToken()<input type="hidden" name="postId" value="@Model.Id"><input type="hidden" name="returnUrl" value="@returnUrl">
+                                <button class="button outline" data-confirm-action="Delete this comment?">Delete comment</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <partial name="_ReportForm" model="(Model.Id, (Guid?)comment.Id)" />
+                        }
+                    </div>
+                </details>
+            </div>
+        }
+        <form method="post" action="/feed/@Model.Id/comments" class="comment-form">@Html.AntiForgeryToken()<input type="hidden" name="returnUrl" value="@returnUrl">
+            <label class="sr-only" for="comment-@Model.Id">Add a comment</label>
+            <textarea id="comment-@Model.Id" name="body" rows="1" maxlength="1000" required placeholder="Add a comment…"></textarea>
+            <button class="button outline">Post</button>
+        </form>
+    </section>
+</article>

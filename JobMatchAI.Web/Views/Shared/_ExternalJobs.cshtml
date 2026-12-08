@@ -1,0 +1,39 @@
+@model CatalogModel
+@{
+    var feed = Model.External!;
+    var limit = ViewData["ExternalLimit"] as int?;
+    var jobs = limit is { } max ? feed.Jobs.Take(max).ToList() : feed.Jobs;
+}
+<section class="remote-section" aria-labelledby="remote-title">
+    <div class="remote-head">
+        <div>
+            <h2 id="remote-title">Remote openings from other sites</h2>
+            <p>Listed by <a href="https://remotive.com/remote-jobs" target="_blank" rel="noopener noreferrer">Remotive</a>, not reviewed by the Placement Office. @(Model.ShowAllRemote ? "Showing every location." : "Showing roles open to applicants in the Philippines or worldwide.") Checked @feed.CheckedAt.ToUniversalTime().AddHours(8).ToString("MMM d, h:mm tt") PHT.</p>
+        </div>
+        @if (limit == null && (Model.HiddenRemote > 0 || Model.ShowAllRemote))
+        {
+            <a class="button outline" href="@Model.JobsUrl(allRemote: !Model.ShowAllRemote)">@(Model.ShowAllRemote ? "Only roles open to the Philippines" : $"Show all locations (+{Model.HiddenRemote})")</a>
+        }
+        else if (limit != null)
+        {
+            <a class="button outline" href="/jobs?program=all#remote-title">See all remote openings</a>
+        }
+    </div>
+    @if (feed.Error != null) { <p role="status">@feed.Error</p> }
+    @if (jobs.Count == 0 && feed.Error == null) { <p>No remote openings match right now.</p> }
+    <div class="remote-grid">
+        @foreach (var job in jobs)
+        {
+            <article class="job-item external">
+                <partial name="_JobCompanyLogo" model="job.Company" />
+                <div class="job-item-body">
+                    <h3><a class="job-item-link" href="@job.Url" target="_blank" rel="noopener noreferrer">@job.Title<span class="sr-only"> (opens Remotive in a new tab)</span></a></h3>
+                    <p class="job-company">@job.Company</p>
+                    <p class="job-meta">@(string.IsNullOrWhiteSpace(job.Location) ? "Location not stated" : job.Location) · @(job.Type switch { "FullTime" => "Full-time", "PartTime" => "Part-time", _ => job.Type })@(string.IsNullOrWhiteSpace(job.Salary) ? "" : " · " + job.Salary)</p>
+                    <p class="job-foot"><span>Published @job.Published.ToString("MMM d, yyyy")</span><span class="external-tag">External ↗</span></p>
+                    <a class="button outline j29-external-action" href="@job.Url" target="_blank" rel="noopener noreferrer">View original listing ↗</a>
+                </div>
+            </article>
+        }
+    </div>
+</section>

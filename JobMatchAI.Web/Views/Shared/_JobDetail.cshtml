@@ -1,0 +1,109 @@
+@using JobMatchAI.Domain
+@model JobDetailView
+@{
+    var job = Model.Job;
+    var criteria = VacancyCriteria.Parse(job.Requirements);
+    var salary = Labels.Salary(job.MinSalary, job.MaxSalary, job.SalaryPeriod);
+    var closes = Labels.Closes(job.Deadline);
+    var candidate = User.IsInRole("Student") || User.IsInRole("Alumni");
+    var matched = Model.MySkills == null ? 0 : Model.Skills.Count(s => Model.MySkills.Contains(s.Id));
+    string Experience(int years) => years == 0 ? "No minimum" : years == 1 ? "1 year" : $"{years} years";
+}
+<article class="job-detail" aria-labelledby="job-title-@job.Id">
+    <header class="job-detail-head">
+        <span class="job-logo large" aria-hidden="true">@Labels.Initials(Model.CompanyName ?? job.Title)</span>
+        <div>
+            @if (Model.Panel) { <h2 id="job-title-@job.Id">@job.Title</h2> } else { <h1 id="job-title-@job.Id">@job.Title</h1> }
+            <p class="job-company">@(Model.CompanyName ?? "Employer")@(string.IsNullOrWhiteSpace(Model.Industry) ? "" : " · " + Model.Industry)</p>
+            <p class="job-meta">@job.Location · @Labels.Posted(job.PostedDate)@(job.IsActive ? "" : " · Closed")</p>
+        </div>
+    </header>
+    <ul class="job-facts" aria-label="Key facts">
+        <li>@Labels.Of(job.EmploymentType)</li>
+        <li>@(salary ?? "Salary not disclosed")</li>
+        <li>Experience: @Experience(job.MinExperienceYears)</li>
+        @if (closes != null) { <li class="@(Labels.ClosingSoon(job.Deadline) ? "soon" : "")">@closes</li> }
+    </ul>
+    <div class="job-actions">
+        @if (candidate && Model.Published)
+        {
+            <a class="button" href="@(Model.Panel ? $"/jobs/{job.Id}#apply" : "#apply")">Apply</a>
+            <a class="button outline" href="/portal/recommendations?jobId=@job.Id&amp;courseOnly=false#match-detail">@(Model.Score is { } score ? $"{score.ToString("0", System.Globalization.CultureInfo.InvariantCulture)}% match · see why" : "See how you match")</a>
+        }
+        else if (User.Identity?.IsAuthenticated != true)
+        {
+            <a class="button" href="/login">Sign in to apply</a>
+            <a class="button outline" href="/register">Create an account</a>
+        }
+        @if (Model.Panel) { <a class="button outline" href="/jobs/@job.Id">Open full page</a> }
+    </div>
+
+    @if (Model.MySkills != null && Model.Skills.Count > 0)
+    {
+        <section class="job-match-box" aria-labelledby="match-@job.Id">
+            <h3 id="match-@job.Id">You have @matched of @Model.Skills.Count required skills</h3>
+            <ul class="skill-check">
+                @foreach (var skill in Model.Skills)
+                {
+                    var mine = Model.MySkills.Contains(skill.Id);
+                    <li class="@(mine ? "yes" : "no")"><span aria-hidden="true">@(mine ? "✓" : "✕")</span> @skill.Name<span class="sr-only">@(mine ? " (on your profile)" : " (not on your profile)")</span></li>
+                }
+            </ul>
+            @if (matched < Model.Skills.Count) { <p><a href="/portal/skills">Add skills you have</a> to your profile, or see the full comparison for program, certifications and experience.</p> }
+        </section>
+    }
+
+    <section>
+        <h3>About the job</h3>
+        <p class="preserve-lines">@job.Description</p>
+    </section>
+
+    <section>
+        <h3>Requirements</h3>
+        <dl class="job-dl">
+            <dt>Required skills</dt>
+            <dd>@if (Model.Skills.Count == 0) { <span>None listed</span> } else { <ul class="job-skill-tags">@foreach (var skill in Model.Skills) { <li class="@(Model.MySkills?.Contains(skill.Id) == true ? "mine" : "")">@skill.Name</li> }</ul> }</dd>
+            <dt>Accepted programs</dt>
+            <dd>@(criteria.Programs.Count == 0 ? "Any program" : string.Join(", ", criteria.Programs.Select(p => AcademicPrograms.KnownCode(p) is string code ? AcademicPrograms.Label(code) : p)))</dd>
+            <dt>Certifications</dt>
+            <dd>@(criteria.Certifications.Count == 0 ? "None listed" : string.Join(", ", criteria.Certifications))</dd>
+            <dt>Minimum experience</dt>
+            <dd>@Experience(job.MinExperienceYears)</dd>
+            <dt>Curriculum</dt>
+            <dd>@(job.CurriculumEligibility == "Both" ? "Old and new curricula" : job.CurriculumEligibility ?? "Not specified")@(string.IsNullOrWhiteSpace(job.CurriculumNotes) ? "" : " · " + job.CurriculumNotes)</dd>
+            @if (!string.IsNullOrWhiteSpace(job.PreferredSkills)) { <dt>Nice to have</dt><dd>@job.PreferredSkills</dd> }
+        </dl>
+        @if (!string.IsNullOrWhiteSpace(criteria.Notes)) { <p class="preserve-lines">@criteria.Notes</p> }
+    </section>
+
+    <section>
+        <h3>Pay and benefits</h3>
+        <dl class="job-dl">
+            <dt>Salary</dt><dd>@(salary ?? "Not disclosed")</dd>
+            <dt>Benefits</dt><dd class="preserve-lines">@(job.Benefits ?? "Not specified")</dd>
+            <dt>Health insurance or HMO</dt><dd class="preserve-lines">@(job.HealthInsurance ?? "Not specified")</dd>
+            <dt>Life insurance</dt><dd class="preserve-lines">@(job.LifeInsurance ?? "Not specified")</dd>
+        </dl>
+    </section>
+
+    <p class="job-safety">@(Model.Published ? "✓ Employer and vacancy reviewed by the WCC Placement Office. This is not a guarantee of safety." : "This vacancy is not confirmed as published and reviewed.") Never pay fees or share passwords, codes, bank details or government IDs to apply. <a href="/portal/contact-placement?jobId=@job.Id">Report a suspicious listing</a></p>
+
+    @if (!Model.Panel)
+    {
+        @if (candidate)
+        {
+            <form id="apply" method="post" action="/portal/applications/@job.Id" class="job-apply">@Html.AntiForgeryToken()
+                <h2>Apply for this job</h2>
+                <p>Your name and note go to this employer. Check the company through an official contact before responding.</p>
+                <label for="cover-note">Application note <small>Introduce yourself and your relevant skills (10 to 4,000 characters).</small></label>
+                <textarea id="cover-note" name="coverNote" minlength="10" maxlength="4000" rows="5" required placeholder="I'm interested in this role because…">@TempData["ApplicationDraft"]</textarea>
+                <label class="workflow-check"><input type="checkbox" name="shareResumeText" value="true"> Share my resume text with this employer (contact details stay masked)</label>
+                <div class="form-footer"><a href="/getting-started#apply-guide">How applying works</a><button class="button" type="submit">Submit application</button></div>
+            </form>
+        }
+        else if (User.Identity?.IsAuthenticated != true)
+        {
+            <div class="job-apply"><h2>Apply for this job</h2><p>Sign in as a student or alumnus to apply.</p><div class="page-actions"><a class="button" href="/login">Sign in</a><a class="button outline" href="/register">Create an account</a></div></div>
+        }
+    }
+</article>

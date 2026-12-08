@@ -1,0 +1,507 @@
+.jobmatch-robot {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+.cat-expression {
+    display: none;
+}
+
+.robot-body {
+    animation: companion-float 6s ease-in-out infinite;
+    transform-origin: 58px 72px;
+}
+
+.robot-wave {
+    transform-origin: 82px 86px;
+    animation: companion-wave 12s ease-in-out infinite;
+}
+
+.robot-eyes {
+    transform-origin: 58px 49px;
+    animation: companion-blink 7s ease-in-out infinite;
+}
+
+.assistant-companion {
+    position: fixed;
+    right: 24px;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: calc(100vw - 32px);
+    pointer-events: none;
+}
+
+.companion-character {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100px;
+    flex: 0 0 100px;
+    pointer-events: auto;
+    border-radius: 24px;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.companion-character:hover {
+    text-decoration: none;
+}
+
+.companion-character .jobmatch-robot {
+    width: 92px;
+    filter: drop-shadow(0 6px 10px #183b6b14);
+}
+
+.companion-name {
+    display: block;
+    padding: 7px 10px;
+    border-radius: 16px;
+    color: white;
+    background: #173f73;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 4px 14px #153f751a;
+}
+
+.companion-bubble {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 12px 14px 17px;
+    border: 1px solid #d9e5f3;
+    border-radius: 17px 17px 3px 17px;
+    background: #fff;
+    box-shadow: 0 8px 28px #173f7314;
+    pointer-events: auto;
+    animation: companion-hello 550ms ease-out both;
+}
+
+.companion-bubble[hidden] {
+    display: none;
+}
+
+.companion-bubble a {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-decoration: none;
+}
+
+.companion-bubble strong {
+    color: #1b416f;
+    font-size: 14px;
+}
+
+.companion-bubble span {
+    color: #637893;
+    font-size: 11px;
+}
+
+.companion-bubble button {
+    display: grid;
+    place-items: center;
+    flex: 0 0 26px;
+    min-width: 26px;
+    min-height: 26px;
+    border: 0;
+    border-radius: 50%;
+    background: #f1f5fa;
+    color: #667c96;
+    font-size: 17px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.assistant-companion a:focus-visible,
+.assistant-companion button:focus-visible {
+    outline: 3px solid #679be2;
+    outline-offset: 4px;
+}
+
+.companion-character:hover .robot-wave,
+.companion-character:focus-visible .robot-wave {
+    animation: companion-wave-hover 700ms ease-in-out 2;
+}
+
+.assistant-guide-robot {
+    width: 90px;
+    margin: -8px 0 16px;
+}
+
+.assistant-chat-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.assistant-chat-identity .jobmatch-robot {
+    width: 47px;
+    flex-shrink: 0;
+}
+
+.assistant-conversation:has([aria-busy='true']) .robot-eyes {
+    animation: companion-thinking 1.2s ease-in-out infinite;
+}
+
+@keyframes companion-float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+@keyframes companion-wave {
+    0%,
+    4%,
+    8%,
+    12%,
+    100% {
+        transform: rotate(0deg);
+    }
+    2%,
+    6%,
+    10% {
+        transform: rotate(-23deg);
+    }
+}
+
+@keyframes companion-wave-hover {
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+    50% {
+        transform: rotate(-25deg);
+    }
+}
+
+@keyframes companion-blink {
+    0%,
+    44%,
+    48%,
+    100% {
+        transform: scaleY(1);
+    }
+    46% {
+        transform: scaleY(0.12);
+    }
+}
+
+@keyframes companion-thinking {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.45;
+    }
+}
+
+@keyframes companion-hello {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 640px) {
+    .assistant-companion {
+        right: 12px;
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        gap: 4px;
+    }
+    .companion-character {
+        width: 76px;
+        flex-basis: 76px;
+    }
+    .companion-character .jobmatch-robot {
+        width: 70px;
+    }
+    .companion-name {
+        padding: 6px 8px;
+        font-size: 9px;
+    }
+    .companion-bubble {
+        gap: 8px;
+        padding: 11px 9px 11px 12px;
+    }
+    .companion-bubble span {
+        display: none;
+    }
+    .companion-bubble strong {
+        font-size: 12px;
+    }
+    .assistant-guide-robot {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .jobmatch-robot *,
+    .companion-bubble {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Robot-cat stage: a short stroll, a hop, then a front-facing rest. */
+.robot-cat .robot-body {
+    animation: cat-hop 16s ease-in-out infinite;
+    transform-origin: 69px 117px;
+}
+
+.robot-cat .robot-eyes {
+    transform-origin: 69px 55px;
+}
+
+.robot-cat .robot-wave {
+    transform-origin: 94px 94px;
+}
+
+.cat-traveler {
+    display: block;
+    width: 88px;
+    animation: cat-stroll 16s ease-in-out infinite;
+}
+
+.cat-walkway {
+    display: block;
+    position: relative;
+    width: 140px;
+    height: 102px;
+    overflow: visible;
+}
+
+.cat-leg-left {
+    transform-origin: 54px 112px;
+    animation: cat-step-left 800ms ease-in-out infinite;
+}
+
+.cat-leg-right {
+    transform-origin: 83px 112px;
+    animation: cat-step-right 800ms ease-in-out infinite;
+}
+
+.cat-tail {
+    transform-origin: 95px 108px;
+    animation: cat-tail-swish 4s ease-in-out infinite;
+}
+
+.assistant-companion {
+    gap: 6px;
+    padding-bottom: 22px;
+}
+
+.companion-character {
+    width: 140px;
+    flex-basis: 140px;
+}
+
+.companion-character .jobmatch-robot {
+    width: 88px;
+}
+
+.companion-bubble {
+    width: 205px;
+}
+
+.companion-bubble a {
+    min-width: 0;
+    flex: 1;
+}
+
+.companion-bubble strong {
+    font-size: 12px;
+    min-height: 32px;
+    line-height: 1.4;
+}
+
+.composer-companion {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 16px;
+    padding: 8px 14px 0;
+    border: 1px solid #e0eaf6;
+    border-radius: 14px;
+    background: linear-gradient(120deg, #f2f7ff, #fcfdff);
+}
+
+.composer-companion .cat-walkway {
+    flex: 0 0 140px;
+}
+
+.cat-encouragement {
+    flex: 1;
+    min-width: 0;
+}
+
+.cat-encouragement strong {
+    display: block;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #244b79;
+}
+
+.cat-encouragement > span {
+    display: block;
+    font-size: 11px;
+    color: #7589a1;
+    margin-top: 3px;
+}
+
+[data-cat-stage].motion-paused *,
+[data-cat-stage].motion-paused .robot-cat * {
+    animation-play-state: paused !important;
+}
+
+@keyframes cat-stroll {
+    0%,
+    7%,
+    65%,
+    100% {
+        transform: translateX(0);
+    }
+    22%,
+    45% {
+        transform: translateX(45px);
+    }
+}
+
+@keyframes cat-hop {
+    0%,
+    26%,
+    34%,
+    70%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+    29%,
+    75% {
+        transform: translateY(-15px) rotate(-3deg);
+    }
+    31%,
+    77% {
+        transform: translateY(-7px) rotate(3deg);
+    }
+}
+
+@keyframes cat-step-left {
+    0%,
+    100% {
+        transform: rotate(-8deg);
+    }
+    50% {
+        transform: rotate(8deg);
+    }
+}
+
+@keyframes cat-step-right {
+    0%,
+    100% {
+        transform: rotate(8deg);
+    }
+    50% {
+        transform: rotate(-8deg);
+    }
+}
+
+@keyframes cat-tail-swish {
+    0%,
+    100% {
+        transform: rotate(-6deg);
+    }
+    50% {
+        transform: rotate(9deg);
+    }
+}
+
+@media (max-width: 640px) {
+    .assistant-companion {
+        right: 8px;
+    }
+    .companion-character {
+        width: 110px;
+        flex-basis: 110px;
+    }
+    .companion-character .cat-walkway {
+        width: 110px;
+        height: 82px;
+    }
+    .companion-character .cat-traveler,
+    .companion-character .jobmatch-robot {
+        width: 65px;
+    }
+    .companion-bubble {
+        width: 155px;
+    }
+    .companion-bubble strong {
+        min-height: 0;
+        font-size: 11px;
+    }
+    .composer-companion {
+        flex-wrap: wrap;
+        gap: 6px 10px;
+        padding: 6px 10px 10px;
+    }
+    .composer-companion .cat-walkway {
+        flex-basis: 118px;
+        width: 118px;
+        height: 88px;
+    }
+    .composer-companion .cat-traveler {
+        width: 70px;
+    }
+    .cat-encouragement {
+        min-width: 110px;
+    }
+    .cat-encouragement strong {
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cat-traveler,
+    .robot-cat *,
+    .cat-walkway * {
+        animation: none !important;
+    }
+}
+
+/* Let the cat sit naturally beside the composer, without a card or backdrop. */
+.composer-companion {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    padding: 2px 0 0;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+.cat-encouragement strong {
+    color: #44617e;
+    font-size: 12px;
+    font-weight: 600;
+}
+.cat-encouragement > span {
+    color: #9aa7b7;
+    font-size: 10px;
+}
+.assistant-companion {
+    padding-bottom: 0;
+}
+

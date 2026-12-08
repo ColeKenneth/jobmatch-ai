@@ -1,0 +1,69 @@
+@{ var signedIn = User.Identity?.IsAuthenticated == true; var candidate = User.IsInRole("Student") || User.IsInRole("Alumni"); }
+<link rel="stylesheet" href="/css/jobmatch-guide-next.css" asp-append-version="true">
+<main class="page-container jm-guide" id="guide-top">
+    <header class="jg-hero">
+        <div class="jg-hero-copy"><p class="jg-kicker">WCC CAREER GUIDE / GETTING STARTED</p><h1>Your next chapter<br><span>starts here.</span></h1><p>From your first resume to your next career opportunity. Discover how JobMatchAI connects students, alumni and employers.</p>
+        <div class="jg-actions"><a class="jg-btn jg-gold" href="#register-guide">Start your journey →</a><a class="jg-btn jg-light" href="#jobmatch-overview"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 7 7 5-7 5z"/></svg>Watch introduction</a></div></div>
+        <aside class="jg-buddy"><div class="jg-mascot" data-registration-mood="happy"><span class="jg-spark" aria-hidden="true">✦</span>@await Html.PartialAsync("_Robot")</div><div class="jg-buddy-copy"><strong>Hi, I'm Jay-Jay!</strong><p>I'll guide you one step at a time.</p></div></aside>
+    </header>
+    <nav class="jg-nav" aria-label="Guide sections"><a href="#register-guide" class="jg-selected">@await Html.PartialAsync("_Icon", "graduation")<span>01 · Get started</span></a><a href="#apply-guide">@await Html.PartialAsync("_Icon", "briefcase")<span>02 · Find opportunities</span></a><a href="#employer-guide">@await Html.PartialAsync("_Icon", "team")<span>03 · Hire talent</span></a><a href="#help-guide">@await Html.PartialAsync("_Icon", "info")<span>04 · Help &amp; FAQs</span></a></nav>
+    <div class="jg-section-heading"><p class="jg-kicker">YOUR CAREER PATH</p><h2>Find the right guide for you</h2></div>
+    <div class="jg-roles">
+        <article><span class="jg-icon">@await Html.PartialAsync("_Icon", "graduation")</span><span class="jg-art" aria-hidden="true">@await Html.PartialAsync("_Icon", "certificate")</span><h3>Get Started</h3><p>Set up your profile, build your resume and prepare for success.</p><a href="#register-guide">Explore guide <span>→</span></a></article>
+        <article><span class="jg-icon">@await Html.PartialAsync("_Icon", "chat")</span><span class="jg-art" aria-hidden="true">@await Html.PartialAsync("_Icon", "briefcase")</span><h3>Find Opportunities</h3><p>Discover jobs, internships and programs that fit your goals.</p><a href="#apply-guide">Explore guide <span>→</span></a></article>
+        <article><span class="jg-icon">@await Html.PartialAsync("_Icon", "team")</span><span class="jg-art" aria-hidden="true">@await Html.PartialAsync("_Icon", "school")</span><h3>Hire Talent</h3><p>Learn how employers connect with and recruit WCC talent.</p><a href="#employer-guide">Explore guide <span>→</span></a></article>
+        <article><span class="jg-icon">@await Html.PartialAsync("_Icon", "info")</span><span class="jg-art" aria-hidden="true">@await Html.PartialAsync("_Icon", "chat")</span><h3>Help &amp; FAQs</h3><p>Get answers, tips and support for using JobMatchAI.</p><a href="#help-guide">Explore guide <span>→</span></a></article>
+    </div>
+    <section class="jg-card jg-video" id="jobmatch-overview" aria-labelledby="overview-title">
+        <figure class="guide-overview-media" data-intro-player>
+            <div class="guide-video-frame">
+                <div class="guide-video-screen">
+                    <video controls playsinline preload="none" tabindex="0"
+                           poster="/videos/jobmatch/jobmatch-introduction-poster.jpg"
+                           aria-label="JobMatchAI introduction video" aria-describedby="overview-caption" data-intro-video>
+                        <source src="/videos/jobmatch/jobmatch-introduction.mp4" type="video/mp4">
+                        Your browser does not support this video. <a href="/videos/jobmatch/jobmatch-introduction.mp4">Open the introduction video</a>.
+                    </video>
+                    <button class="guide-video-play" type="button" data-intro-play aria-label="Play the JobMatchAI introduction" hidden>
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+                    </button>
+                </div>
+                <div class="guide-video-bottomline"><span data-intro-status role="status">Press play to begin</span></div>
+            </div>
+            <p class="guide-video-error" data-intro-error hidden>Having trouble playing? <a href="/videos/jobmatch/jobmatch-introduction.mp4">Open the video directly</a> or follow the written guides below.</p>
+            <div class="guide-video-finish" data-intro-finish hidden><span><strong>Ready?</strong> Pick a guide below.</span> <a href="#apply-guide">How to apply</a></div>
+        </figure>
+        <div><p class="jg-kicker">WATCH &amp; LEARN</p><h2 id="overview-title">Meet JobMatchAI</h2><p id="overview-caption">Watch our introduction to the platform, then use the written guides at your own pace.</p><p>Build your career profile, understand your matches and manage applications in one place.</p><a class="jg-btn" href="#register-guide">Explore the steps →</a></div>
+    </section>
+    <section class="jg-card" id="register-guide"><p class="jg-kicker">01 / ACCOUNT SETUP</p><h2>Create your account</h2><ol class="jg-steps">
+        <li><strong>Choose your account type</strong><p>Select Student, Alumni or Employer and provide the requested information.</p></li>
+        <li><strong>Verify your email</strong><p>Use the latest six-digit code sent to your email. Never share the code or password.</p></li>
+        <li><strong>Complete your career profile</strong><p>Choose your program if applicable, or set up your company profile if you are an employer. School and company verification are separate from self-reported information.</p></li></ol>
+        <a class="jg-btn" href="@(signedIn ? "/dashboard" : "/register")">@(signedIn ? "Open workspace" : "Create an account") →</a>
+    </section>
+    <section class="jg-card" id="apply-guide"><p class="jg-kicker">02 / CAREER JOURNEY</p><h2>Find and apply for opportunities</h2><ol class="jg-steps">
+        <li><strong>Upload your resume</strong><p>Upload a readable PDF or DOCX. Review the detected skills and background, and add missing details. Certifications are optional.</p></li>
+        <li><strong>Explore job matches</strong><p>Compare skills, program, credentials and experience with vacancy requirements. Scores are guidance, not hiring decisions.</p></li>
+        <li><strong>Search and filter</strong><p>Explore full-time, part-time and internship/OJT roles. Career examples are for exploration; external openings are not WCC-verified.</p></li>
+        <li><strong>Apply and follow up</strong><p>Apply to an actual approved vacancy or follow the external employer's instructions. Track your applications and inbox.</p></li></ol>
+        <div class="jg-actions"><a class="jg-btn" href="/jobs">Browse jobs →</a>@if(candidate){<a class="jg-btn jg-outline" href="/portal/recommendations">My job matches</a>}</div>
+    </section>
+    <section class="jg-card" id="employer-guide"><p class="jg-kicker">03 / RECRUITMENT</p><h2>Hire WCC students and alumni</h2><ol class="jg-steps">
+        <li><strong>Set up your company</strong><p>Provide accurate company information for Placement Office review.</p></li>
+        <li><strong>Create a vacancy</strong><p>Describe the role, required skills and accepted programs. Submit for approval before publication.</p></li>
+        <li><strong>Manage recruitment</strong><p>Review applications, communicate with candidates and update hiring status.</p></li></ol>
+        @if(User.IsInRole("Employer")){<a class="jg-btn" href="/portal/manage-jobs">Manage jobs →</a>}else if(!signedIn){<a class="jg-btn" href="/register">Register as an employer →</a>}
+    </section>
+    <section class="jg-help" id="help-guide"><div data-registration-mood="happy">@await Html.PartialAsync("_Robot")</div><div><p class="jg-kicker">YOUR AI CAREER BUDDY</p><h2>Not sure what to do next?</h2><p>Ask Jay-Jay about resume preparation, interviews and career opportunities in English, Filipino or Taglish. AI guidance can be imperfect; check important information.</p><a class="jg-btn jg-gold" href="/assistant">Chat with Jay-Jay →</a> @if(candidate){<a class="jg-btn jg-light" href="/portal/contact-placement">Contact Placement Office</a>}</div></section>
+    <section class="jg-card jg-faq" aria-labelledby="faq-title"><p class="jg-kicker">QUICK ANSWERS</p><h2 id="faq-title">Frequently asked questions</h2>
+        <details><summary>Do I need a certification?</summary><p>No. Add certifications if you have them. Detected credentials still require review and verification.</p></details>
+        <details><summary>Can I browse without registering?</summary><p>You can browse public jobs and skills. Sign in for personalized matches and applications.</p></details>
+        <details><summary>Are all job listings verified by WCC?</summary><p>Approved WCC vacancies are reviewed by the Placement Office. External listings and illustrative career examples are separate.</p></details>
+        <details><summary>How is my resume used?</summary><p>Resume information supports profile review and matching. Review detected information and sharing options before applying.</p></details>
+        <details><summary>What if I forget my password?</summary><p>Use <a href="/forgot-password">Forgot password</a> and follow the email code instructions. Staff accounts are reset by an administrator.</p></details>
+        <details><summary>Can Jay-Jay apply for me?</summary><p>No. Jay-Jay offers guidance; you control applications and account changes.</p></details>
+        <a class="jg-top" href="#guide-top">Back to top ↑</a>
+    </section>
+</main>
+<script src="/js/jobmatch-guide-next.js" asp-append-version="true" defer></script>
+<script type="module" src="/js/jobmatch-introduction.js?v=1"></script>

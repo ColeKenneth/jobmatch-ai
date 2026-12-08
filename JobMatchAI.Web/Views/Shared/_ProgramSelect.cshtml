@@ -1,0 +1,19 @@
+@using JobMatchAI.Domain
+@model string
+@{
+    var current = Model ?? "";
+    var known = AcademicPrograms.KnownCode(current);
+}
+<label>Degree program
+    <select name="Program" required>
+        <option value="">Choose your program</option>
+        @foreach (var program in AcademicPrograms.All)
+        {
+            <option value="@program.Code" selected="@(known == program.Code)">@program.Name (@program.Code)</option>
+        }
+        @if (known == null && current.Length > 0)
+        {
+            <option value="@current" selected>@current (as previously entered)</option>
+        }
+    </select>
+</label>

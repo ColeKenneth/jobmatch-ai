@@ -1,0 +1,23 @@
+@model string
+@using JobMatchAI.Web.Services
+@{ var sections = ResumeReview.Extract(Model); sections["Certifications"] = ResumeReview.CertificationCandidates(Model); if(sections["Certifications"].Count == 0) sections.Remove("Certifications"); }
+<section class="card guide-section pf21-review"><p class="eyebrow">Automatic resume review · private</p><h2>Background &amp; credentials</h2><p>Your resume automatically fills this private background preview. Existing account and school records are preserved. Review missing or incorrect information before sharing. Extracted claims are not verified credentials.</p>
+@if (User.Identity?.IsAuthenticated == true && (User.IsInRole("Student") || User.IsInRole("Alumni"))) {
+    var candidateName = ResumeReview.NameCandidate(Model);
+    var registeredName = User.Identity?.Name;
+    if (ResumeReview.NameDiffers(candidateName, registeredName)) {
+        <article class="jm-review-card pf21-identity-review"><p class="eyebrow">Identity review</p><h3>Check your registered name</h3><p>Registered name: <strong>@registeredName</strong></p><p>Possible name in resume: <strong>@candidateName</strong></p><p>This may be a formatting difference or an incorrect document. Your account name has not changed. Confirm ownership and request correction if needed.</p><a class="button outline" href="/portal/contact-placement">Request name review</a></article>
+    }
+}
+<div class="jm-review-grid">
+@foreach (var reviewSection in sections)
+{
+    <details class="jm-review-card pf21-detection">
+        <summary><span class="pf21-detection-title"><span class="pf21-state @(reviewSection.Value.Count > 0 ? "found" : "missing")">@(reviewSection.Value.Count > 0 ? "Detected · review" : "Not detected")</span><strong>@(reviewSection.Key == "Experience" ? "Experience & projects" : reviewSection.Key)</strong></span></summary>
+        @if (reviewSection.Value.Count > 0) { <ul>@foreach (var line in reviewSection.Value) { <li>@line</li> }</ul> }
+        else { <p>No matching section detected. Review the extracted text or upload a text-based PDF or DOCX if information is missing.</p> }
+    </details>
+}
+</div>
+@if(User.IsInRole("Student")){<a class="button outline" href="/portal/skills">Review skills &amp; certifications</a>}else{<a class="button outline" href="/portal/alumni">Review profile</a> <a class="button outline" href="/portal/employment">Review experience</a>}
+</section>

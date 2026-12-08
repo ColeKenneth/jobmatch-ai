@@ -1,0 +1,8 @@
+@inject JobMatchAI.Web.Services.PrivateResumeStore ResumeArchive
+@{ var owner = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!); var original = ResumeArchive.HasResume(owner) ? ResumeArchive.Get(owner) : null; }
+@if (original != null) {
+<section class="card guide-section jm-document"><p class="eyebrow">Private document</p><h2>Resume preview</h2><p>@original.Value.Name</p>
+@if (original.Value.Type == "application/pdf") { <iframe class="jm-pdf-preview" title="Your private PDF resume" src="/portal/resume/preview"></iframe> }
+else { <p>Word document — review the extracted text below or download the original to see its layout.</p> }
+<a class="button outline" href="/portal/resume/download">Download original</a></section>
+}

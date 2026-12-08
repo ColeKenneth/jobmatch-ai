@@ -1,0 +1,11 @@
+@model ThreadModel
+@{var staff=User.IsInRole("Admin")||User.IsInRole("PlacementOfficer");var me=User.FindFirstValue(ClaimTypes.NameIdentifier);}
+<div class="inbox26"><a class="workflow-back" href="/portal/inbox">← Back to inbox</a><div class="in26-thread-grid">
+<section class="card workflow-conversation in26-conversation"><header class="workflow-thread-header"><div><p class="eyebrow">@Model.Conversation.Kind · @Model.Conversation.Status</p><h1>@Model.Conversation.Subject</h1></div>@if(staff&&Model.Conversation.Kind=="Support"){<form method="post" action="/portal/inbox/@Model.Conversation.Id/resolve">@Html.AntiForgeryToken()<input type="hidden" name="resolved" value="@(Model.Conversation.Status=="Open"?"true":"false")"><button class="button outline">@(Model.Conversation.Status=="Open"?"Mark resolved":"Reopen request")</button></form>}</header>
+<div class="workflow-messages" aria-label="Conversation messages" data-message-scroll>
+@foreach(var m in Model.Messages){<article class="workflow-message @(m.SenderUserId.ToString()==me?"is-mine":"")"><header><strong>@m.SenderName</strong><time datetime="@m.CreatedAt.ToString("O")">@m.CreatedAt.ToString("dd MMM · HH:mm") UTC</time></header><p class="preserve-lines">@m.Body</p></article>}
+</div>
+@if(Model.Conversation.Status=="Open"){<form method="post" action="/portal/inbox/@Model.Conversation.Id" class="workflow-composer">@Html.AntiForgeryToken()<label for="reply">Your message</label><div><textarea id="reply" name="message" maxlength="4000" rows="2" required placeholder="Write your message…" data-enter-send>@TempData["MessageDraft"]</textarea><button class="button">Send ↑</button></div><small>Enter to send · Only this conversation’s participants and authorized staff can read it.</small></form>}
+else{<p class="workflow-resolved">This request is resolved. Staff can reopen it if further help is needed.</p>}
+</section><aside class="in26-panel in26-rail"><partial name="_InboxCareerTools" /></aside></div><a class="workflow-back" href="/portal/inbox/@Model.Conversation.Id">Refresh conversation</a>
+</div>

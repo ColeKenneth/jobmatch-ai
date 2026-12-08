@@ -1,0 +1,84 @@
+@model List<JobPostingDto>
+@{
+    var draft = ViewData["JobDraft"] as JobPostingDto ?? new JobPostingDto();
+    var criteria = ViewData["Criteria"] as VacancyCriteriaForm ?? new VacancyCriteriaForm(VacancyCriteria.Parse(draft.Requirements), [], new HashSet<Guid>());
+    var status = ViewData["EmployerStatus"] as EmployerStatus;
+    var hasDraft = !string.IsNullOrWhiteSpace(draft.Title) || !string.IsNullOrWhiteSpace(draft.Description);
+    (string Label, string Css) State(JobPostingDto job) =>
+        !job.IsActive ? ("Closed", "") :
+        job.Deadline is { } deadline && deadline <= DateTime.UtcNow ? ("Deadline passed", "wait") :
+        status?.ApprovedJobIds.Contains(job.Id) == true ? ("Published", "ok") : ("Awaiting review", "wait");
+}
+<link rel="stylesheet" href="/css/jobmatch-vacancies-50.css" asp-append-version="true">
+<div class="jm50-vacancies">
+<header class="jm50-hero jm54-banner"><div class="jm54-copy"><div>
+        <p class="jm50-kicker">WCC · EMPLOYER PORTAL</p>
+        <h1>Vacancies</h1>
+        <p>Post vacancies with clear matching criteria. The Placement Office reviews each one before candidates can see it.</p>
+        <div class="page-actions"><a class="button" href="#create" data-open-details="create">Post a vacancy</a></div>
+    </div></div><div class="jm54-art" aria-hidden="true"><div class="jm54-robot"><partial name="_CareerGuideMascot" model='"workspace"' /></div><div class="jm54-greeting"><strong>Hi, I’m Jay-Jay!</strong><p>I’m here to help you take your next step.</p></div></div></header>
+@if (status is { Verified: false })
+{
+    <p class="csharp-alert" role="status">Your company is awaiting verification by the Placement Office. You can prepare vacancies now; they are published after your company is verified and each vacancy is approved.</p>
+}
+
+<section class="card guide-section">
+    <div class="workflow-list-heading"><h2>Your vacancies</h2><span class="workflow-chip">@Model.Count</span></div>
+    @if (Model.Count == 0)
+    {
+        <p>You have not posted a vacancy yet. Use <strong>Post a vacancy</strong> to create your first one.</p>
+    }
+    @foreach (var job in Model)
+    {
+        var state = State(job);
+        <div class="vacancy-row">
+            <div>
+                <h3><a href="/jobs/@job.Id">@job.Title</a></h3>
+                <p>@job.Location · @Labels.Of(job.EmploymentType)@(job.Deadline is { } d ? $" · Closes {d.AddHours(8):MMM d, yyyy}" : "") · @job.Applications applicant@(job.Applications == 1 ? "" : "s")</p>
+            </div>
+            <span class="status-pill @state.Css">@state.Label</span>
+            <div class="page-actions">
+                <a class="button outline" href="/portal/manage-jobs/@job.Id/edit">Edit</a>
+                <form method="post" action="/portal/manage-jobs/@job.Id/@(job.IsActive ? "close" : "reopen")">@Html.AntiForgeryToken()<button class="button outline">@(job.IsActive ? "Close" : "Reopen")</button></form>
+            </div>
+        </div>
+    }
+</section>
+
+<details id="create" class="card guide-section create-panel" open="@(Model.Count == 0 || hasDraft)">
+    <summary><h2>Post a vacancy</h2><span>Title, description and matching criteria</span></summary>
+    <form method="post" action="/portal/manage-jobs" class="jm50-form">@Html.AntiForgeryToken()
+        <div class="jm50-columns"><div class="jm50-column"><section class="jm50-card">
+        <h3 class="form-section-title"><span>1</span> Basics</h3>
+        <div class="csharp-form-grid">
+            <label>Job title<input name="Title" value="@draft.Title" maxlength="50" required></label>
+            <label>Location<input name="Location" value="@draft.Location" maxlength="100" required placeholder="e.g. Quezon City or Remote"></label>
+            <label>Employment type<select name="EmploymentType">@foreach (var type in Enum.GetValues<EmploymentType>()) { <option value="@((int)type)" selected="@(draft.EmploymentType == type)">@Labels.Of(type)</option> }</select></label>
+            <label>Application deadline (optional) <small>Philippine time; the listing closes at the end of that day.</small><input type="date" name="Deadline" value="@draft.Deadline?.ToString("yyyy-MM-dd")" min="@DeadlineRules.PhilippineToday.ToString("yyyy-MM-dd")"></label>
+        </div>
+        </section><section class="jm50-card"><h3 class="form-section-title"><span>2</span> Description &amp; how to apply</h3><label>Description and how to apply<textarea name="Description" rows="5" required>@draft.Description</textarea></label>
+
+        </section><section class="jm50-card"><h3 class="form-section-title"><span>3</span> Requirements</h3>
+        <div class="csharp-form-grid">
+            <label>Minimum experience (years)<input type="number" name="MinExperienceYears" min="0" max="50" value="@draft.MinExperienceYears"></label>
+            <label>Preferred skills (optional) <small>Nice-to-have skills; not used for scoring.</small><input name="PreferredSkills" value="@draft.PreferredSkills" maxlength="150"></label>
+        </div>
+        <label>Other qualifications (optional) <small>Duties-related qualifications not covered by the matching criteria below.</small><textarea name="Requirements" maxlength="600" rows="3">@criteria.Criteria.Notes</textarea></label>
+        </section></div><div class="jm50-column"><section class="jm50-card"><h3 class="form-section-title"><span>4</span> Matching criteria</h3><div class="jm50-criteria"><partial name="_VacancyCriteriaFields" model="criteria" /></div></section>
+
+        <section class="jm50-card"><h3 class="form-section-title"><span>5</span> Pay, benefits &amp; eligibility</h3>
+        <div class="csharp-form-grid">
+            <label>Minimum salary in PHP (optional)<input type="number" name="MinSalary" value="@draft.MinSalary" min="0" step="0.01"></label>
+            <label>Maximum salary in PHP (optional)<input type="number" name="MaxSalary" value="@draft.MaxSalary" min="0" step="0.01"></label>
+        </div>
+        <partial name="_VacancyDetailsFields" model="draft" />
+        </section></div></div>
+        <div class="form-footer jm50-submit">
+            <p>After you submit, the Placement Office reviews the vacancy before candidates can see it.</p>
+            <button class="button">Submit for review</button>
+        </div>
+    </form>
+</details>
+
+</div>
+<script src="/js/jobmatch-vacancies-50.js" asp-append-version="true" defer></script>

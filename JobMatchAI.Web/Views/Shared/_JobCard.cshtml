@@ -1,0 +1,37 @@
+@model JobCardView
+@{
+    var job = Model.Item.Job;
+    var skills = Model.Item.RequiredSkills;
+    var matched = Model.MySkills == null ? 0 : skills.Count(s => Model.MySkills.Contains(s.Id));
+    var salary = Labels.Salary(job.MinSalary, job.MaxSalary, job.SalaryPeriod);
+    var closes = Labels.Closes(job.Deadline);
+}
+<article class="job-item @(Model.Selected ? "is-selected" : "")" id="job-@job.Id">
+    <span class="job-logo" aria-hidden="true">@Labels.Initials(Model.Item.CompanyName)</span>
+    <div class="job-item-body">
+        <h3><a class="job-item-link" href="@Model.Href" data-job-id="@job.Id" data-panel-href="@Model.PanelHref" aria-current="@(Model.Selected ? "true" : null)">@job.Title</a></h3>
+        <p class="job-company">@Model.Item.CompanyName <span class="jm-company-trust">@((Model.Item.CompanyName ?? "").StartsWith("[DEMO] ") ? "Demo approval · fictional" : "✓ WCC reviewed employer")</span></p>
+        @{ var programs = VacancyCriteria.Parse(job.Requirements).Programs; }
+        @if (programs.Count > 0) { <p class="job-meta">Accepted programs: @string.Join(", ", programs)</p> }
+        <p class="job-meta">@job.Location · @Labels.Of(job.EmploymentType)@(salary == null ? "" : " · " + salary)</p>
+        <div class="jm-job-facts"><span>@(job.MinExperienceYears == 0 ? "No minimum experience specified" : $"Minimum experience: {job.MinExperienceYears} yr")</span><span>@(salary == null ? "Pay not disclosed" : salary)</span></div>
+        @if (!string.IsNullOrWhiteSpace(job.Description)) { <p class="jm-job-summary">@job.Description</p> }
+        @if (skills.Count > 0)
+        {
+            <ul class="job-skill-tags" aria-label="Required skills">
+                @foreach (var skill in skills.Take(4))
+                {
+                    var mine = Model.MySkills?.Contains(skill.Id) == true;
+                    <li class="@(mine ? "mine" : "")">@(mine ? "✓ " : "")@skill.Name</li>
+                }
+                @if (skills.Count > 4) { <li class="more">+@(skills.Count - 4) more</li> }
+            </ul>
+        }
+        <p class="job-foot">
+            @if (Model.Score is { } score) { var band = MatchBands.Of(score); <span class="match-score-badge @band.Css">@score.ToString("0", System.Globalization.CultureInfo.InvariantCulture)% match</span> }
+            <span>@Labels.Posted(job.PostedDate)</span>
+            @if (closes != null) { <span class="@(Labels.ClosingSoon(job.Deadline) ? "soon" : "")">@closes</span> }
+            @if (Model.MySkills != null && skills.Count > 0) { <span class="match-badge @(matched == skills.Count ? "full" : matched == 0 ? "none" : "")">You have @matched of @skills.Count skills</span> }
+        </p>
+    </div>
+</article>

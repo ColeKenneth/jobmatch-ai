@@ -1,0 +1,7 @@
+@model string
+@{
+    var initials = Labels.Initials(Model);
+    var key = Model.Trim().ToLowerInvariant();
+    var tone = key.Contains("coalition") ? "blue" : key.Contains("fluence") ? "violet" : key.Contains("creative force") ? "navy" : "slate";
+}
+<span class="job-logo j29-company-logo j29-logo-@tone" aria-hidden="true">@initials</span>

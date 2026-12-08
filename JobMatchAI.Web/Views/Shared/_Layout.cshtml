@@ -1,0 +1,125 @@
+@inject Microsoft.Extensions.Configuration.IConfiguration DemoConfig
+@inject JobMatchAI.Web.Services.PrivateProfilePhotos ProfilePhotos
+@{ var portal = ViewData["Portal"] as bool? == true; var chat = Context.Request.Path == "/portal/assistant"; var sidebar = User.Identity?.IsAuthenticated == true; var activeRole = new[] { "Admin", "PlacementOfficer", "Employer", "Alumni", "Student" }.FirstOrDefault(roleName => User.IsInRole(roleName)); }
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#173f75">
+<title>@ViewData["Title"] | WCC JobMatchAI</title>
+<link rel="icon" type="image/x-icon" href="/favicon.ico" asp-append-version="true">
+<link rel="manifest" href="/manifest.webmanifest">
+@foreach (var sheet in new[] { "jobmatch-fonts", "jobmatch-current", "jobmatch-stitch", "jobmatch-navigation", "jobmatch-assistant", "jobmatch-robot", "jobmatch-onboarding", "jobmatch-controls" }) { <link rel="stylesheet" href="/css/@(sheet).css" asp-append-version="true"> }
+<link rel="stylesheet" href="/vendor/flatpickr/flatpickr.min.css">
+<link rel="stylesheet" href="/css/csharp-portal.css" asp-append-version="true">
+@if(chat) { <link rel="stylesheet" href="/css/jobmatch-chat-room.css" asp-append-version="true"> }
+<link rel="stylesheet" href="/css/jobmatch-responsive.css" asp-append-version="true">
+<link rel="stylesheet" href="/css/jobmatch-system.css" asp-append-version="true">
+@if(!chat) { <link rel="stylesheet" href="/css/jobmatch-catchat.css" asp-append-version="true"> }
+<link rel="stylesheet" href="/css/jobmatch-polish.css" asp-append-version="true">
+<link rel="stylesheet" href="/css/jobmatch-future.css" asp-append-version="true">
+<link rel="stylesheet" href="/css/jobmatch-premium.css" asp-append-version="true">
+<link rel="stylesheet" href="/css/jobmatch-adaptive.css" asp-append-version="true">
+<link rel="stylesheet" href="/css/jobmatch-home-next.css" asp-append-version="true">
+<link rel="stylesheet" href="/css/jobmatch-auth-next.css" asp-append-version="true">
+@if (User.IsInRole("Admin") || User.IsInRole("PlacementOfficer")) {
+<link rel="stylesheet" href="/css/jobmatch-staff-next.css" asp-append-version="true">
+<script src="/js/jobmatch-staff-next.js" asp-append-version="true" defer></script>
+}
+<link rel="stylesheet" href="/css/jobmatch-career-premium.css" asp-append-version="true">
+<link rel="stylesheet" href="/css/jobmatch-portal-refined.css" asp-append-version="true">
+<link rel="stylesheet" href="/css/jobmatch-workspace-54.css" asp-append-version="true">
+<link rel="apple-touch-icon" href="/images/jobmatch/current/app-icon-192.png">
+</head>
+<body id="page-top" class="stitch-ui @(portal ? "portal-page" : "public-page") @(sidebar ? "has-sidebar" : "") @(activeRole != null ? "jm-workspace-" + activeRole.ToLowerInvariant() : "")">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header @(User.Identity?.IsAuthenticated == true ? "has-account" : "")">
+<a class="brand" href="/" aria-label="WCC JobMatchAI home">
+<img src="/images/jobmatch/current/wcc-logo.png" alt="World Citi Colleges Quezon City" width="345" height="64">
+<span class="jm-wordmark">JobMatch<span>AI</span></span>
+</a>
+@if (!sidebar && Context.Request.Path == "/register")
+{
+    <div class="jm-public-role-badges" aria-label="Available account types">
+        <span class="jm-role-badge jm-role-student">@await Html.PartialAsync("_Icon", "graduation")<span>Student</span></span>
+        <span class="jm-role-badge jm-role-alumni">@await Html.PartialAsync("_Icon", "certificate")<span>Alumni</span></span>
+        <span class="jm-role-badge jm-role-employer">@await Html.PartialAsync("_Icon", "briefcase")<span>Employer</span></span>
+    </div>
+}
+<details class="compact-menu" data-navigation>
+<summary aria-controls="jobmatch-menu-links" aria-label="Menu">
+<span aria-hidden="true">☰</span>
+<span class="menu-closed-label">Menu</span>
+<span class="menu-open-label">Close menu</span>
+</summary>
+<div class="compact-menu-panel">
+
+<div class="jm-menu-intro"><strong>Explore JobMatchAI</strong><small>Your career and recruitment navigation</small></div>
+<nav id="jobmatch-menu-links" aria-label="Main navigation">@await Html.PartialAsync("_Navigation")</nav>
+<button type="button" class="jm-install-menu" data-jm-install>@await Html.PartialAsync("_Icon", "download") Install JobMatchAI</button>
+<div class="menu-footer">
+<span>Built for your next chapter.</span>
+<span class="menu-keyboard-hint">
+<kbd>Esc</kbd> to close</span>
+</div>
+</div>
+</details>
+@if(User.Identity?.IsAuthenticated == true) { <a class="button outline inbox-shortcut" aria-label="Open inbox" href="/portal/inbox">@await Html.PartialAsync("_Icon", "team")<span>Inbox</span></a><details class="account-menu">
+<summary>
+<span class="profile-avatar">@if (Guid.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var photoOwner) && ProfilePhotos.Exists(photoOwner)) { <img src="/portal/profile-photo/image" width="32" height="32" style="object-fit:cover;border-radius:50%;" alt=""> } else { @(User.Identity.Name?.FirstOrDefault().ToString().ToUpperInvariant() ?? "J") }</span>
+<span class="account-name">@User.Identity.Name</span>
+@{ var role = activeRole; }
+@if(role != null){<span class="jm-role-badge jm-role-@(role.ToLowerInvariant())" title="@role" aria-label="@role account">@await Html.PartialAsync("_Icon", role == "Student" ? "graduation" : role == "Alumni" ? "certificate" : role == "Employer" ? "briefcase" : "team")<span>@(role == "PlacementOfficer" ? "Placement Officer" : role == "Admin" ? "Administrator" : role)</span></span>}
+<span aria-hidden="true">⌄</span>
+</summary>
+<a href="/portal/profile">My profile</a>
+<a href="/portal/account">Account settings</a>
+<form method="post" action="/logout">@Html.AntiForgeryToken()<button type="submit">Log out</button>
+</form>
+</details> } else { <div class="auth-nav">
+<a class="button" href="/register">Register</a>
+<a href="/login">Login</a>
+</div> }
+</header>
+@if (sidebar) { ViewData["NavSidebar"] = true; @:<div class="app-shell"><aside class="app-sidebar" aria-label="Workspace"><nav aria-label="Workspace navigation">@await Html.PartialAsync("_Navigation")</nav></aside>
+ViewData.Remove("NavSidebar"); }
+<main id="main-content" tabindex="-1" class="@(portal ? "portal-main" : "public-main")">
+@if(TempData["Success"] is string success) { <div class="csharp-alert success" role="status">@success</div> }
+@if(TempData["Error"] is string error) { <div class="csharp-alert" role="alert">@error</div> }
+@if (DemoConfig["JobMatch:AutoDemo"] == "true" && Context.Request.Path != "/") { <div role="status" class="jm-compact-demo">Defense preview · Fictional sample records. Do not upload real personal documents.</div> }
+@RenderBody()</main>
+@if (sidebar) { @:</div>
+}
+@if (!chat)
+{
+    @* Jay-Jay floats over every page, the home page included. *@
+    @await Html.PartialAsync("_Companion")
+    @await Html.PartialAsync("_Footer")
+}
+<script src="/js/jobmatch-navigation.js" defer>
+</script>
+<script src="/js/jobmatch-companion.js" asp-append-version="true" defer>
+</script>
+<script src="/vendor/flatpickr/flatpickr.min.js" defer>
+</script>
+<script src="/js/jobmatch-controls.js" asp-append-version="true" defer>
+</script>
+<script src="/js/csharp-portal.js" asp-append-version="true" defer>
+</script>
+<script src="/js/jobmatch-responsive.js" asp-append-version="true" defer></script>
+<script src="/js/jobmatch-polish.js" asp-append-version="true" defer></script>
+@await RenderSectionAsync("Scripts", required: false)
+<script src="/js/jobmatch-registration.js" asp-append-version="true" defer></script>
+<dialog id="jm-install-dialog" aria-labelledby="jm-install-title" class="jm-install-dialog">
+    <form method="dialog"><button class="jm-dialog-close" aria-label="Close installation guide">×</button></form>
+    <img src="/images/jobmatch/current/app-icon-192.png" width="64" height="64" alt="">
+    <h2 id="jm-install-title">Install JobMatchAI</h2>
+    <p data-jm-install-status role="status"></p>
+    <div class="jm-install-steps"><p><strong>Android:</strong> Open Chrome, tap its menu, then Install app or Add to Home screen.</p><p><strong>iPhone / iPad:</strong> Open Safari, tap Share, then Add to Home Screen.</p><p><strong>Windows / Mac:</strong> Use the install option in a supported browser, such as Chrome or Edge.</p></div>
+    <p>Installation requires a supported browser and a secure HTTPS address (or localhost for testing). Account features require a connection to the server.</p>
+    <form method="dialog"><button class="button">Done</button></form>
+</dialog>
+<script src="/js/jobmatch-install.js" asp-append-version="true" defer></script>
+</body>
+</html>

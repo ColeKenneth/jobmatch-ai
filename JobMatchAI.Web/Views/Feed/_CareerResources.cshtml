@@ -1,0 +1,15 @@
+@{
+    var resources = new[] {
+        ("Resume studio", "Build a resume that employers can understand", "Use a clear summary, relevant skills and specific achievements. Tailor your resume to the role and check the extracted information before applying.", "document", "/getting-started", "Read the guide"),
+        ("Career exploration", "Find OJT, internships and part-time opportunities", "Explore roles for your registered program, compare required skills and check the employer and school requirements before applying.", "case", "/jobs", "Explore jobs"),
+        ("Career spotlight", "Five ways to prepare for an interview", "Research the company, review the job description, practise your introduction, prepare examples of your work and plan questions for the interviewer.", "calendar", "/portal/assistant", "Practise with Jay-Jay"),
+        ("Skills development", "Build skills for your next career step", "Explore skills across industries, identify gaps in your profile and record only skills you can demonstrate.", "award", "/skills", "Browse skills" )
+    };
+}
+@foreach (var resource in resources)
+{
+    <article class="card feed18-resource">
+        <div><p class="feed18-kicker">@resource.Item1 · Career guide</p><h2>@resource.Item2</h2><p>@resource.Item3</p><a class="feed18-gold" href="@resource.Item5">@resource.Item6 →</a></div>
+        <img src="/images/jobmatch/current/ws17-@(resource.Item4).svg" alt="" width="124" height="124" loading="lazy" />
+    </article>
+}

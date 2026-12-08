@@ -1,0 +1,617 @@
+/* Conversation first: a contained transcript and compact cat-led composer. */
+.stitch-ui .portal-main:has([data-assistant]) {
+    padding-top: 18px;
+    padding-bottom: 24px;
+}
+.assistant-heading {
+    margin: 0 0 14px;
+    align-items: center;
+}
+.assistant-heading h1 {
+    font-size: clamp(22px, 2vw, 28px);
+    margin: 4px 0;
+    letter-spacing: -0.7px;
+}
+.assistant-heading .assistant-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.6px;
+}
+.assistant-heading p {
+    font-size: 12px;
+}
+.assistant-provider {
+    font-size: 10px;
+    padding: 8px 12px;
+}
+.assistant-workspace {
+    grid-template-columns: 244px minmax(0, 1fr);
+    height: calc(100dvh - 188px);
+    min-height: 520px;
+    margin: 0;
+    border-radius: 18px;
+}
+.assistant-guide {
+    overflow: auto;
+    min-height: 0;
+    padding: 24px 18px;
+    background: #f7f9fd;
+}
+.assistant-guide h2 {
+    font-size: 17px;
+    letter-spacing: -0.3px;
+}
+.assistant-guide > p,
+.assistant-guide p {
+    font-size: 12px;
+    line-height: 1.7;
+}
+.assistant-ideas > summary {
+    display: none;
+}
+.assistant-prompts {
+    margin: 20px 0;
+    gap: 8px;
+}
+.assistant-prompts button,
+.assistant-prompts > a {
+    min-height: 44px;
+    padding: 11px 12px;
+    border-radius: 11px;
+    font-size: 11px;
+}
+.assistant-prompts > a {
+    line-height: 1.6;
+}
+.assistant-note {
+    font-size: 11px;
+    padding-top: 16px;
+}
+.assistant-conversation {
+    min-height: 0;
+}
+.assistant-chat-header {
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    padding: 14px 22px;
+    background: #fff;
+}
+.assistant-chat-header h2 {
+    font-size: 16px;
+    margin-bottom: 3px;
+}
+.assistant-chat-header span {
+    font-size: 10px;
+}
+.assistant-chat-header > div {
+    margin-right: auto;
+}
+.assistant-latest {
+    flex-shrink: 0;
+    border: 0;
+    background: #edf4ff;
+    border-radius: 10px;
+    color: #315d92;
+    font-size: 11px;
+    padding: 9px 10px;
+    cursor: pointer;
+}
+.assistant-latest[hidden] {
+    display: none !important;
+}
+.assistant-messages {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 160px;
+    padding: 22px;
+    scrollbar-width: thin;
+    scrollbar-color: #c7d5e6 transparent;
+    scroll-padding: 16px;
+    overflow-anchor: none;
+}
+.assistant-message {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 14px 18px;
+    border-radius: 16px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 12px #173d6b03;
+}
+.assistant-message p {
+    font-size: 14px;
+    line-height: 1.8;
+}
+.assistant-message--user {
+    width: fit-content;
+    max-width: 85%;
+    background: #edf3fd;
+}
+.assistant-message strong {
+    font-size: 10px;
+    font-weight: 600;
+}
+.assistant-copy {
+    min-height: 30px;
+    padding: 5px 9px;
+    font-size: 10px;
+    margin-top: 9px;
+    background: transparent;
+}
+.assistant-welcome {
+    margin: 35px auto;
+}
+.assistant-status {
+    flex: 0 0 auto;
+    min-height: 22px;
+    padding: 3px 22px;
+    font-size: 10px;
+}
+.assistant-retry {
+    flex: 0 0 auto;
+    min-height: 30px;
+    margin: 4px 22px 8px;
+    padding: 5px 10px;
+}
+.assistant-composer {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 5px 12px;
+    padding: 10px 22px 12px;
+    background: #fff;
+}
+.assistant-composer > .composer-companion,
+.assistant-input-label,
+.assistant-input-row,
+.assistant-consent-row,
+.assistant-keyboard-hint {
+    grid-column: 1 / -1;
+}
+.assistant-input-label {
+    margin: 0;
+    font-size: 10px;
+}
+.assistant-input-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    min-width: 0;
+}
+.stitch-ui .assistant-input-row > textarea {
+    flex: 1;
+    width: 0;
+    min-width: 0;
+    min-height: 48px;
+    max-height: 112px;
+    padding: 11px 13px;
+    resize: none;
+    border-radius: 13px;
+    font-size: 14px;
+    line-height: 1.6;
+    background: #fbfcff;
+}
+.stitch-ui .assistant-input-row > .button {
+    min-width: 78px;
+    min-height: 48px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+.stitch-ui .assistant-consent-row {
+    margin: 4px 0 0;
+    border: 0;
+    padding: 2px 0;
+    gap: 8px;
+    grid-template-columns: 16px minmax(0, 1fr);
+}
+.stitch-ui .assistant-consent-row > input[type='checkbox'] {
+    width: 15px;
+    min-width: 15px;
+    height: 15px;
+    min-height: 15px;
+    margin-top: 2px;
+}
+.assistant-consent > strong {
+    font-size: 10px;
+}
+.assistant-consent > span {
+    font-size: 10px;
+    margin-top: 0;
+    line-height: 1.5;
+}
+.assistant-privacy-details {
+    grid-column: 1;
+    grid-row: 5;
+    margin: 0 0 0 24px;
+    align-self: center;
+}
+.assistant-privacy-details > summary {
+    font-size: 10px;
+}
+.assistant-composer #assistant-privacy {
+    max-height: 78px;
+    overflow: auto;
+    font-size: 10px;
+    margin-top: 5px;
+}
+.stitch-ui .assistant-composer-actions {
+    grid-column: 2;
+    grid-row: 5;
+    border: 0;
+    padding: 0;
+    margin: 0;
+}
+.assistant-send-hint [data-counter] {
+    font-size: 10px;
+}
+.assistant-keyboard-hint {
+    font-size: 10px;
+    margin: 1px 0 0 24px;
+}
+/* The cat remains above Your message, with motion confined to its own small track. */
+.assistant-composer .composer-companion {
+    flex-wrap: nowrap;
+    min-height: 56px;
+    padding: 0;
+    margin: 0 0 2px;
+    gap: 10px;
+}
+.assistant-composer .cat-walkway {
+    width: 88px;
+    flex: 0 0 88px;
+    height: 56px;
+}
+.assistant-composer .cat-traveler,
+.assistant-composer .jobmatch-robot {
+    width: 56px;
+}
+.assistant-composer .cat-traveler {
+    animation: chat-cat-stroll 16s ease-in-out infinite;
+}
+.assistant-composer .robot-cat {
+    animation: chat-cat-hop 16s ease-in-out infinite;
+}
+.assistant-composer .cat-encouragement {
+    min-width: 0;
+}
+.assistant-composer .cat-encouragement strong {
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+.assistant-composer .cat-encouragement > span {
+    font-size: 9px;
+    margin-top: 1px;
+}
+[data-chat-cat][data-mood='thinking'] .robot-eyes,
+[data-chat-cat][data-mood='happy'] .robot-eyes,
+[data-chat-cat][data-mood='concerned'] .robot-eyes,
+[data-chat-cat][data-mood='thinking'] .cat-mouth-default,
+[data-chat-cat][data-mood='happy'] .cat-mouth-default,
+[data-chat-cat][data-mood='concerned'] .cat-mouth-default {
+    opacity: 0;
+}
+[data-chat-cat][data-mood='thinking'] .cat-expression--thinking,
+[data-chat-cat][data-mood='happy'] .cat-expression--happy,
+[data-chat-cat][data-mood='concerned'] .cat-expression--concerned {
+    display: inline;
+}
+[data-chat-cat][data-mood='thinking'] .cat-traveler,
+[data-chat-cat][data-mood='thinking'] .robot-cat,
+[data-chat-cat][data-mood='concerned'] .cat-traveler,
+[data-chat-cat][data-mood='concerned'] .robot-cat {
+    animation: none;
+    transform: none;
+}
+[data-chat-cat][data-mood='thinking'] .cat-leg,
+[data-chat-cat][data-mood='thinking'] .robot-wave,
+[data-chat-cat][data-mood='concerned'] .cat-leg {
+    animation: none;
+}
+[data-chat-cat][data-mood='thinking'] .cat-expression--thinking {
+    transform-origin: 69px 56px;
+    animation: chat-cat-gaze 2.8s ease-in-out infinite;
+}
+[data-chat-cat][data-mood='typing'] .robot-body {
+    transform-origin: 69px 94px;
+    animation: chat-cat-listen 4s ease-in-out infinite;
+}
+[data-chat-cat][data-mood='happy'] .robot-wave {
+    animation: companion-wave-hover 1s ease-in-out 2;
+}
+@keyframes chat-cat-stroll {
+    0%,
+    10%,
+    65%,
+    100% {
+        transform: translateX(0);
+    }
+    28%,
+    48% {
+        transform: translateX(18px);
+    }
+}
+@keyframes chat-cat-hop {
+    0%,
+    30%,
+    38%,
+    100% {
+        transform: translateY(0);
+    }
+    34% {
+        transform: translateY(-4px);
+    }
+}
+@keyframes chat-cat-gaze {
+    0%,
+    100% {
+        transform: translateX(-2px);
+    }
+    50% {
+        transform: translateX(2px);
+    }
+}
+@keyframes chat-cat-listen {
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+    45%,
+    55% {
+        transform: rotate(-3deg);
+    }
+}
+@media (max-width: 900px) {
+    .assistant-workspace {
+        grid-template-columns: 206px minmax(0, 1fr);
+    }
+    .assistant-guide {
+        padding: 20px 14px;
+    }
+}
+@media (max-width: 640px) {
+    .stitch-ui .portal-main:has([data-assistant]) {
+        padding: 12px 10px 20px;
+    }
+    .assistant-heading {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 10px;
+    }
+    .assistant-heading h1 {
+        font-size: 20px;
+    }
+    .assistant-heading .assistant-eyebrow,
+    .assistant-heading > div > p:last-child,
+    .assistant-provider {
+        display: none;
+    }
+    .assistant-workspace {
+        display: flex;
+        flex-direction: column;
+        height: calc(100dvh - 154px);
+        min-height: 560px;
+    }
+    .assistant-guide {
+        flex: 0 0 auto;
+        overflow: visible;
+        padding: 10px 14px;
+    }
+    .assistant-ideas > summary {
+        display: flex;
+        justify-content: space-between;
+        list-style: none;
+        font-size: 11px;
+        font-weight: 600;
+        color: #446181;
+        cursor: pointer;
+    }
+    .assistant-ideas h2 {
+        display: none;
+    }
+    .assistant-prompts {
+        max-height: 145px;
+        overflow: auto;
+        margin: 12px 0 0;
+    }
+    .assistant-conversation {
+        flex: 1;
+    }
+    .assistant-chat-header {
+        padding: 11px 14px;
+        gap: 8px;
+    }
+    .assistant-chat-header h2 {
+        font-size: 14px;
+    }
+    .assistant-messages {
+        padding: 16px 14px;
+        min-height: 160px;
+    }
+    .assistant-message {
+        max-width: 100%;
+        padding: 12px 14px;
+    }
+    .assistant-message p {
+        font-size: 14px;
+    }
+    .assistant-composer {
+        padding: 8px 14px 12px;
+    }
+    .assistant-status {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+    .assistant-composer .cat-walkway {
+        width: 64px;
+        flex-basis: 64px;
+        height: 44px;
+    }
+    .assistant-composer .cat-traveler,
+    .assistant-composer .jobmatch-robot {
+        width: 44px;
+    }
+    .assistant-composer .cat-encouragement > span {
+        display: none;
+    }
+    .stitch-ui .assistant-input-row > textarea {
+        font-size: 16px;
+    }
+    .stitch-ui .assistant-input-row > .button {
+        min-width: 58px;
+        padding: 11px;
+    }
+    .assistant-privacy-details > summary {
+        font-size: 9px;
+    }
+    .assistant-latest {
+        font-size: 10px;
+        padding: 8px;
+    }
+}
+@media (max-height: 650px) {
+    .assistant-workspace {
+        height: auto;
+        min-height: 0;
+    }
+    .assistant-messages {
+        flex: none;
+        height: 45dvh;
+        min-height: 220px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    [data-chat-cat] * {
+        animation: none !important;
+    }
+}
+
+/* Keep the conversation in the viewport; only its transcript scrolls. */
+@media (min-height: 700px) {
+    body.stitch-ui:has([data-assistant]) {
+        height: 100dvh;
+        min-height: 0;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+    body.stitch-ui:has([data-assistant]) > .site-footer {
+        display: none;
+    }
+    body.stitch-ui:has([data-assistant]) > .site-header {
+        flex: 0 0 auto;
+    }
+    .stitch-ui .portal-main:has([data-assistant]) {
+        flex: 1 1 0;
+        width: 100%;
+        min-height: 0;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        padding-bottom: 16px;
+    }
+    .portal-main:has([data-assistant]) > .assistant-heading {
+        flex: 0 0 auto;
+    }
+    .portal-main .assistant-workspace {
+        flex: 1 1 0;
+        min-height: 0;
+        height: auto;
+        grid-template-rows: minmax(0, 1fr);
+    }
+    .assistant-conversation {
+        overflow: hidden;
+    }
+    .assistant-guide {
+        overflow: visible;
+    }
+    .assistant-guide h2 {
+        font-size: 16px;
+    }
+    .assistant-guide .assistant-ideas > p,
+    .assistant-guide .assistant-note {
+        display: none;
+    }
+    .assistant-guide .assistant-prompts {
+        margin: 14px 0 0;
+        gap: 7px;
+    }
+    .assistant-guide .assistant-prompts > * {
+        min-height: 40px;
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+    .assistant-messages {
+        min-height: 80px;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+}
+.assistant-message--model {
+    max-width: 100%;
+}
+.assistant-message--model > p {
+    font-size: 16px;
+    line-height: 1.75;
+}
+.assistant-message--model > strong {
+    font-size: 12px;
+}
+.assistant-messages {
+    scrollbar-gutter: stable;
+}
+.assistant-chat-header > form {
+    margin: 0;
+}
+@media (max-width: 640px) {
+    .assistant-guide {
+        padding: 10px 14px;
+    }
+    .assistant-ideas[open] .assistant-prompts {
+        display: flex;
+        flex-wrap: nowrap;
+        max-height: none;
+        overflow-x: auto;
+        overflow-y: hidden;
+        gap: 6px;
+    }
+    .assistant-ideas[open] .assistant-prompts > * {
+        flex: 0 0 170px;
+        font-size: 11px;
+        padding: 8px;
+    }
+    .assistant-message--user {
+        max-width: 90%;
+    }
+    .assistant-composer .cat-encouragement strong {
+        font-size: 12px;
+    }
+    .assistant-privacy-details {
+        margin-left: 0;
+    }
+    .assistant-keyboard-hint {
+        margin-left: 0;
+    }
+}
+@media (max-width: 640px) and (min-height: 700px) {
+    .assistant-workspace {
+        flex-direction: column;
+    }
+    .assistant-conversation {
+        min-height: 0;
+    }
+}
+/* Short landscape screens and enlarged text may use the page scroll as a fallback. */
+@media (max-height: 699px) {
+    .assistant-guide {
+        overflow: visible;
+    }
+    .assistant-prompts {
+        max-height: none;
+        overflow: visible;
+    }
+    .assistant-messages {
+        height: 50dvh;
+        min-height: 240px;
+    }
+}

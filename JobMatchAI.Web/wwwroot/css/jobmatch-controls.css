@@ -1,0 +1,458 @@
+/* Shared controls. All provider assets are bundled and served by this app. */
+.stitch-ui main .button {
+    border-radius: 11px;
+    min-height: 44px;
+    padding: 11px 18px;
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: 0.1px;
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
+}
+
+.stitch-ui main .button:not(.outline) {
+    background: linear-gradient(135deg, #244e82, #173c70);
+    border: 1px solid #214779;
+    box-shadow: 0 3px 8px #183b6910;
+}
+
+.stitch-ui main .button.outline {
+    background: #fff;
+    border: 1px solid #d6e1ef;
+    color: #355b87;
+    box-shadow: 0 2px 4px #173f7303;
+}
+
+@media (hover: hover) {
+    .stitch-ui main .button:hover:not(:disabled) {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 15px #173f7318;
+    }
+    .stitch-ui main .button.outline:hover {
+        background: #f4f8fd;
+        border-color: #b9cde5;
+    }
+}
+
+.stitch-ui main .button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.stitch-ui main .button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.stitch-ui main .button:focus-visible,
+.stitch-ui .choices:focus-visible {
+    outline: 3px solid #6f9bd5;
+    outline-offset: 3px;
+}
+
+.stitch-ui main select,
+.stitch-ui main input:not([type='checkbox']):not([type='radio']):not([type='hidden']),
+.stitch-ui main textarea {
+    border-radius: 11px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Dropdowns preserve the original select's values, order and form name. */
+.stitch-ui .choices {
+    min-width: 0;
+    width: 100%;
+    margin: 7px 0 0;
+    color: #344e6c;
+    font-size: 13px;
+    font-weight: 400;
+    overflow: visible;
+}
+
+.stitch-ui .choices__inner {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 10px 38px 10px 14px;
+    border: 1px solid #d6e1ee;
+    border-radius: 11px;
+    background: #fbfcff;
+    font-size: 13px;
+    overflow: hidden;
+}
+
+.stitch-ui .choices[data-type*='select-one'] .choices__inner {
+    padding-bottom: 10px;
+}
+
+.stitch-ui .choices__list--single {
+    padding: 0;
+    min-width: 0;
+}
+
+.stitch-ui .choices__list--single .choices__item {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.stitch-ui .choices[data-type*='select-one']::after {
+    width: 7px;
+    height: 7px;
+    right: 17px;
+    border: solid #6a82a0;
+    border-width: 0 1.7px 1.7px 0;
+    transform: translateY(-2px) rotate(45deg);
+    margin-top: -3px;
+    transition: transform 0.16s ease;
+}
+
+.stitch-ui .choices[data-type*='select-one'].is-open::after {
+    transform: translateY(2px) rotate(225deg);
+    margin-top: -3px;
+}
+
+.stitch-ui .choices.is-focused .choices__inner,
+.stitch-ui .choices.is-open .choices__inner {
+    border-color: #81a5d1;
+    border-radius: 11px;
+    box-shadow: 0 0 0 3px #628fcc12;
+}
+
+.stitch-ui .choices.is-open {
+    z-index: 45;
+}
+
+.stitch-ui .choices__list--dropdown,
+.stitch-ui .choices__list[aria-expanded] {
+    z-index: 45;
+    margin: 7px 0 0;
+    padding: 6px;
+    border: 1px solid #dfe7f2;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 14px 38px #183b691a;
+    word-break: normal;
+    overflow-wrap: anywhere;
+}
+
+.stitch-ui .is-flipped .choices__list--dropdown,
+.stitch-ui .is-flipped .choices__list[aria-expanded] {
+    margin: 0 0 7px;
+    border-radius: 13px;
+}
+
+.stitch-ui .choices__list--dropdown .choices__list,
+.stitch-ui .choices__list[aria-expanded] .choices__list {
+    max-height: min(260px, 45svh);
+    overscroll-behavior: contain;
+}
+
+.stitch-ui .choices__list--dropdown .choices__item,
+.stitch-ui .choices__list[aria-expanded] .choices__item {
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.stitch-ui .choices__list--dropdown .choices__item--selectable.is-highlighted,
+.stitch-ui .choices__list[aria-expanded] .choices__item--selectable.is-highlighted {
+    background: #f0f5fd;
+    color: #284e7e;
+}
+
+.stitch-ui .choices__item.is-selected {
+    color: #244f83;
+    font-weight: 600;
+}
+
+.stitch-ui .choices__list--dropdown .choices__item.is-selected::after {
+    content: '✓';
+    margin-left: auto;
+    position: static;
+    opacity: 1;
+    font-size: 12px;
+    color: #678bb7;
+}
+
+.stitch-ui .choices input.choices__input {
+    min-height: 40px;
+    width: 100%;
+    padding: 10px 12px;
+    margin: 0 0 5px;
+    border: 1px solid #e2e9f3;
+    border-radius: 8px;
+    background: #f8fafd;
+    font-size: 12px;
+}
+
+.stitch-ui .choices.is-invalid .choices__inner,
+.stitch-ui .choices[aria-invalid='true'] .choices__inner {
+    border-color: #bd6060;
+}
+
+.control-validation {
+    display: block;
+    margin-top: 6px;
+    color: #a23d3d;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.control-validation[hidden] {
+    display: none;
+}
+
+.stitch-ui .search-bar > .choices {
+    flex: 0 1 220px;
+    width: auto;
+    margin: 0;
+}
+
+.stitch-ui .hero-copy .search-bar > .choices {
+    flex: 1 1 220px;
+}
+
+.stitch-ui .search-bar .choices__inner {
+    background: #f4f7fc;
+    border-color: #edf1f7;
+}
+
+.stitch-ui .placement-filter .choices {
+    max-width: 100%;
+}
+
+.stitch-ui .job-editor[open] {
+    overflow: visible;
+}
+
+/* Calendar popover: soft navy, readable spacing and touch-size day targets. */
+.flatpickr-calendar.jobmatch-calendar {
+    z-index: 80;
+    width: 308px;
+    padding: 12px;
+    border: 1px solid #dfe7f2;
+    border-radius: 16px;
+    box-shadow: 0 16px 46px #173c6b20;
+    background: #fff;
+    font-family: inherit;
+}
+
+.jobmatch-calendar::before,
+.jobmatch-calendar::after {
+    display: none;
+}
+
+.jobmatch-calendar .flatpickr-months {
+    margin: 0 0 10px;
+    align-items: center;
+}
+
+.jobmatch-calendar .flatpickr-month {
+    height: 40px;
+}
+
+.jobmatch-calendar .flatpickr-current-month {
+    padding-top: 7px;
+    font-size: 14px;
+    color: #294d79;
+}
+
+.jobmatch-calendar .flatpickr-current-month .cur-month {
+    font-weight: 650;
+}
+
+.stitch-ui .jobmatch-calendar input.cur-year {
+    width: 55px;
+    min-height: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 0 2px;
+    background: transparent;
+    border: 0;
+    border-radius: 4px;
+    color: #4b6482;
+    font-size: 14px;
+    line-height: 24px;
+    box-shadow: none;
+}
+
+.jobmatch-calendar .flatpickr-months .flatpickr-prev-month,
+.jobmatch-calendar .flatpickr-months .flatpickr-next-month {
+    top: 12px;
+    padding: 12px;
+    height: 38px;
+    width: 38px;
+    border-radius: 10px;
+    color: #5b7697;
+    fill: currentColor;
+}
+
+.jobmatch-calendar .flatpickr-months .flatpickr-prev-month {
+    left: 10px;
+}
+
+.jobmatch-calendar .flatpickr-months .flatpickr-next-month {
+    right: 10px;
+}
+
+.jobmatch-calendar .flatpickr-months .flatpickr-prev-month:hover,
+.jobmatch-calendar .flatpickr-months .flatpickr-next-month:hover {
+    background: #f0f5fc;
+}
+
+.jobmatch-calendar .flatpickr-weekdays {
+    height: 32px;
+}
+
+.jobmatch-calendar span.flatpickr-weekday {
+    color: #93a1b5;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.jobmatch-calendar .flatpickr-days,
+.jobmatch-calendar .dayContainer {
+    width: 282px;
+    min-width: 282px;
+    max-width: 282px;
+}
+
+.jobmatch-calendar .flatpickr-day {
+    height: 38px;
+    line-height: 38px;
+    max-width: 38px;
+    margin: 1px;
+    border-radius: 10px;
+    font-size: 12px;
+    color: #48617f;
+}
+
+.jobmatch-calendar .flatpickr-day.today {
+    border-color: #b6cbe7;
+    background: #f7faff;
+}
+
+.jobmatch-calendar .flatpickr-day:hover,
+.jobmatch-calendar .flatpickr-day:focus {
+    background: #eef4fc;
+    border-color: #eef4fc;
+}
+
+.jobmatch-calendar .flatpickr-day.selected {
+    background: #244f83;
+    border-color: #244f83;
+    color: #fff;
+    box-shadow: 0 3px 8px #244f8320;
+}
+
+.jobmatch-calendar .flatpickr-day.flatpickr-disabled {
+    color: #c2cad6;
+}
+
+.jobmatch-calendar .flatpickr-day.prevMonthDay,
+.jobmatch-calendar .flatpickr-day.nextMonthDay {
+    color: #b8c3d1;
+}
+
+.jobmatch-calendar [role='button']:focus-visible {
+    outline: 2px solid #6f9bd5;
+    outline-offset: 1px;
+}
+
+.stitch-ui main input.flatpickr-input,
+.stitch-ui main input.flatpickr-mobile {
+    padding-right: 42px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23718aa9' stroke-width='1.6' stroke-linecap='round'%3E%3Crect x='4' y='5' width='16' height='16' rx='3'/%3E%3Cpath d='M8 3v4m8-4v4M4 11h16m-11 4h2m3 0h2m-7 3h2'/%3E%3C/svg%3E");
+    background-size: 18px;
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+}
+
+/* Responsive touch controls and layouts;
+no device-specific account connection. */
+@media (max-width: 760px) {
+    .stitch-ui .search-bar {
+        flex-wrap: wrap;
+    }
+    .stitch-ui .search-bar > input[type='search'] {
+        flex-basis: 100%;
+    }
+    .stitch-ui .search-bar > .choices {
+        flex: 1 1 180px;
+        width: auto;
+    }
+    .stitch-ui .search-bar > .button {
+        flex: 0 1 auto;
+    }
+    .stitch-ui .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .stitch-ui .profile-save-actions {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    .stitch-ui .placement-filter {
+        flex-wrap: wrap;
+    }
+    .stitch-ui .choices__list--dropdown .choices__item {
+        min-height: 44px;
+    }
+}
+
+@media (max-width: 420px) {
+    .stitch-ui .search-bar > .choices {
+        flex-basis: 100%;
+    }
+    .stitch-ui .search-bar > .button {
+        width: 100%;
+        flex-basis: 100%;
+    }
+    .stitch-ui main .button {
+        max-width: 100%;
+    }
+    .flatpickr-calendar.jobmatch-calendar {
+        max-width: calc(100vw - 20px);
+    }
+}
+
+@media (pointer: coarse) {
+    .stitch-ui main input:not([type='checkbox']):not([type='radio']):not([type='hidden']),
+    .stitch-ui main select,
+    .stitch-ui main textarea,
+    .stitch-ui .choices__inner,
+    .stitch-ui .choices input.choices__input {
+        font-size: 16px;
+    }
+    .stitch-ui main .button {
+        min-height: 46px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stitch-ui main .button,
+    .stitch-ui .choices::after {
+        transition: none;
+    }
+}
+
+/* Native select controls, shared across all pages. Preserve disabled fields. */
+body.stitch-ui select:not([multiple]):not([size]),
+body.stitch-ui select[size="1"] {
+    appearance: auto;
+    cursor: pointer;
+    min-width: 0;
+    max-width: 100%;
+}
+body.stitch-ui select:disabled { cursor: not-allowed; }
+body.stitch-ui select:focus-visible {
+    outline: 2px solid #477dba;
+    outline-offset: 2px;
+}

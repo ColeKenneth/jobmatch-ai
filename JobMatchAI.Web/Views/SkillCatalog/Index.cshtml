@@ -1,0 +1,60 @@
+@model List<SkillDto>
+@{
+    var query = ViewData["Query"] as string;
+    var shown = Model.Where(skill => string.IsNullOrWhiteSpace(query) || skill.Name.Contains(query, StringComparison.OrdinalIgnoreCase)).ToList();
+}
+<section class="workflow-hero jm54-banner"><div class="jm54-copy"><div><p class="eyebrow">Placement office</p><h1>Skills catalog</h1><p>Resumes are scanned for these skill names, and employers choose required skills from this list. Use the wording that appears in resumes.</p></div><a class="button outline" href="/staff">Staff workspace →</a></div><div class="jm54-art" aria-hidden="true"><div class="jm54-robot"><partial name="_CareerGuideMascot" model='"workspace"' /></div><div class="jm54-greeting"><strong>Hi, I’m Jay-Jay!</strong><p>I’m here to help you take your next step.</p></div></div></section>
+
+@if (Model.Count == 0)
+{
+    <section class="card guide-section">
+        <h2>The catalog is empty</h2>
+        <p>Without skills, uploaded resumes link no skills and vacancies cannot list required skills. Start with the starter set, then edit it to fit WCC programs.</p>
+        <form method="post" action="/staff/skills/starter">@Html.AntiForgeryToken()<button class="button">Add @StarterSkills.All.Count starter skills</button></form>
+    </section>
+}
+
+<section class="card guide-section">
+    <h2>Add a skill</h2>
+    <form method="post" action="/staff/skills">@Html.AntiForgeryToken()
+        <div class="csharp-form-grid">
+            <label>Skill name<input name="name" maxlength="100" required placeholder="e.g. Front Office Operations"></label>
+            <label>Category<select name="category">@foreach (var category in Enum.GetValues<Category>()) { <option value="@((int)category)">@category</option> }</select></label>
+        </div>
+        <label>Description (optional)<input name="description" maxlength="500"></label>
+        <button class="button">Add skill</button>
+    </form>
+</section>
+
+<section class="card guide-section">
+    <div class="workflow-list-heading"><h2>Catalog</h2><span class="workflow-chip">@Model.Count skills</span></div>
+    @if (Model.Count > 0)
+    {
+        <form method="get" action="/staff/skills" class="search-bar"><label class="sr-only" for="skill-q">Search skills</label><input id="skill-q" name="q" value="@query" placeholder="Search skills"><button class="button outline">Search</button></form>
+        @if (StarterSkills.All.Any(starter => !Model.Any(skill => string.Equals(skill.Name.Trim(), starter.Name, StringComparison.OrdinalIgnoreCase))))
+        {
+            <form method="post" action="/staff/skills/starter">@Html.AntiForgeryToken()<button class="button outline">Add missing starter skills</button></form>
+        }
+    }
+    @if (Model.Count > 0 && shown.Count == 0) { <p>No skills match this search.</p> }
+    @foreach (var skill in shown)
+    {
+        <div class="skill-catalog-row">
+            <div>
+                <strong>@skill.Name</strong> <span class="badge">@skill.Category</span>
+                @if (!string.IsNullOrWhiteSpace(skill.Description)) { <p>@skill.Description</p> }
+                <details><summary>Edit</summary>
+                    <form method="post" action="/staff/skills/@skill.Id/edit">@Html.AntiForgeryToken()
+                        <label>Skill name<input name="name" value="@skill.Name" maxlength="100" required></label>
+                        <label>Category<select name="category">@foreach (var category in Enum.GetValues<Category>()) { <option value="@((int)category)" selected="@(skill.Category == category)">@category</option> }</select></label>
+                        <label>Description<input name="description" value="@skill.Description" maxlength="500"></label>
+                        <button class="button outline">Save changes</button>
+                    </form>
+                </details>
+            </div>
+            <div class="skill-catalog-actions">
+                <form method="post" action="/staff/skills/@skill.Id/remove">@Html.AntiForgeryToken()<button class="button outline" data-confirm-action="Remove @skill.Name? It is also removed from every student profile and vacancy that uses it.">Remove</button></form>
+            </div>
+        </div>
+    }
+</section>

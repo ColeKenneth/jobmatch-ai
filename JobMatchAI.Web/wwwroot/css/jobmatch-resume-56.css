@@ -1,0 +1,20 @@
+/* Resume only: full-width hero outside the content columns. */
+body.stitch-ui #main-content .resume56 {container: resume56 / inline-size; min-width:0;}
+body.stitch-ui #main-content .resume56 > .jm54-banner {grid-template-columns:minmax(0,1fr) minmax(0,0.85fr)!important; min-height:240px!important; height:auto!important; padding:clamp(24px,3vw,44px)!important; align-items:center!important; margin:0 0 20px!important;}
+body.stitch-ui #main-content .resume56 > .jm54-banner > .jm54-art {display:grid!important; grid-template-columns:minmax(0,150px) minmax(0,1fr); gap:16px!important; align-items:center;}
+body.stitch-ui #main-content .resume56 .jm54-robot {width:100%!important; max-width:150px!important; min-width:0!important;}
+body.stitch-ui #main-content .resume56 .jm54-greeting {min-width:0!important; width:auto!important; text-align:left; overflow-wrap:normal!important; word-break:normal!important; white-space:normal!important;}
+body.stitch-ui #main-content .resume56 .jm54-greeting :is(strong,p) {overflow-wrap:normal!important; word-break:normal!important; white-space:normal!important;}
+body.stitch-ui #main-content .resume56 .jm54-banner h1 {font-size:clamp(26px,2.8vw,42px)!important; overflow-wrap:normal!important;}
+body.stitch-ui #main-content .resume56 .studio-columns {grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:20px; align-items:start;}
+@container resume56 (max-width:1000px) {
+ body.stitch-ui #main-content .resume56 > .jm54-banner {grid-template-columns:minmax(0,1fr) minmax(0,145px)!important;}
+ body.stitch-ui #main-content .resume56 > .jm54-banner > .jm54-art {grid-template-columns:minmax(0,1fr);}
+ body.stitch-ui #main-content .resume56 .jm54-greeting {display:none!important;}
+ body.stitch-ui #main-content .resume56 .studio-columns {grid-template-columns:minmax(0,1fr);}
+}
+@container resume56 (max-width:480px) {
+ body.stitch-ui #main-content .resume56 > .jm54-banner {grid-template-columns:minmax(0,1fr)!important; min-height:0!important; padding:20px!important;}
+ body.stitch-ui #main-content .resume56 > .jm54-banner > .jm54-art {grid-column:1!important;grid-row:2!important;justify-items:center;}
+ body.stitch-ui #main-content .resume56 .jm54-robot {max-width:105px!important;}
+}

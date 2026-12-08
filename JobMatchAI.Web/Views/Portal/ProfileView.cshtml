@@ -1,0 +1,188 @@
+@using JobMatchAI.Domain
+@inject JobMatchAI.Web.Services.PrivateProfilePhotos Photos
+@model CandidateProfilePage
+@{
+    var p = Model.Profile;
+    var own = Model.Own;
+    var student = p?.Role == "Student" || (p == null && User.IsInRole("Student"));
+    var editProfile = student ? "/portal/profile/edit" : "/portal/alumni";
+    var hasPhoto = own && Guid.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var me) && Photos.Exists(me);
+    string ProgramLabel(string program) => AcademicPrograms.KnownCode(program) is string code ? AcademicPrograms.Label(code) : program;
+    string Period(DateOnly start, DateOnly? end, bool current) => $"{start:MMM yyyy} – {(current || end == null ? "Present" : end.Value.ToString("MMM yyyy"))}";
+}
+@if (p == null)
+{
+    @if (!student && own)
+    {
+        <link rel="stylesheet" href="/css/jobmatch-alumni-52.css" asp-append-version="true" /><div class="al52"><header class="al52-hero jm54-banner"><div class="jm54-copy"><div><p class="al52-kicker">WCC · ALUMNI CAREER CENTER</p><h1>Build your alumni profile</h1><p>Showcase your qualifications, work experience and next career goals.</p></div></div><div class="jm54-art" aria-hidden="true"><div class="jm54-robot"><partial name="_CareerGuideMascot" model='"workspace"' /></div><div class="jm54-greeting"><strong>Hi, I’m Jay-Jay!</strong><p>I’m here to help you take your next step.</p></div></div></header>
+        <div class="al52-grid"><section class="card guide-section"><p class="al52-kicker">GET STARTED</p><h2>Your career story begins here.</h2><p>Add your degree and graduation year, or scan your resume to get suggested details.</p><div class="al52-actions"><a class="button" href="/portal/alumni">Add your details</a><a class="button outline" href="/portal/alumni-resume">Upload resume</a></div></section><aside class="card guide-section"><h2>Your next steps</h2><p>01 · Upload your resume</p><p>02 · Confirm education and background</p><p>03 · Add employment history</p><a href="/portal/employment">Manage experience →</a></aside></div>
+        @if(ViewData["OwnResumeText"] is string alumniDraft){<div class="studio22"><partial name="_StudioResumeReview" model="alumniDraft" /></div>}
+        </div>
+        return;
+    }
+    <header class="page-head jm16-head jm16-profile jm54-banner"><div class="jm54-copy"><div><p class="eyebrow">My career</p><h1>Profile</h1><p>Your profile is what employers see when you apply.</p></div></div><div class="jm54-art" aria-hidden="true"><div class="jm54-robot"><partial name="_CareerGuideMascot" model='"workspace"' /></div><div class="jm54-greeting"><strong>Hi, I’m Jay-Jay!</strong><p>I’m here to help you take your next step.</p></div></div></header>
+    <section class="card guide-section jobs-empty">
+        <h2>Set up your profile</h2>
+        <p>Choose your course or upload your resume to build your career profile.</p>
+        <a class="button" href="@editProfile">Add your details</a> <a class="button outline" href="@(student ? "/portal/resume" : "/portal/alumni-resume")">Upload resume</a>
+    </section>
+    @if(own && ViewData["OwnResumeText"] is string draftText){<partial name="_ResumeReview" model="draftText" />}
+    return;
+}
+@if (!student && own){<link rel="stylesheet" href="/css/jobmatch-alumni-52.css" asp-append-version="true" /><div class="al52 al52-profile-banner"><header class="al52-hero jm54-banner"><div class="jm54-copy"><div><p class="al52-kicker">WCC · ALUMNI CAREER CENTER</p><h1>Your alumni career profile</h1><p>Your experience, accomplishments and next opportunities.</p></div></div><div class="jm54-art" aria-hidden="true"><div class="jm54-robot"><partial name="_CareerGuideMascot" model='"workspace"' /></div><div class="jm54-greeting"><strong>Hi, I’m Jay-Jay!</strong><p>I’m here to help you take your next step.</p></div></div></header></div>}
+@if (student && own) {<header class="jm54-banner"><div class="jm54-copy"><p class="eyebrow">WCC · CAREER PROFILE</p><h2 class="jm54-title">Your story. Your next opportunity.</h2><p>Build a profile that reflects your potential.</p></div><div class="jm54-art" aria-hidden="true"><div class="jm54-robot"><partial name="_CareerGuideMascot" model='"workspace"' /></div><div class="jm54-greeting"><strong>Hi, I’m Jay-Jay!</strong><p>I’m here to help you take your next step.</p></div></div></header>}
+<div class="pf19 pf21">
+<div class="profile-layout">
+    <div class="profile-main">
+        @if (!own) { <a class="back-link" href="/portal/applications">← Applicants</a> }
+        <section class="card profile-top" aria-labelledby="profile-name">
+            <div class="profile-identity">
+                <span class="profile-avatar-lg">
+                    @if (hasPhoto) { <img src="/portal/profile-photo/image" alt="" width="112" height="112"> } else { @Labels.Initials(p.FullName) }
+                </span>
+                <div class="profile-identity-text">
+                    <h1 id="profile-name">@p.FullName</h1><div class="pf20-badges"><span class="jm-role-badge jm-role-@(p.Role.ToLowerInvariant())">@await Html.PartialAsync("_Icon", student ? "graduation" : "certificate") @p.Role</span><partial name="_VerifyBadge" model="p.AcademicStatus" /></div>
+                    @if(student){<p class="profile-headline">Student · World Citi Colleges</p>}else if (!string.IsNullOrWhiteSpace(p.Headline)) { <p class="profile-headline">@p.Headline</p> }
+                    <p class="post-sub">@(string.IsNullOrWhiteSpace(p.Program) ? "Program not added" : ProgramLabel(p.Program))@(!student && p.GraduationYear is { } year ? $" · Class of {year}" : "")</p>
+                </div>
+                @if (own)
+                {
+                    <div class="page-actions">
+                        <a class="button" href="@editProfile">Edit profile</a>
+                        <a class="button outline" href="/portal/profile-photo">@(hasPhoto ? "Change photo" : "Add photo")</a>
+                    </div>
+                }
+                <div class="pf21-art" aria-hidden="true"><partial name="_CareerGuideMascot" model='"profile"' /></div>
+            </div>
+        </section>
+
+        @if (!own && p.Applications.Count > 0)
+        {
+            <section class="card guide-section">
+                <h2>Applied to your vacancies</h2>
+                <ul class="profile-list">
+                    @foreach (var application in p.Applications)
+                    {
+                        <li><div><strong>@application.JobTitle</strong><span class="post-sub">Applied @Labels.Ago(application.CreatedAt)</span></div><span class="status-pill @(application.Status is "Hired" or "Offered" ? "ok" : "wait")">@application.Status</span></li>
+                    }
+                </ul>
+                <a href="/portal/applications">Review on the Applicants page →</a>
+            </section>
+        }
+
+        @if (!student)
+        {
+            <section class="card guide-section">
+                <div class="workflow-list-heading"><h2>About</h2>@if (own) { <a class="button outline" href="/portal/alumni" aria-label="Edit about">Edit</a> }</div>
+                @if (string.IsNullOrWhiteSpace(p.About)) { <p>@(own ? "Add a short summary of your strengths, tools and experience." : "No summary added.")</p> }
+                else { <p class="preserve-lines">@p.About</p> }
+            </section>
+            <section class="card guide-section">
+                <div class="workflow-list-heading"><h2>Experience</h2>@if (own) { <a class="button outline" href="/portal/employment">@(p.Experience.Count == 0 ? "Add" : "Edit")</a> }</div>
+                @if (p.Experience.Count == 0) { <p>@(own ? "Add your work history. Dated records count as experience in job matches." : "No experience added.")</p> }
+                <ul class="profile-timeline">
+                    @foreach (var job in p.Experience)
+                    {
+                        <li>
+                            <span class="job-logo" aria-hidden="true">@Labels.Initials(job.Company)</span>
+                            <div>
+                                <strong>@job.Position</strong>
+                                <span>@job.Company</span>
+                                <span class="post-sub">@Period(job.Start, job.End, job.Current)</span>
+                                @if (!string.IsNullOrWhiteSpace(job.Responsibilities)) { <p class="preserve-lines">@job.Responsibilities</p> }
+                            </div>
+                        </li>
+                    }
+                </ul>
+            </section>
+        }
+
+        <section class="card guide-section pf21-summary pf21-education">
+            <div class="workflow-list-heading"><h2><span class="pf19-section-icon">@await Html.PartialAsync("_Icon", "graduation")</span>Education</h2>@if (own) { <a class="button outline" href="@(student ? "/portal/profile/edit" : editProfile)">Review</a> }</div>
+            <ul class="profile-timeline">
+                <li>
+                    <span class="job-logo office" aria-hidden="true">WCC</span>
+                    <div>
+                        <strong>World Citi Colleges, Quezon City</strong>
+                        <span>@(string.IsNullOrWhiteSpace(p.Program) ? "Program not added" : ProgramLabel(p.Program))</span>
+                        @if(!student && p.GraduationYear is { } y){<span class="post-sub">Graduated @y</span>}
+                        @if(own && student){<span class="post-sub">Course information is self-reported unless confirmed by school records.</span>}
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <section class="card guide-section pf21-summary pf21-skills">
+            <div class="workflow-list-heading"><h2><span class="pf19-section-icon">@await Html.PartialAsync("_Icon", "layers")</span>Skills <small class="pf19-count">@p.Skills.Count</small></h2>@if (own && student) { <a class="button outline" href="/portal/skills">@(p.Skills.Count == 0 ? "Add" : "Manage")</a> }</div>
+            @if (p.Skills.Count == 0) { <p>@(own ? (student ? "Add skills, or upload your resume to find them automatically." : "Skills named in your summary or resume appear here.") : "No skills recorded.")</p> }
+            else
+            {
+                <ul class="job-skill-tags profile-skills">
+                    @foreach (var skill in p.Skills.Take(8))
+                    {
+                        <li>@skill.Name@(skill.Years is > 0 ? $" · {skill.Years} yr{(skill.Years == 1 ? "" : "s")}" : "")</li>
+                    }
+                </ul>
+                @if (p.Skills.Count > 8)
+                {
+                    <details class="pf21-more"><summary>+@(p.Skills.Count - 8) more skills</summary><ul class="job-skill-tags profile-skills">@foreach (var skill in p.Skills.Skip(8)) { <li>@skill.Name@(skill.Years is > 0 ? $" · {skill.Years} yr{(skill.Years == 1 ? "" : "s")}" : "")</li> }</ul></details>
+                }
+                @if (!student && own) { <p class="post-sub">Alumni skills come from your <a href="/portal/alumni">summary</a> and <a href="/portal/alumni-resume">resume</a>.</p> }
+            }
+        </section>
+
+        @if (student && p.Certifications.Count > 0)
+        {
+            <section class="card guide-section">
+                <div class="workflow-list-heading"><h2>Licenses &amp; certifications</h2>@if (own) { <a class="button outline" href="/portal/skills#certifications">@(p.Certifications.Count == 0 ? "Add" : "Manage")</a> }</div>
+                @if (p.Certifications.Count == 0) { <p>@(own ? "Add certifications; some vacancies require them." : "No certifications recorded.")</p> }
+                <ul class="profile-timeline">
+                    @foreach (var cert in p.Certifications)
+                    {
+                        <li>
+                            <span class="job-logo" aria-hidden="true">@Labels.Initials(cert.Issuer)</span>
+                            <div>
+                                <strong>@cert.Name</strong>
+                                <span>@cert.Issuer</span>
+                                <span class="post-sub">Issued @cert.Issued.ToString("MMM yyyy")@(cert.Expires is { } ex ? $" · {(ex < DateTime.UtcNow ? "Expired" : "Expires")} {ex:MMM yyyy}" : "")</span>
+                            </div>
+                        </li>
+                    }
+                </ul>
+            </section>
+        }
+
+        <section class="card guide-section pf21-summary pf21-resume">
+            <div class="workflow-list-heading"><h2><span class="pf19-section-icon">@await Html.PartialAsync("_Icon", "certificate")</span>Resume</h2>@if (own) { <a class="button outline" href="@(student ? "/portal/resume" : "/portal/alumni-resume")">@(p.HasResumeText ? "Replace" : "Upload")</a> }</div>
+            @if (own) { <p>@(p.HasResumeText ? "Your resume is uploaded. Employers see its text only if you choose to share it when applying." : "Upload a resume to add its skills to your profile.")</p> }
+            else { <p>The candidate's resume text appears on the Applicants page only if they chose to share it with their application.</p> }
+        </section>
+    </div>
+
+    @if (own)
+    {
+        <aside class="profile-rail">
+            <section class="card guide-section">
+                <p class="pf19-label">PRIVACY &amp; TRUST</p><h2>Who sees your profile</h2>
+                <p>Only you, and employers whose vacancies you apply to. Private registrar records are not displayed here, and the Placement Office does not browse candidate profiles.</p>
+            </section>
+            <section class="card guide-section">
+                <p class="pf19-label">YOUR CAREER JOURNEY</p><h2>Profile strength</h2>
+                <ul class="pf21-checks"><li>@(string.IsNullOrWhiteSpace(p.Program) ? "○" : "✓") Career program</li><li>@(p.Skills.Count >= 3 ? "✓" : "○") Skills recorded (@p.Skills.Count)</li><li>@(p.HasResumeText ? "✓" : "○") Resume uploaded</li></ul><p class="post-sub">See your full progress in Workspace.</p>
+                <a class="button outline" href="/dashboard">View checklist</a>
+            </section>
+            <section class="card guide-section pf19-guide">
+                <span class="pf19-section-icon" aria-hidden="true">✦</span>
+                <p class="pf19-label">A LITTLE HELP FROM JAY-JAY</p>
+                <h2>Make your profile shine.</h2>
+                <p>Review your resume, add relevant skills and keep your career details up to date.</p>
+                <a class="button pf19-gold" href="/getting-started">Explore the career guide</a>
+                <a class="pf19-help-link" href="/portal/assistant">Ask Jay-Jay →</a>
+            </section>
+        </aside>
+    }
+</div>
+
+@if(own && ViewData["OwnResumeText"] is string ownResumeText){ <partial name="_ProfileResumeReview" model="ownResumeText" /> }
+
+</div>

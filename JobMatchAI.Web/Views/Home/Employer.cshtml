@@ -1,0 +1,50 @@
+@model EmployerDto
+@{
+    var jobs = ViewData["Jobs"] as List<JobBoardItem> ?? [];
+    var mySkills = ViewData["MySkills"] as IReadOnlySet<Guid>;
+    var company = ViewData["Company"] as FeedCompanyView;
+    var website = Uri.TryCreate(Model.Website, UriKind.Absolute, out var site) && (site.Scheme == "https" || site.Scheme == "http") ? site : null;
+}
+<section class="page-container job-page">
+    <a class="back-link" href="/employers">← Employers</a>
+    <section class="card profile-top company-top" aria-labelledby="company-name">
+        <div class="profile-cover" aria-hidden="true"></div>
+        <div class="profile-identity">
+            <span class="profile-avatar-lg company">@Labels.Initials(Model.CompanyName)</span>
+            <div class="profile-identity-text">
+                <h1 id="company-name">@Model.CompanyName</h1>
+                <p class="profile-headline">@Model.Industry</p>
+                <p class="post-sub"><span class="@(ViewData["CompanyVerified"] is true ? "jm-company-trust" : "post-badge")">@(Model.CompanyName.StartsWith("[DEMO] ") ? "Demo approval · fictional" : ViewData["CompanyVerified"] is true ? "✓ WCC reviewed employer" : "Verification not confirmed")</span>@(company == null ? "" : $" · {company.Posts} {(company.Posts == 1 ? "post" : "posts")}")</p>
+            </div>
+            <div class="page-actions">
+                @if (company != null)
+                {
+                    <form method="post" action="/feed/follow/@Model.Id">@Html.AntiForgeryToken()<input type="hidden" name="returnUrl" value="/employers/@Model.Id">
+                        <button class="button @(company.Following ? "outline" : "")" aria-pressed="@(company.Following ? "true" : "false")">@(company.Following ? "✓ Following" : "+ Follow")</button>
+                    </form>
+                }
+                @if (website != null) { <a class="button outline" href="@website.AbsoluteUri" target="_blank" rel="noopener noreferrer">Website ↗</a> }
+            </div>
+        </div>
+    </section>
+
+    <section class="card guide-section"><h2>Recruitment safety</h2><p>Confirm recruitment through an independent official company contact. Never pay application fees or share passwords or OTPs. A review badge is not a guarantee.</p><a href="/portal/contact-placement">Report suspicious recruitment</a></section>
+    @if (!string.IsNullOrWhiteSpace(Model.CompanyDescription))
+    {
+        <section class="card guide-section"><h2>About</h2><p class="preserve-lines">@Model.CompanyDescription</p></section>
+    }
+
+    <section class="card guide-section">
+        <div class="workflow-list-heading"><h2>Open vacancies</h2><span class="workflow-chip">@jobs.Count</span></div>
+        @if (jobs.Count == 0) { <p>No open vacancies right now. Follow the company to see new hiring posts in your feed.</p> }
+        <div class="jobs-list">
+            @foreach (var item in jobs) { <partial name="_JobCard" model='new JobCardView(item, mySkills, false, "/jobs/" + item.Job.Id)' /> }
+        </div>
+    </section>
+
+    <section class="card guide-section">
+        <h2>Posts</h2>
+        <p>Hiring updates and announcements from @Model.CompanyName.</p>
+        <a class="button outline" href="/feed?company=@Model.Id">See posts</a>
+    </section>
+</section>
