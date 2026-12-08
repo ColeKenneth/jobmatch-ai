@@ -38,9 +38,9 @@ namespace JobMatchAI.Tests.UnitTests.Services
             _usersDbSetMock.As<IQueryable<User>>().Setup(m => m.Provider).Returns(new TestAsyncQueryProvider<User>(usersQueryable.Provider));
             _usersDbSetMock.As<IQueryable<User>>().Setup(m => m.Expression).Returns(usersQueryable.Expression);
             _usersDbSetMock.As<IQueryable<User>>().Setup(m => m.ElementType).Returns(usersQueryable.ElementType);
-            _usersDbSetMock.As<IQueryable<User>>().Setup(m => m.GetEnumerator()).Returns(usersQueryable.GetEnumerator());
+            _usersDbSetMock.As<IQueryable<User>>().Setup(m => m.GetEnumerator()).Returns(() => usersQueryable.GetEnumerator());
             _usersDbSetMock.As<IAsyncEnumerable<User>>().Setup(m => m.GetAsyncEnumerator(It.IsAny<CancellationToken>()))
-                .Returns(new TestAsyncEnumerator<User>(usersQueryable.GetEnumerator()));
+                .Returns(() => new TestAsyncEnumerator<User>(usersQueryable.GetEnumerator()));
 
             _usersDbSetMock
                 .Setup(d => d.FindAsync(It.IsAny<object[]>()))
@@ -50,9 +50,9 @@ namespace JobMatchAI.Tests.UnitTests.Services
             _employersDbSetMock.As<IQueryable<Employer>>().Setup(m => m.Provider).Returns(new TestAsyncQueryProvider<Employer>(employersQueryable.Provider));
             _employersDbSetMock.As<IQueryable<Employer>>().Setup(m => m.Expression).Returns(employersQueryable.Expression);
             _employersDbSetMock.As<IQueryable<Employer>>().Setup(m => m.ElementType).Returns(employersQueryable.ElementType);
-            _employersDbSetMock.As<IQueryable<Employer>>().Setup(m => m.GetEnumerator()).Returns(employersQueryable.GetEnumerator());
+            _employersDbSetMock.As<IQueryable<Employer>>().Setup(m => m.GetEnumerator()).Returns(() => employersQueryable.GetEnumerator());
             _employersDbSetMock.As<IAsyncEnumerable<Employer>>().Setup(m => m.GetAsyncEnumerator(It.IsAny<CancellationToken>()))
-                .Returns(new TestAsyncEnumerator<Employer>(employersQueryable.GetEnumerator()));
+                .Returns(() => new TestAsyncEnumerator<Employer>(employersQueryable.GetEnumerator()));
 
             _employersDbSetMock
                 .Setup(d => d.FindAsync(It.IsAny<object[]>()))

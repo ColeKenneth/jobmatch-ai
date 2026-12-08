@@ -11,7 +11,7 @@ using System.Linq.Expressions;
 
 namespace JobMatchAI.Application.Services.Implementations
 {
-    public class StudentService(AppDbContext context, ILogger<StudentService> logger) : IStudentService
+    public class StudentService(AppDbContext context, ILogger<StudentService> logger, AcademicRecordService records) : IStudentService
     {
         public async Task<StudentDto> CreateAsync(StudentDto dto)
         {
@@ -46,6 +46,9 @@ namespace JobMatchAI.Application.Services.Implementations
                 ResumeFilePath = dto.ResumeFilePath?.Trim(),
                 ResumeText = dto.ResumeText?.Trim()
             };
+            // Registrar values win over what was typed; an ID that belongs to someone else is refused.
+            if (await records.RecordForStudentAsync(dto.UserId, normalizedStudentIdNumber) is { } record)
+                AcademicRecordService.Apply(record, student);
 
             context.Students.Add(student);
 
@@ -147,6 +150,8 @@ namespace JobMatchAI.Application.Services.Implementations
             student.GraduationDate = dto.GraduationDate;
             student.ResumeFilePath = dto.ResumeFilePath;
             student.ResumeText = dto.ResumeText;
+            if (await records.RecordForStudentAsync(student.UserId, normalizedStudentIdNumber) is { } record)
+                AcademicRecordService.Apply(record, student);
 
             try
             {

@@ -146,9 +146,9 @@ namespace JobMatchAI.Tests.UnitTests.Helpers
             dbSetMock.As<IQueryable<T>>().Setup(m => m.Provider).Returns(new TestAsyncQueryProvider<T>(queryable.Provider, backingList));
             dbSetMock.As<IQueryable<T>>().Setup(m => m.Expression).Returns(queryable.Expression);
             dbSetMock.As<IQueryable<T>>().Setup(m => m.ElementType).Returns(queryable.ElementType);
-            dbSetMock.As<IQueryable<T>>().Setup(m => m.GetEnumerator()).Returns(queryable.GetEnumerator());
+            dbSetMock.As<IQueryable<T>>().Setup(m => m.GetEnumerator()).Returns(() => queryable.GetEnumerator());
             dbSetMock.As<IAsyncEnumerable<T>>().Setup(m => m.GetAsyncEnumerator(It.IsAny<CancellationToken>()))
-                .Returns(new TestAsyncEnumerator<T>(queryable.GetEnumerator()));
+                .Returns(() => new TestAsyncEnumerator<T>(queryable.GetEnumerator()));
 
             dbSetMock.Setup(d => d.FindAsync(It.IsAny<object[]>()))
                 .Returns((object[] ids) =>

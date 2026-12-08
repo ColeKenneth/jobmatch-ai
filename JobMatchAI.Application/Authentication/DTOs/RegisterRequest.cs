@@ -1,4 +1,4 @@
-﻿using JobMatchAI.Domain.Enums;
+using JobMatchAI.Domain.Enums;
 using System.ComponentModel.DataAnnotations;
 
 namespace JobMatchAI.Application.Authentication.DTOs
@@ -27,5 +27,8 @@ namespace JobMatchAI.Application.Authentication.DTOs
 
         [EnumDataType(typeof(UserRole), ErrorMessage = "Invalid role.")]
         public UserRole Role { get; init; }
+        public string? VerificationId { get; init; }
+        public string? VerificationCode { get; init; }
+        public bool PrivacyAccepted { get; init; }
     }
 }

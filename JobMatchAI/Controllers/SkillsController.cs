@@ -53,7 +53,7 @@ namespace JobMatchAI.Controllers
         [ProducesResponseType(typeof(SkillDto), StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status409Conflict)]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin,PlacementOfficer")]
         public async Task<ActionResult<SkillDto>> Create([FromBody] SkillDto dto)
         {
             var created = await skillService.CreateAsync(dto);
@@ -63,7 +63,7 @@ namespace JobMatchAI.Controllers
         [HttpPut("{id:guid}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin,PlacementOfficer")]
         public async Task<IActionResult> Update(Guid id, [FromBody] SkillDto dto)
         {
             await skillService.UpdateAsync(id, dto);
@@ -73,7 +73,7 @@ namespace JobMatchAI.Controllers
         [HttpDelete("{id:guid}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin,PlacementOfficer")]
         public async Task<IActionResult> Delete(Guid id)
         {
             await skillService.DeleteAsync(id);

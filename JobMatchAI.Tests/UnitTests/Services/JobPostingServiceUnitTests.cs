@@ -38,9 +38,9 @@ namespace JobMatchAI.Tests.UnitTests.Services
             _employersDbSetMock.As<IQueryable<Employer>>().Setup(m => m.Provider).Returns(new TestAsyncQueryProvider<Employer>(employersQueryable.Provider));
             _employersDbSetMock.As<IQueryable<Employer>>().Setup(m => m.Expression).Returns(employersQueryable.Expression);
             _employersDbSetMock.As<IQueryable<Employer>>().Setup(m => m.ElementType).Returns(employersQueryable.ElementType);
-            _employersDbSetMock.As<IQueryable<Employer>>().Setup(m => m.GetEnumerator()).Returns(employersQueryable.GetEnumerator());
+            _employersDbSetMock.As<IQueryable<Employer>>().Setup(m => m.GetEnumerator()).Returns(() => employersQueryable.GetEnumerator());
             _employersDbSetMock.As<IAsyncEnumerable<Employer>>().Setup(m => m.GetAsyncEnumerator(It.IsAny<CancellationToken>()))
-                .Returns(new TestAsyncEnumerator<Employer>(employersQueryable.GetEnumerator()));
+                .Returns(() => new TestAsyncEnumerator<Employer>(employersQueryable.GetEnumerator()));
 
             _employersDbSetMock
                 .Setup(d => d.FindAsync(It.IsAny<object[]>()))
@@ -50,9 +50,9 @@ namespace JobMatchAI.Tests.UnitTests.Services
             _jobPostingsDbSetMock.As<IQueryable<JobPosting>>().Setup(m => m.Provider).Returns(new TestAsyncQueryProvider<JobPosting>(jobPostingsQueryable.Provider));
             _jobPostingsDbSetMock.As<IQueryable<JobPosting>>().Setup(m => m.Expression).Returns(jobPostingsQueryable.Expression);
             _jobPostingsDbSetMock.As<IQueryable<JobPosting>>().Setup(m => m.ElementType).Returns(jobPostingsQueryable.ElementType);
-            _jobPostingsDbSetMock.As<IQueryable<JobPosting>>().Setup(m => m.GetEnumerator()).Returns(jobPostingsQueryable.GetEnumerator());
+            _jobPostingsDbSetMock.As<IQueryable<JobPosting>>().Setup(m => m.GetEnumerator()).Returns(() => jobPostingsQueryable.GetEnumerator());
             _jobPostingsDbSetMock.As<IAsyncEnumerable<JobPosting>>().Setup(m => m.GetAsyncEnumerator(It.IsAny<CancellationToken>()))
-                .Returns(new TestAsyncEnumerator<JobPosting>(jobPostingsQueryable.GetEnumerator()));
+                .Returns(() => new TestAsyncEnumerator<JobPosting>(jobPostingsQueryable.GetEnumerator()));
 
             _jobPostingsDbSetMock
                 .Setup(d => d.FindAsync(It.IsAny<object[]>()))

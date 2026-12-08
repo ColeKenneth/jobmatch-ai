@@ -81,7 +81,11 @@ builder.Services.AddAuthorization();
 builder.Services.AddTransient<ForwardClientAddress>();
 builder.Services.AddHttpClient("CareerApi", c =>
 {
-    c.BaseAddress = new Uri(builder.Configuration["Backend:BaseUrl"] ?? "https://localhost:7234/");
+    var configured = builder.Configuration["Backend:BaseUrl"] ?? "https://localhost:7234/";
+    if (!Uri.TryCreate(configured.TrimEnd('/') + "/", UriKind.Absolute, out var address) ||
+        (address.Scheme != Uri.UriSchemeHttp && address.Scheme != Uri.UriSchemeHttps) || !string.IsNullOrEmpty(address.UserInfo) || !string.IsNullOrEmpty(address.Query) || !string.IsNullOrEmpty(address.Fragment))
+        throw new InvalidOperationException("Backend:BaseUrl must be an absolute HTTP(S) service URL without credentials, query or fragment.");
+    c.BaseAddress = address;
     c.Timeout = TimeSpan.FromSeconds(12);
 }).AddHttpMessageHandler<ForwardClientAddress>();
 builder.Services.AddHttpClient("Gemini", c => { c.Timeout = TimeSpan.FromSeconds(35); c.MaxResponseContentBufferSize = 1024 * 1024; });
@@ -129,6 +133,26 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.UseRateLimiter();
 app.MapGet("/health", (GeminiService gemini) => Results.Ok(new { app = "JobMatch.CSharp", version = "2026.11.roles2", instance = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(Path.GetFullPath(app.Environment.ContentRootPath).ToUpperInvariant()))).ToLowerInvariant(), ready = true, geminiConfigured = gemini.Configured }));
+// Separate dependency probe; the ordinary /health endpoint remains a process-liveness check.
+app.MapGet("/health/backend", async (IHttpClientFactory factory, CancellationToken ct) =>
+{
+    try
+    {
+        using var response = await factory.CreateClient("CareerApi").GetAsync("health", ct);
+        if (response.IsSuccessStatusCode)
+        {
+            using var json = System.Text.Json.JsonDocument.Parse(await response.Content.ReadAsStringAsync(ct));
+            var root = json.RootElement;
+            if (root.ValueKind == System.Text.Json.JsonValueKind.Object &&
+                root.TryGetProperty("app", out var identity) && identity.ValueKind == System.Text.Json.JsonValueKind.String &&
+                identity.GetString() == "JobMatch.CSharp.Api" &&
+                root.TryGetProperty("ready", out var ready) && ready.ValueKind == System.Text.Json.JsonValueKind.True)
+                return Results.Json(new { ready = true });
+        }
+    }
+    catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException or System.Text.Json.JsonException) { }
+    return Results.Json(new { ready = false }, statusCode: 503);
+});
 app.MapControllers();
 app.MapControllerRoute("default", "{controller=Home}/{action=Index}/{id?}");
 if (args.Contains("--check-gemini"))

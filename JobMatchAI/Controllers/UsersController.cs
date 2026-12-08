@@ -58,6 +58,10 @@ namespace JobMatchAI.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> Update(Guid id, [FromBody] UserDto dto)
         {
+            var current = await userService.GetByIdAsync(id);
+            if (current is null) return NotFound();
+            if (dto.Role != current.Role || !string.Equals(dto.Email.Trim(), current.Email, StringComparison.OrdinalIgnoreCase))
+                return Forbid();
             await userService.UpdateAsync(id, dto);
             return NoContent();
         }

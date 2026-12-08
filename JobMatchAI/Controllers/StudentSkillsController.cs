@@ -1,4 +1,4 @@
-﻿using JobMatchAI.Application.DTOs;
+using JobMatchAI.Application.DTOs;
 using JobMatchAI.Application.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -11,7 +11,6 @@ namespace JobMatchAI.Controllers
     public class StudentSkillsController(IStudentSkillService studentSkillService) : ControllerBase
     {
         [HttpGet("{id:guid}")]
-        [AllowAnonymous]
         [ProducesResponseType(typeof(StudentSkillDto), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<ActionResult<StudentSkillDto>> GetById(Guid id)
@@ -21,7 +20,6 @@ namespace JobMatchAI.Controllers
         }
 
         [HttpGet("student/{studentId:guid}")]
-        [AllowAnonymous]
         [ProducesResponseType(typeof(IEnumerable<StudentSkillDto>), StatusCodes.Status200OK)]
         public async Task<ActionResult<IEnumerable<StudentSkillDto>>> GetByStudent(Guid studentId)
         {

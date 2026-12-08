@@ -1,4 +1,4 @@
-﻿using JobMatchAI.Domain.Entities;
+using JobMatchAI.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace JobMatchAI.Infrastructure.Data
@@ -19,10 +19,80 @@ namespace JobMatchAI.Infrastructure.Data
         public virtual DbSet<MatchResult> MatchResults => Set<MatchResult>();
         public virtual DbSet<PlacementRecord> PlacementRecords => Set<PlacementRecord>();
         public virtual DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
+        public virtual DbSet<CandidateResume> CandidateResumes => Set<CandidateResume>();
+        public virtual DbSet<CandidateSkill> CandidateSkills => Set<CandidateSkill>();
+
+        public DbSet<RecruitmentApplication> RecruitmentApplications => Set<RecruitmentApplication>();
+        public DbSet<Conversation> Conversations => Set<Conversation>();
+        public DbSet<InboxMessage> InboxMessages => Set<InboxMessage>();
+        public DbSet<JobApproval> JobApprovals => Set<JobApproval>();
+        public DbSet<EmployerVerification> EmployerVerifications => Set<EmployerVerification>();
+        public DbSet<WorkflowAudit> WorkflowAudits => Set<WorkflowAudit>();
+
+        public DbSet<FeedPost> FeedPosts => Set<FeedPost>();
+        public DbSet<FeedReaction> FeedReactions => Set<FeedReaction>();
+        public DbSet<FeedComment> FeedComments => Set<FeedComment>();
+        public DbSet<FeedReport> FeedReports => Set<FeedReport>();
+        public DbSet<CompanyFollow> CompanyFollows => Set<CompanyFollow>();
+        public virtual DbSet<AcademicRecord> AcademicRecords => Set<AcademicRecord>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+            modelBuilder.Entity<AcademicRecord>().HasIndex(x => x.StudentIdNumber).IsUnique();
+            modelBuilder.Entity<FeedPost>(entity =>
+            {
+                entity.ToTable("feed_posts");
+                entity.Property(x => x.Body).HasMaxLength(3000);
+                entity.HasIndex(x => x.CreatedAt);
+                entity.HasOne<User>().WithMany().HasForeignKey(x => x.AuthorUserId).OnDelete(DeleteBehavior.Cascade);
+                entity.HasOne<Employer>().WithMany().HasForeignKey(x => x.EmployerId).OnDelete(DeleteBehavior.Cascade);
+                entity.HasOne<JobPosting>().WithMany().HasForeignKey(x => x.JobId).OnDelete(DeleteBehavior.SetNull);
+            });
+            modelBuilder.Entity<FeedReaction>(entity =>
+            {
+                entity.ToTable("feed_reactions");
+                entity.HasKey(x => new { x.PostId, x.UserId });
+                entity.HasOne<FeedPost>().WithMany().HasForeignKey(x => x.PostId).OnDelete(DeleteBehavior.Cascade);
+                entity.HasOne<User>().WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade);
+            });
+            modelBuilder.Entity<FeedComment>(entity =>
+            {
+                entity.ToTable("feed_comments");
+                entity.Property(x => x.Body).HasMaxLength(1000);
+                entity.HasIndex(x => new { x.PostId, x.CreatedAt });
+                entity.HasOne<FeedPost>().WithMany().HasForeignKey(x => x.PostId).OnDelete(DeleteBehavior.Cascade);
+                entity.HasOne<User>().WithMany().HasForeignKey(x => x.AuthorUserId).OnDelete(DeleteBehavior.Cascade);
+            });
+            modelBuilder.Entity<FeedReport>(entity =>
+            {
+                entity.ToTable("feed_reports");
+                entity.Property(x => x.Reason).HasMaxLength(500);
+                entity.HasIndex(x => new { x.PostId, x.CommentId, x.ReporterUserId }).IsUnique();
+                entity.HasOne<FeedPost>().WithMany().HasForeignKey(x => x.PostId).OnDelete(DeleteBehavior.Cascade);
+                entity.HasOne<User>().WithMany().HasForeignKey(x => x.ReporterUserId).OnDelete(DeleteBehavior.Cascade);
+            });
+            modelBuilder.Entity<CompanyFollow>(entity =>
+            {
+                entity.ToTable("company_follows");
+                entity.HasKey(x => new { x.EmployerId, x.UserId });
+                entity.HasOne<Employer>().WithMany().HasForeignKey(x => x.EmployerId).OnDelete(DeleteBehavior.Cascade);
+                entity.HasOne<User>().WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade);
+            });
+            modelBuilder.Entity<RecruitmentApplication>().Property(x=>x.Status).IsConcurrencyToken();
+            modelBuilder.Entity<RecruitmentApplication>().HasIndex(x => new { x.CandidateUserId, x.JobId }).IsUnique();
+            modelBuilder.Entity<RecruitmentApplication>().HasOne<User>().WithMany().HasForeignKey(x => x.CandidateUserId).OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<RecruitmentApplication>().HasOne<JobPosting>().WithMany().HasForeignKey(x => x.JobId).OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<Conversation>().Property(x => x.Status).IsConcurrencyToken();
+            modelBuilder.Entity<Conversation>().HasIndex(x => x.ApplicationId).IsUnique();
+            modelBuilder.Entity<Conversation>().HasOne<User>().WithMany().HasForeignKey(x => x.OwnerUserId).OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<Conversation>().HasOne<RecruitmentApplication>().WithMany().HasForeignKey(x => x.ApplicationId).OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<InboxMessage>().HasOne<Conversation>().WithMany().HasForeignKey(x => x.ConversationId).OnDelete(DeleteBehavior.Cascade);
+            modelBuilder.Entity<InboxMessage>().HasOne<User>().WithMany().HasForeignKey(x => x.SenderUserId).OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<JobApproval>().HasKey(x => x.JobId);
+            modelBuilder.Entity<JobApproval>().HasOne<JobPosting>().WithMany().HasForeignKey(x => x.JobId).OnDelete(DeleteBehavior.Cascade);
+            modelBuilder.Entity<EmployerVerification>().HasKey(x => x.EmployerId);
+            modelBuilder.Entity<EmployerVerification>().HasOne<Employer>().WithMany().HasForeignKey(x => x.EmployerId).OnDelete(DeleteBehavior.Cascade);
 
             modelBuilder.Entity<User>(entity =>
             {
@@ -182,6 +252,26 @@ namespace JobMatchAI.Infrastructure.Data
                 .WithMany()
                 .HasForeignKey(rt => rt.UserId)
                 .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<CandidateResume>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+
+                entity.HasMany(cr => cr.Skills)
+                    .WithOne(s => s.CandidateResume)
+                    .HasForeignKey(s => s.CandidateId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<CandidateSkill>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+
+                entity.HasOne(s => s.CandidateResume)
+                    .WithMany(r => r.Skills)
+                    .HasForeignKey(s => s.CandidateId)
+                    .OnDelete(DeleteBehavior.Cascade);
             });
         }
     }

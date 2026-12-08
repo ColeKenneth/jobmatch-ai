@@ -38,9 +38,9 @@ namespace JobMatchAI.Tests.UnitTests.Services
             _usersDbSetMock.As<IQueryable<User>>().Setup(m => m.Provider).Returns(new TestAsyncQueryProvider<User>(usersQueryable.Provider));
             _usersDbSetMock.As<IQueryable<User>>().Setup(m => m.Expression).Returns(usersQueryable.Expression);
             _usersDbSetMock.As<IQueryable<User>>().Setup(m => m.ElementType).Returns(usersQueryable.ElementType);
-            _usersDbSetMock.As<IQueryable<User>>().Setup(m => m.GetEnumerator()).Returns(usersQueryable.GetEnumerator());
+            _usersDbSetMock.As<IQueryable<User>>().Setup(m => m.GetEnumerator()).Returns(() => usersQueryable.GetEnumerator());
             _usersDbSetMock.As<IAsyncEnumerable<User>>().Setup(m => m.GetAsyncEnumerator(It.IsAny<CancellationToken>()))
-                .Returns(new TestAsyncEnumerator<User>(usersQueryable.GetEnumerator()));
+                .Returns(() => new TestAsyncEnumerator<User>(usersQueryable.GetEnumerator()));
 
             _usersDbSetMock
                 .Setup(d => d.FindAsync(It.IsAny<object[]>()))
@@ -50,9 +50,9 @@ namespace JobMatchAI.Tests.UnitTests.Services
             _alumniDbSetMock.As<IQueryable<Alumni>>().Setup(m => m.Provider).Returns(new TestAsyncQueryProvider<Alumni>(alumniQueryable.Provider));
             _alumniDbSetMock.As<IQueryable<Alumni>>().Setup(m => m.Expression).Returns(alumniQueryable.Expression);
             _alumniDbSetMock.As<IQueryable<Alumni>>().Setup(m => m.ElementType).Returns(alumniQueryable.ElementType);
-            _alumniDbSetMock.As<IQueryable<Alumni>>().Setup(m => m.GetEnumerator()).Returns(alumniQueryable.GetEnumerator());
+            _alumniDbSetMock.As<IQueryable<Alumni>>().Setup(m => m.GetEnumerator()).Returns(() => alumniQueryable.GetEnumerator());
             _alumniDbSetMock.As<IAsyncEnumerable<Alumni>>().Setup(m => m.GetAsyncEnumerator(It.IsAny<CancellationToken>()))
-                .Returns(new TestAsyncEnumerator<Alumni>(alumniQueryable.GetEnumerator()));
+                .Returns(() => new TestAsyncEnumerator<Alumni>(alumniQueryable.GetEnumerator()));
 
             _alumniDbSetMock
                 .Setup(d => d.FindAsync(It.IsAny<object[]>()))
@@ -61,7 +61,10 @@ namespace JobMatchAI.Tests.UnitTests.Services
             _contextMock.Setup(c => c.Users).Returns(_usersDbSetMock.Object);
             _contextMock.Setup(c => c.Alumni).Returns(_alumniDbSetMock.Object);
 
-            _service = new AlumniService(_contextMock.Object, _loggerMock.Object);
+            _contextMock.Setup(c => c.AcademicRecords).Returns(DbSetMockHelper.CreateMockDbSet(new List<AcademicRecord>()));
+
+            _service = new AlumniService(_contextMock.Object, _loggerMock.Object,
+                new AcademicRecordService(_contextMock.Object, Mock.Of<ILogger<AcademicRecordService>>()));
         }
 
         [Fact]
@@ -74,7 +77,7 @@ namespace JobMatchAI.Tests.UnitTests.Services
             {
                 UserId = userId,
                 Program = "BS Information Technology",
-                GraduationDate = new DateOnly(2024, 6, 15),
+                GraduationYear = 2024,
                 CurrentEmployer = "Tech Corp",
                 CurrentPosition = "Software Engineer"
             };
@@ -99,7 +102,7 @@ namespace JobMatchAI.Tests.UnitTests.Services
             {
                 UserId = userId,
                 Program = "BSIT",
-                GraduationDate = new DateOnly(2024, 6, 15)
+                GraduationYear = 2024
             };
 
             Func<Task> act = async () => await _service.CreateAsync(dto);
@@ -120,7 +123,7 @@ namespace JobMatchAI.Tests.UnitTests.Services
             {
                 UserId = userId,
                 Program = "BSIT",
-                GraduationDate = new DateOnly(2024, 6, 15)
+                GraduationYear = 2024
             };
 
             Func<Task> act = async () => await _service.CreateAsync(dto);
@@ -142,7 +145,7 @@ namespace JobMatchAI.Tests.UnitTests.Services
             {
                 UserId = userId,
                 Program = "BSIT",
-                GraduationDate = new DateOnly(2024, 6, 15)
+                GraduationYear = 2024
             };
 
             Func<Task> act = async () => await _service.CreateAsync(dto);
@@ -163,7 +166,7 @@ namespace JobMatchAI.Tests.UnitTests.Services
             {
                 UserId = userId,
                 Program = "BSIT",
-                GraduationDate = new DateOnly(2024, 6, 15)
+                GraduationYear = 2024
             };
 
             _contextMock
@@ -241,8 +244,8 @@ namespace JobMatchAI.Tests.UnitTests.Services
             var result = await _service.GetAllAsync();
 
             result.Should().HaveCount(2);
-            result.First().GraduationDate.Should().Be(new DateOnly(2023, 6, 15));
-            result.Last().GraduationDate.Should().Be(new DateOnly(2025, 6, 15));
+            result.First().GraduationYear.Should().Be(2023);
+            result.Last().GraduationYear.Should().Be(2025);
         }
 
         [Fact]
@@ -269,6 +272,7 @@ namespace JobMatchAI.Tests.UnitTests.Services
         {
             var alumniId = Guid.NewGuid();
             var userId = Guid.NewGuid();
+            _users.Add(new User { Id = userId, Role = UserRole.Alumni });
             var existingAlumni = new Alumni
             {
                 Id = alumniId,
@@ -283,7 +287,7 @@ namespace JobMatchAI.Tests.UnitTests.Services
                 Id = alumniId,
                 UserId = userId,
                 Program = "New Program",
-                GraduationDate = new DateOnly(2024, 6, 15),
+                GraduationYear = 2024,
                 CurrentEmployer = "New Corp",
                 CurrentPosition = "Lead Dev"
             };
@@ -328,7 +332,7 @@ namespace JobMatchAI.Tests.UnitTests.Services
             {
                 UserId = differentUserId,
                 Program = "BSIT",
-                GraduationDate = new DateOnly(2024, 6, 15)
+                GraduationYear = 2024
             };
 
             Func<Task> act = async () => await _service.UpdateAsync(alumniId, dto);
@@ -344,6 +348,7 @@ namespace JobMatchAI.Tests.UnitTests.Services
         {
             var alumniId = Guid.NewGuid();
             var userId = Guid.NewGuid();
+            _users.Add(new User { Id = userId, Role = UserRole.Alumni });
             _alumni.Add(new Alumni
             {
                 Id = alumniId,
@@ -356,7 +361,7 @@ namespace JobMatchAI.Tests.UnitTests.Services
             {
                 UserId = userId,
                 Program = "BSIT",
-                GraduationDate = new DateOnly(2024, 6, 15)
+                GraduationYear = 2024
             };
 
             _contextMock

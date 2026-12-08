@@ -1,4 +1,4 @@
-﻿using JobMatchAI.Application.DTOs;
+using JobMatchAI.Application.DTOs;
 using JobMatchAI.Application.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -11,7 +11,6 @@ namespace JobMatchAI.Controllers
     public class MatchResultsController(IMatchResultService matchResultService) : ControllerBase
     {
         [HttpGet("{id:guid}")]
-        [AllowAnonymous]
         [ProducesResponseType(typeof(MatchResultDto), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<ActionResult<MatchResultDto>> GetById(Guid id)
@@ -21,7 +20,6 @@ namespace JobMatchAI.Controllers
         }
 
         [HttpGet("student/{studentId:guid}")]
-        [AllowAnonymous]
         [ProducesResponseType(typeof(IEnumerable<MatchResultDto>), StatusCodes.Status200OK)]
         public async Task<ActionResult<IEnumerable<MatchResultDto>>> GetByStudent(Guid studentId)
         {
@@ -30,7 +28,6 @@ namespace JobMatchAI.Controllers
         }
 
         [HttpGet("job/{jobPostingId:guid}")]
-        [AllowAnonymous]
         [ProducesResponseType(typeof(IEnumerable<MatchResultDto>), StatusCodes.Status200OK)]
         public async Task<ActionResult<IEnumerable<MatchResultDto>>> GetByJobPosting(Guid jobPostingId)
         {
@@ -39,7 +36,6 @@ namespace JobMatchAI.Controllers
         }
 
         [HttpGet("student/{studentId:guid}/job/{jobPostingId:guid}")]
-        [AllowAnonymous]
         [ProducesResponseType(typeof(MatchResultDto), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<ActionResult<MatchResultDto>> GetByStudentAndJob(Guid studentId, Guid jobPostingId)

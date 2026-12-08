@@ -33,7 +33,10 @@ namespace JobMatchAI.Tests.UnitTests.Services
             _contextMock.Setup(c => c.Users).Returns(DbSetMockHelper.CreateMockDbSet(_users));
             _contextMock.Setup(c => c.Students).Returns(DbSetMockHelper.CreateMockDbSet(_students));
 
-            _service = new StudentService(_contextMock.Object, _loggerMock.Object);
+            _contextMock.Setup(c => c.AcademicRecords).Returns(DbSetMockHelper.CreateMockDbSet(new List<AcademicRecord>()));
+
+            _service = new StudentService(_contextMock.Object, _loggerMock.Object,
+                new AcademicRecordService(_contextMock.Object, Mock.Of<ILogger<AcademicRecordService>>()));
 
             SeedDatabase();
         }

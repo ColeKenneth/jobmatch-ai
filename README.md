@@ -154,3 +154,8 @@ This repository is the shared main codebase. Use feature branches and pull reque
 Capstone project — frontend integration submitted and reported merged by the team. Live API compatibility, permanent account migration, production security review, Azure deployment and final UAT remain release verification tasks.
 
 Developed for World Citi Colleges – Quezon City as an academic capstone project.
+
+
+## FINAL v1.1 integration candidate
+
+This update ports the locally tested standalone source into the existing repository layout. It retains the original test project, HTTPS launch profiles and original PostgreSQL migration files. Run `bash deploy/local/test-all.sh`, `bash deploy/local/start.sh`, then `bash deploy/local/check.sh` in a second terminal. These scripts default to local SQLite. For dedicated PostgreSQL testing, see `deploy/azure/README.md`. Existing production databases must not be used before migration review. Local account recovery was a data operation, not a source-code fix; provision authorized staff securely on the target. The trained ranking model is missing and the legacy Resume API returns 503 intentionally. The integrated build, PostgreSQL, real email, and Azure remain unverified.

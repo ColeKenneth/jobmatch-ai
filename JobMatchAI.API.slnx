@@ -10,4 +10,5 @@
   <Project Path="JobMatchAI.Web.Tests/JobMatchAI.Web.Tests.csproj" />
   <Project Path="JobMatchAI.Web/JobMatchAI.Web.csproj" />
   <Project Path="JobMatchAI/JobMatchAI.csproj" />
+  <Project Path="JobMatchAI.Workflow.Tests/JobMatchAI.Workflow.Tests.csproj" />
 </Solution>

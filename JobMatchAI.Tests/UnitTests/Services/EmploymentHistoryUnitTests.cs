@@ -37,17 +37,17 @@ namespace JobMatchAI.Tests.UnitTests.Services
             _alumniDbSetMock.As<IQueryable<Alumni>>().Setup(m => m.Provider).Returns(new TestAsyncQueryProvider<Alumni>(alumniQueryable.Provider));
             _alumniDbSetMock.As<IQueryable<Alumni>>().Setup(m => m.Expression).Returns(alumniQueryable.Expression);
             _alumniDbSetMock.As<IQueryable<Alumni>>().Setup(m => m.ElementType).Returns(alumniQueryable.ElementType);
-            _alumniDbSetMock.As<IQueryable<Alumni>>().Setup(m => m.GetEnumerator()).Returns(alumniQueryable.GetEnumerator());
+            _alumniDbSetMock.As<IQueryable<Alumni>>().Setup(m => m.GetEnumerator()).Returns(() => alumniQueryable.GetEnumerator());
             _alumniDbSetMock.As<IAsyncEnumerable<Alumni>>().Setup(m => m.GetAsyncEnumerator(It.IsAny<CancellationToken>()))
-                .Returns(new TestAsyncEnumerator<Alumni>(alumniQueryable.GetEnumerator()));
+                .Returns(() => new TestAsyncEnumerator<Alumni>(alumniQueryable.GetEnumerator()));
 
             var employmentHistoriesQueryable = _employmentHistories.AsQueryable();
             _employmentHistoriesDbSetMock.As<IQueryable<EmploymentHistory>>().Setup(m => m.Provider).Returns(new TestAsyncQueryProvider<EmploymentHistory>(employmentHistoriesQueryable.Provider));
             _employmentHistoriesDbSetMock.As<IQueryable<EmploymentHistory>>().Setup(m => m.Expression).Returns(employmentHistoriesQueryable.Expression);
             _employmentHistoriesDbSetMock.As<IQueryable<EmploymentHistory>>().Setup(m => m.ElementType).Returns(employmentHistoriesQueryable.ElementType);
-            _employmentHistoriesDbSetMock.As<IQueryable<EmploymentHistory>>().Setup(m => m.GetEnumerator()).Returns(employmentHistoriesQueryable.GetEnumerator());
+            _employmentHistoriesDbSetMock.As<IQueryable<EmploymentHistory>>().Setup(m => m.GetEnumerator()).Returns(() => employmentHistoriesQueryable.GetEnumerator());
             _employmentHistoriesDbSetMock.As<IAsyncEnumerable<EmploymentHistory>>().Setup(m => m.GetAsyncEnumerator(It.IsAny<CancellationToken>()))
-                .Returns(new TestAsyncEnumerator<EmploymentHistory>(employmentHistoriesQueryable.GetEnumerator()));
+                .Returns(() => new TestAsyncEnumerator<EmploymentHistory>(employmentHistoriesQueryable.GetEnumerator()));
 
             _employmentHistoriesDbSetMock
                 .Setup(d => d.FindAsync(It.IsAny<object[]>()))
