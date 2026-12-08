@@ -3,7 +3,15 @@
     "JobMatch": {
       "commandName": "Project",
       "launchBrowser": true,
-      "applicationUrl": "http://127.0.0.1:5080",
+      "applicationUrl": "http://127.0.0.1:5080;https://127.0.0.1:5081",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    },
+    "JobMatch-HTTPS": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "applicationUrl": "https://127.0.0.1:5081",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
       }
