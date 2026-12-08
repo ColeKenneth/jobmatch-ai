@@ -35,9 +35,9 @@ namespace JobMatchAI.Tests.UnitTests.Services
             _certificationsDbSetMock.As<IQueryable<Certification>>().Setup(m => m.Provider).Returns(new TestAsyncQueryProvider<Certification>(certQueryable.Provider));
             _certificationsDbSetMock.As<IQueryable<Certification>>().Setup(m => m.Expression).Returns(certQueryable.Expression);
             _certificationsDbSetMock.As<IQueryable<Certification>>().Setup(m => m.ElementType).Returns(certQueryable.ElementType);
-            _certificationsDbSetMock.As<IQueryable<Certification>>().Setup(m => m.GetEnumerator()).Returns(certQueryable.GetEnumerator());
+            _certificationsDbSetMock.As<IQueryable<Certification>>().Setup(m => m.GetEnumerator()).Returns(() => certQueryable.GetEnumerator());
             _certificationsDbSetMock.As<IAsyncEnumerable<Certification>>().Setup(m => m.GetAsyncEnumerator(It.IsAny<CancellationToken>()))
-                .Returns(new TestAsyncEnumerator<Certification>(certQueryable.GetEnumerator()));
+                .Returns(() => new TestAsyncEnumerator<Certification>(certQueryable.GetEnumerator()));
 
             _certificationsDbSetMock
                 .Setup(d => d.FindAsync(It.IsAny<object[]>()))

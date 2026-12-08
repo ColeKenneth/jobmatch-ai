@@ -1,4 +1,4 @@
-﻿using JobMatchAI.Application.Authentication.DTOs;
+using JobMatchAI.Application.Authentication.DTOs;
 using JobMatchAI.Application.Authentication.Interfaces;
 using JobMatchAI.Domain.Entities;
 using JobMatchAI.Domain.Exceptions;
@@ -84,10 +84,12 @@ namespace JobMatchAI.Application.Authentication.Services
 
         public async Task<AuthResponse> RegisterAsync(RegisterRequest request)
         {
+            if (request.Role is not (JobMatchAI.Domain.Enums.UserRole.Student or JobMatchAI.Domain.Enums.UserRole.Alumni or JobMatchAI.Domain.Enums.UserRole.Employer))
+                throw new BusinessRuleException("Public registration supports Student, Alumni and Employer only.");
             var normalizedEmail = request.Email.Trim().ToLowerInvariant();
 
             var emailExists = await context.Users
-                .AnyAsync(u => u.Email == normalizedEmail);
+                .AnyAsync(u => u.Email.ToLower() == normalizedEmail);
 
             if (emailExists) throw new AlreadyExistsException($"Email {request.Email} is already registered.");
 

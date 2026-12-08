@@ -1,8 +1,5 @@
 ﻿using JobMatchAI.Domain.Enums;
-using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Text;
 
 namespace JobMatchAI.Application.DTOs
 {
@@ -13,7 +10,8 @@ namespace JobMatchAI.Application.DTOs
         public Guid UserId { get; init; }
 
         [Required(ErrorMessage = "Student ID number is required.")]
-        [RegularExpression(@"^\d{2}-[A-Z]{2}\d{5}$", ErrorMessage = "Student ID number format must follow this format: 00-AB12345")]
+        // Any letter case and surrounding spaces are accepted; the service trims and stores it upper case.
+        [RegularExpression(@"^\s*\d{2}-[A-Za-z]{2}\d{5}\s*$", ErrorMessage = "Enter your Student ID like this: 22-QC12345")]
         [StringLength(30, ErrorMessage = "Student ID number cannot exceed 30 characters.")]
         public string StudentIdNumber { get; init; } = string.Empty;
 

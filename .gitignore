@@ -140,3 +140,13 @@ mobile/android-build/
 .env.*
 !.env.example
 !/deploy/azure/.env.example
+
+# Integration: C# AI data models are source, not runtime records.
+!/JobMatchAI.Infrastructure.AI/Data/
+!/JobMatchAI.Infrastructure.AI/Data/*.cs
+*.db-*
+*.sqlite*
+**/appsettings.Local.json
+**/appsettings.Production.json
+**/private-resumes/
+**/DataProtection-Keys/

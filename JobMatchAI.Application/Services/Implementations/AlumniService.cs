@@ -1,4 +1,4 @@
-﻿using JobMatchAI.Application.DTOs;
+using JobMatchAI.Application.DTOs;
 using JobMatchAI.Application.Services.Interfaces;
 using JobMatchAI.Domain.Entities;
 using JobMatchAI.Domain.Enums;
@@ -10,7 +10,7 @@ using System.Linq.Expressions;
 
 namespace JobMatchAI.Application.Services.Implementations
 {
-    public class AlumniService(AppDbContext context, ILogger<AlumniService> logger) : IAlumniService
+    public class AlumniService(AppDbContext context, ILogger<AlumniService> logger, AcademicRecordService records) : IAlumniService
     {
         public async Task<AlumniDto> CreateAsync(AlumniDto dto)
         {
@@ -30,10 +30,14 @@ namespace JobMatchAI.Application.Services.Implementations
             {
                 UserId = dto.UserId,
                 Program = dto.Program.Trim(),
-                GraduationDate = dto.GraduationDate,
+                GraduationDate = new DateOnly(dto.GraduationYear, 1, 1),
                 CurrentEmployer = dto.CurrentEmployer?.Trim(),
-                CurrentPosition = dto.CurrentPosition?.Trim()
+                CurrentPosition = dto.CurrentPosition?.Trim(),
+                SkillsSummary = dto.SkillsSummary?.Trim()
             };
+            // A graduate listed in the registrar's records gets program and graduation year from them.
+            if (await records.RecordForAlumniAsync(dto.UserId) is { } record)
+                AcademicRecordService.Apply(record, alumnus);
 
             context.Alumni.Add(alumnus);
 
@@ -71,7 +75,8 @@ namespace JobMatchAI.Application.Services.Implementations
         {
             return await context.Alumni
                 .AsNoTracking()
-                .OrderBy(a => a.GraduationDate)
+                .OrderBy(a => a.GraduationDate.Year)
+                .ThenBy(a => a.Id)
                 .Select(AsAlumniDto)
                 .ToListAsync();
         }
@@ -105,9 +110,13 @@ namespace JobMatchAI.Application.Services.Implementations
             }
 
             alumnus.Program = dto.Program.Trim();
-            alumnus.GraduationDate = dto.GraduationDate;
+            if (alumnus.GraduationDate.Year != dto.GraduationYear)
+                alumnus.GraduationDate = new DateOnly(dto.GraduationYear, 1, 1);
             alumnus.CurrentEmployer = dto.CurrentEmployer?.Trim();
             alumnus.CurrentPosition = dto.CurrentPosition?.Trim();
+            alumnus.SkillsSummary = dto.SkillsSummary?.Trim();
+            if (await records.RecordForAlumniAsync(alumnus.UserId) is { } record)
+                AcademicRecordService.Apply(record, alumnus);
 
             try
             {
@@ -127,9 +136,10 @@ namespace JobMatchAI.Application.Services.Implementations
             Id = a.Id,
             UserId = a.UserId,
             Program = a.Program,
-            GraduationDate = a.GraduationDate,
+            GraduationYear = a.GraduationDate.Year,
             CurrentEmployer = a.CurrentEmployer,
-            CurrentPosition = a.CurrentPosition
+            CurrentPosition = a.CurrentPosition,
+            SkillsSummary = a.SkillsSummary
         };
 
         private static readonly Func<Alumni, AlumniDto> MapToDto = AsAlumniDto.Compile();

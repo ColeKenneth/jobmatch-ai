@@ -1,4 +1,4 @@
-﻿using JobMatchAI.Domain.Enums;
+using JobMatchAI.Domain.Enums;
 using System.ComponentModel.DataAnnotations;
 
 namespace JobMatchAI.Application.DTOs
@@ -18,7 +18,7 @@ namespace JobMatchAI.Application.DTOs
         public string Description { get; init; } = string.Empty;
 
         [Required(ErrorMessage = "Requirements are required.")]
-        [StringLength(150, ErrorMessage = "Requirements cannot exceed 150 characters.")]
+        [StringLength(1000, ErrorMessage = "Requirements cannot exceed 1,000 characters.")]
         public string Requirements { get; init; } = string.Empty;
 
         [StringLength(150, ErrorMessage = "Preferred skills cannot exceed 150 characters.")]
@@ -32,6 +32,24 @@ namespace JobMatchAI.Application.DTOs
 
         [Range(0, double.MaxValue, ErrorMessage = "Maximum salary cannot be negative.")]
         public decimal? MaxSalary { get; init; }
+
+        [RegularExpression("^(?:Monthly|Hourly|Daily|Annual|Per project)$")]
+        public string? SalaryPeriod { get; init; }
+
+        [StringLength(1000)]
+        public string? Benefits { get; init; }
+
+        [StringLength(500)]
+        public string? HealthInsurance { get; init; }
+
+        [StringLength(500)]
+        public string? LifeInsurance { get; init; }
+
+        [RegularExpression("^(?:Both|Old curriculum|New curriculum|Not applicable)$")]
+        public string? CurriculumEligibility { get; init; }
+
+        [StringLength(500)]
+        public string? CurriculumNotes { get; init; }
 
         [Required(ErrorMessage = "Location is required.")]
         [StringLength(100, ErrorMessage = "Location cannot exceed 100 characters.")]

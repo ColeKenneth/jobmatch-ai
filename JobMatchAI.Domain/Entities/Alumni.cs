@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace JobMatchAI.Domain.Entities
@@ -8,13 +8,13 @@ namespace JobMatchAI.Domain.Entities
     {
         [Key]
         [Column("id")]
-        public Guid Id { get; set; } = Guid.NewGuid();
+        public Guid Id { get; init; } = Guid.NewGuid();
 
         [Column("user_id")]
-        public Guid UserId { get; set; }
+        public Guid UserId { get; init; }
 
         [ForeignKey(nameof(UserId))]
-        public virtual User? User { get; set; }
+        public User? User { get; init; }
 
         [Column("program", TypeName = "varchar(100)")]
         public string Program { get; set; } = string.Empty;
@@ -28,10 +28,14 @@ namespace JobMatchAI.Domain.Entities
         [Column("current_position", TypeName = "varchar(50)")]
         public string? CurrentPosition { get; set; }
 
+        public string? SkillsSummary { get; set; }
+        public string? ResumeFilePath { get; set; }
+        public string? ResumeText { get; set; }
+
         [NotMapped]
         public int GraduationYear => GraduationDate.Year;
 
-        public virtual ICollection<EmploymentHistory> EmploymentHistory { get; set; } = [];
-        public virtual ICollection<Skill> Skills { get; set; } = [];
+        public ICollection<EmploymentHistory> EmploymentHistory { get; init; } = [];
+        public ICollection<Skill> Skills { get; init; } = [];
     }
 }

@@ -1,4 +1,4 @@
-﻿using JobMatchAI.Domain.Exceptions;
+using JobMatchAI.Domain.Exceptions;
 using System.Net;
 
 namespace JobMatchAI.Middleware
@@ -35,6 +35,11 @@ namespace JobMatchAI.Middleware
             {
                 logger.LogWarning("Domain error: {Message}", ex.Message);
                 await WriteErrorAsync(context, HttpStatusCode.BadRequest, "Bad Request", ex.Message);
+            }
+            catch (Microsoft.EntityFrameworkCore.DbUpdateConcurrencyException ex)
+            {
+                logger.LogWarning(ex, "Record changed during the request.");
+                await WriteErrorAsync(context, HttpStatusCode.Conflict, "Conflict", "This record changed while you were working. Refresh before trying again.");
             }
             catch (Exception ex)
             {

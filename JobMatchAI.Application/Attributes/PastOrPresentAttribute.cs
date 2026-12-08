@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Text;
 
 namespace JobMatchAI.Application.Attributes
 {
@@ -19,6 +16,7 @@ namespace JobMatchAI.Application.Attributes
 
             return value switch
             {
+                DateOnly date => date != default && date <= DateOnly.FromDateTime(DateTime.UtcNow.AddHours(8)),
                 DateTime dt => dt.ToUniversalTime() <= DateTime.UtcNow,
                 DateTimeOffset dto => dto.UtcDateTime <= DateTime.UtcNow,
                 _ => false

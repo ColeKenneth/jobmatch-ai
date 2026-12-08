@@ -1,0 +1,60 @@
+name: jobmatch-azure
+services:
+  api:
+    build:
+      context: ../..
+      dockerfile: Dockerfile.azure
+      target: api
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://127.0.0.1:5282
+      JobMatch__Azure: 'true'
+      JobMatch__AutoDemo: 'false'
+      Database__Provider: ${DATABASE_PROVIDER:?Set DATABASE_PROVIDER explicitly}
+      Database__InitializeDedicatedPostgres: ${INITIALIZE_DEDICATED_POSTGRES:-false}
+      ConnectionStrings__DefaultConnection: ${POSTGRES_CONNECTION:-}
+      Data__Directory: /data
+      AI__ApiKey: ${GEMINI_KEY:?Set GEMINI_KEY}
+      AI__ModelId: ${GEMINI_MODEL:?Set GEMINI_MODEL}
+      RegistrationMail__Host: ${SMTP_HOST:?Set SMTP_HOST}
+      RegistrationMail__Port: ${SMTP_PORT:-587}
+      RegistrationMail__From: ${SMTP_FROM:?Set SMTP_FROM}
+      RegistrationMail__Username: ${SMTP_USER:?Set SMTP_USER}
+      RegistrationMail__Password: ${SMTP_PASSWORD:?Set SMTP_PASSWORD}
+    volumes:
+      - /var/lib/jobmatch/production:/data
+  web:
+    build:
+      context: ../..
+      dockerfile: Dockerfile.azure
+      target: web
+    network_mode: host
+    restart: unless-stopped
+    depends_on: [api]
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://127.0.0.1:5082
+      JobMatch__Azure: 'true'
+      Data__Directory: /data
+      Backend__BaseUrl: http://127.0.0.1:5282/
+      AllowedHosts: ${PUBLIC_HOST:?Set PUBLIC_HOST};localhost;127.0.0.1
+      Gemini__ApiKey: ${GEMINI_KEY:?Set GEMINI_KEY}
+      Gemini__Model: ${GEMINI_MODEL:?Set GEMINI_MODEL}
+    volumes:
+      - /var/lib/jobmatch/production:/data
+  proxy:
+    image: caddy:2
+    network_mode: host
+    restart: unless-stopped
+    depends_on: [web]
+    environment:
+      PUBLIC_HOST: ${PUBLIC_HOST:?Set PUBLIC_HOST}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+volumes:
+  caddy_data:
+  caddy_config:

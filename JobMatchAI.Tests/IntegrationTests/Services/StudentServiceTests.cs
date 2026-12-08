@@ -20,7 +20,8 @@ namespace JobMatchAI.Tests.IntegrationTests.Services
         public StudentServiceTests()
         {
             _context = TestDbContextFactory.CreateSqliteDbContext();
-            _service = new StudentService(_context, Mock.Of<ILogger<StudentService>>());
+            _service = new StudentService(_context, Mock.Of<ILogger<StudentService>>(),
+                new AcademicRecordService(_context, Mock.Of<ILogger<AcademicRecordService>>()));
         }
 
         public void Dispose()

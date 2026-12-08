@@ -1,4 +1,4 @@
-﻿using JobMatchAI.Application.DTOs;
+using JobMatchAI.Application.DTOs;
 using JobMatchAI.Application.Services.Interfaces;
 using JobMatchAI.Domain.Entities;
 using JobMatchAI.Domain.Exceptions;
@@ -28,7 +28,7 @@ namespace JobMatchAI.Application.Services.Implementations
             var employer = await context.Employers.FindAsync(dto.EmployerId)
                 ?? throw new NotFoundException($"Employer not found: {dto.EmployerId}");
 
-            if (dto.MinSalary.HasValue && dto.MaxSalary.HasValue && dto.MinSalary > dto.MaxSalary)
+            if (dto is { MinSalary: not null, MaxSalary: not null } && dto.MinSalary > dto.MaxSalary)
             {
                 throw new BusinessRuleException("Minimum salary cannot be greater than the maximum salary.");
             }
@@ -47,6 +47,12 @@ namespace JobMatchAI.Application.Services.Implementations
                 PreferredSkills = dto.PreferredSkills?.Trim(),
                 MinExperienceYears = dto.MinExperienceYears,
                 MinSalary = dto.MinSalary,
+                SalaryPeriod = dto.SalaryPeriod?.Trim(),
+                Benefits = dto.Benefits?.Trim(),
+                HealthInsurance = dto.HealthInsurance?.Trim(),
+                LifeInsurance = dto.LifeInsurance?.Trim(),
+                CurriculumEligibility = dto.CurriculumEligibility?.Trim(),
+                CurriculumNotes = dto.CurriculumNotes?.Trim(),
                 MaxSalary = dto.MaxSalary,
                 Location = dto.Location.Trim(),
                 EmploymentType = dto.EmploymentType,
@@ -92,7 +98,7 @@ namespace JobMatchAI.Application.Services.Implementations
         {
             return await context.JobPostings
                 .AsNoTracking()
-                .Where(jp => jp.IsActive && (jp.Deadline == null || jp.Deadline > DateTime.UtcNow))
+                .Where(jp => !jp.Description.StartsWith("DEMO VACANCY.") && jp.IsActive && (jp.Deadline == null || jp.Deadline > DateTime.UtcNow))
                 .OrderByDescending(jp => jp.PostedDate)
                 .Select(AsJobPostingDto)
                 .ToListAsync();
@@ -172,7 +178,7 @@ namespace JobMatchAI.Application.Services.Implementations
 
         public async Task UpdateAsync(Guid id, JobPostingDto dto)
         {
-            if (dto.MinSalary.HasValue && dto.MaxSalary.HasValue && dto.MinSalary > dto.MaxSalary)
+            if (dto is { MinSalary: not null, MaxSalary: not null } && dto.MinSalary > dto.MaxSalary)
             {
                 throw new BusinessRuleException("Minimum salary cannot be greater than the maximum salary.");
             }
@@ -191,6 +197,12 @@ namespace JobMatchAI.Application.Services.Implementations
             jobPosting.PreferredSkills = dto.PreferredSkills?.Trim();
             jobPosting.MinExperienceYears = dto.MinExperienceYears;
             jobPosting.MinSalary = dto.MinSalary;
+            jobPosting.SalaryPeriod = dto.SalaryPeriod?.Trim();
+            jobPosting.Benefits = dto.Benefits?.Trim();
+            jobPosting.HealthInsurance = dto.HealthInsurance?.Trim();
+            jobPosting.LifeInsurance = dto.LifeInsurance?.Trim();
+            jobPosting.CurriculumEligibility = dto.CurriculumEligibility?.Trim();
+            jobPosting.CurriculumNotes = dto.CurriculumNotes?.Trim();
             jobPosting.MaxSalary = dto.MaxSalary;
             jobPosting.Location = dto.Location.Trim();
             jobPosting.EmploymentType = dto.EmploymentType;
@@ -220,6 +232,12 @@ namespace JobMatchAI.Application.Services.Implementations
             PreferredSkills = jp.PreferredSkills,
             MinExperienceYears = jp.MinExperienceYears,
             MinSalary = jp.MinSalary,
+            SalaryPeriod = jp.SalaryPeriod,
+            Benefits = jp.Benefits,
+            HealthInsurance = jp.HealthInsurance,
+            LifeInsurance = jp.LifeInsurance,
+            CurriculumEligibility = jp.CurriculumEligibility,
+            CurriculumNotes = jp.CurriculumNotes,
             MaxSalary = jp.MaxSalary,
             Location = jp.Location,
             EmploymentType = jp.EmploymentType,
@@ -230,6 +248,6 @@ namespace JobMatchAI.Application.Services.Implementations
             Applications = jp.Applications
         };
 
-        private static readonly Func<JobPosting, JobPostingDto> MapToDto = AsJobPostingDto.Compile();
+        public static readonly Func<JobPosting, JobPostingDto> MapToDto = AsJobPostingDto.Compile();
     }
 }

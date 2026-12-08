@@ -20,7 +20,8 @@ namespace JobMatchAI.Tests.IntegrationTests.Services
         public AlumniServiceTests()
         {
             _context = TestDbContextFactory.CreateSqliteDbContext();
-            _service = new AlumniService(_context, Mock.Of<ILogger<AlumniService>>());
+            _service = new AlumniService(_context, Mock.Of<ILogger<AlumniService>>(),
+                new AcademicRecordService(_context, Mock.Of<ILogger<AcademicRecordService>>()));
         }
 
         public void Dispose()
@@ -53,7 +54,7 @@ namespace JobMatchAI.Tests.IntegrationTests.Services
             {
                 UserId = user.Id,
                 Program = "BS Information Technology",
-                GraduationDate = new DateOnly(2025, 5, 15),
+                GraduationYear = 2025,
                 CurrentEmployer = "Tech Corp",
                 CurrentPosition = "Software Engineer"
             };
@@ -78,7 +79,7 @@ namespace JobMatchAI.Tests.IntegrationTests.Services
             {
                 UserId = Guid.NewGuid(),
                 Program = "BSIT",
-                GraduationDate = new DateOnly(2024, 1, 1)
+                GraduationYear = 2024
             };
 
             Func<Task> act = async () => await _service.CreateAsync(dto);
@@ -96,7 +97,7 @@ namespace JobMatchAI.Tests.IntegrationTests.Services
             {
                 UserId = user.Id,
                 Program = "BSIT",
-                GraduationDate = new DateOnly(2024, 1, 1)
+                GraduationYear = 2024
             };
 
             Func<Task> act = async () => await _service.CreateAsync(dto);
@@ -124,7 +125,7 @@ namespace JobMatchAI.Tests.IntegrationTests.Services
             {
                 UserId = user.Id,
                 Program = "BS Computer Science",
-                GraduationDate = new DateOnly(2024, 1, 1)
+                GraduationYear = 2024
             };
 
             Func<Task> act = async () => await _service.CreateAsync(dto);
@@ -204,7 +205,7 @@ namespace JobMatchAI.Tests.IntegrationTests.Services
             var results = (await _service.GetAllAsync()).ToList();
 
             results.Should().HaveCount(2);
-            results.First().GraduationDate.Should().Be(new DateOnly(2023, 1, 1));
+            results.First().GraduationYear.Should().Be(2023);
         }
 
         [Fact]
@@ -283,7 +284,7 @@ namespace JobMatchAI.Tests.IntegrationTests.Services
             {
                 UserId = user.Id,
                 Program = "Updated Program",
-                GraduationDate = new DateOnly(2024, 6, 1),
+                GraduationYear = 2024,
                 CurrentEmployer = "New Corp",
                 CurrentPosition = "Senior Dev"
             };
@@ -304,7 +305,7 @@ namespace JobMatchAI.Tests.IntegrationTests.Services
             {
                 UserId = Guid.NewGuid(),
                 Program = "Program",
-                GraduationDate = new DateOnly(2024, 1, 1)
+                GraduationYear = 2024
             };
 
             Func<Task> act = async () => await _service.UpdateAsync(Guid.NewGuid(), updateDto);
@@ -333,7 +334,7 @@ namespace JobMatchAI.Tests.IntegrationTests.Services
             {
                 UserId = user2.Id,
                 Program = "BSIT",
-                GraduationDate = new DateOnly(2024, 1, 1)
+                GraduationYear = 2024
             };
 
             Func<Task> act = async () => await _service.UpdateAsync(alumnus.Id, updateDto);

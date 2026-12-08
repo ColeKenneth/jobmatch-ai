@@ -1,4 +1,4 @@
-﻿using JobMatchAI.Application.DTOs;
+using JobMatchAI.Application.DTOs;
 using JobMatchAI.Application.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -11,7 +11,6 @@ namespace JobMatchAI.Controllers
     public class EmploymentHistoriesController(IEmploymentHistoryService employmentHistoryService) : ControllerBase
     {
         [HttpGet("{id:guid}")]
-        [AllowAnonymous]
         [ProducesResponseType(typeof(EmploymentHistoryDto), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<ActionResult<EmploymentHistoryDto>> GetById(Guid id)
@@ -21,7 +20,6 @@ namespace JobMatchAI.Controllers
         }
 
         [HttpGet("alumni/{alumniId:guid}")]
-        [AllowAnonymous]
         [ProducesResponseType(typeof(IEnumerable<EmploymentHistoryDto>), StatusCodes.Status200OK)]
         public async Task<ActionResult<IEnumerable<EmploymentHistoryDto>>> GetByAlumni(Guid alumniId)
         {

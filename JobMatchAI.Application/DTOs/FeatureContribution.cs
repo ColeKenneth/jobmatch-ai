@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Text;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace JobMatchAI.Application.DTOs
 {
@@ -16,6 +13,9 @@ namespace JobMatchAI.Application.DTOs
 
         [Range(0.0, 1.0, ErrorMessage = "Importance is only between 0.0 and 1.0")]
         public double Importance { get; init; }
+
+        /// <summary>False when the vacancy does not specify this criterion; it is then excluded from the score.</summary>
+        public bool IsSpecified { get; init; } = true;
 
         [Required(ErrorMessage = "Impact is required.")]
         public string HumanReadableImpact { get; init; } = string.Empty;
