@@ -1,0 +1,45 @@
+WCC JOBMATCHAI v1.1 — FINAL RELEASE HANDOFF
+Use official ColeKenneth/jobmatch-ai only. PR #7: https://github.com/ColeKenneth/jobmatch-ai/pull/7
+Local checks passed per John's screenshots; production not verified. Do not upload this package's private backups or credentials.
+
+1. REVIEW AND MERGE
+Cole reviews PR #7, files, secrets and CI. Merge on GitHub only after approval.
+In existing clean clone:
+ git status --short
+ git fetch origin
+ git switch main
+ git pull --ff-only origin main
+ bash deploy/local/test-all.sh
+Never force push. If tests fail, stop.
+
+2. AZURE STAGING (Linux VM + Docker Compose + Caddy; not App Service)
+Use approved subscription, budget, DNS and firewall. Only public HTTPS/HTTP for certificate validation and restricted administrative SSH; never expose API 5282, web 5082 or PostgreSQL publicly. PostgreSQL network should permit only approved app access. Configure TLS certificate verification and a trusted CA. Use a dedicated empty staging database, not the existing database.
+ cp -n deploy/azure/.env.example deploy/azure/.env
+ chmod 600 deploy/azure/.env
+ nano deploy/azure/.env
+Set PUBLIC_HOST, GEMINI_KEY, GEMINI_MODEL, SMTP_HOST, SMTP_PORT, SMTP_FROM, SMTP_USER, SMTP_PASSWORD, DATABASE_PROVIDER=PostgreSql, INITIALIZE_DEDICATED_POSTGRES=true, POSTGRES_CONNECTION (Npgsql connection string with SSL Mode=VerifyFull and trusted CA configuration). Set actual values privately. The initialization flag is required on subsequent starts in this candidate. Do not source .env as shell code. Do not share its contents. Confirm an empty dedicated database before startup.
+ bash deploy/azure/start.sh
+ bash deploy/azure/check.sh
+ bash COLE-PRODUCTION-CHECK.sh https://YOUR-AZURE-HOST
+Copy the provided check script to repo root first. The final check will fail for missing ranking model; do not ignore this as a production release gate.
+
+3. DATABASE MIGRATION — BLOCKED UNTIL REVIEW
+Existing EF migration history is not compatible with automatically creating the new schema on an existing database. Keep the existing database unchanged. Obtain schema-only dump of approved old DB, compare to the dedicated candidate schema; identify changed columns, keys, constraints, types, relationships, role mappings and verification records. Prepare reviewed migration SQL and test against a restored copy, not production. Reconcile data and validate counts, integrity, login and rollback plan. Do not run EF database update or add the candidate marker manually. If fresh deployment is agreed, provision approved accounts separately; never silently discard existing data.
+
+4. STAFF AND LIVE AUTHENTICATION
+Only after target DB verified:
+ bash deploy/azure/staff.sh create
+Run twice for authorized Admin and Placement Officer if they don't already exist. Use real authorized emails and unique strong passwords; no .test demo accounts in production. If preserving existing identities, use a reviewed secure migration instead. Do not publish password hashes or credentials. Test login/logout for all roles, new synthetic student registration, actual email code, wrong/expired/reused code rejection, password reset, old password and session invalidation, staff access isolation. Confirm GWA, Year Level, Student ID absent from student profile and course retained. Test account persistence after restart. Never submit real student data to staging.
+
+5. LIVE AI / ML — BLOCKED UNTIL MODEL AVAILABLE
+Gemini smoke test is included in check.sh; verify Jay-Jay in browser using synthetic input. No live user resumes without authorization. CandidateRankingService loads /app/MLModels/candidateRankingModel.zip; model is absent, and Program.cs blocks /api/Resume with 503. Supply actual training code, authorized labeled training data, model and independent evaluation metrics. Review GWA input with adviser, avoid unapproved sensitive inputs. Check feature/output schema and concurrency (PredictionEngine is not thread-safe; use a pool or synchronized prediction). Only after validated model and integration tests, implement reviewed API enablement and packaging. Do not create fake scores or remove the guard blindly.
+
+6. POSTGRES BACKUP AND RESTORE DRILL
+Copy PG-BACKUP-RESTORE.sh into repo root. Install matching PostgreSQL client utilities. Configure PGHOST, PGPORT, PGUSER, PGDATABASE, PGSSLROOTCERT and protected .pgpass/PGPASSFILE with authorized access. Use the exact database in app configuration; TLS verify-full is enforced. Stop any external writers. Backup briefly stops web/api and restarts them; plan maintenance. Run:
+ bash PG-BACKUP-RESTORE.sh backup
+Store resulting private archive encrypted in approved off-host storage. Azure managed backup/retention should also be configured when using Flexible Server. For test restore, provision a separate empty database named jobmatch_restore_<suffix>; set PGDATABASE and appropriate credentials to that isolated database, then:
+ bash PG-BACKUP-RESTORE.sh restore-test /absolute/path/to/backup
+No production restore is performed. Compare counts, constraints, role grants and app flows; recover private data archive only into an isolated staging data volume with matching keys and permissions. Keep restore environment isolated from actual SMTP and external users. Check backup age, recovery time and documented rollback.
+
+7. SECURITY AND RELEASE APPROVAL
+Review secrets in full Git history and image contents, JWT and DataProtection key storage, SMTP TLS, Caddy certificates, firewall and dependency vulnerabilities. Restrict private file access and upload size on actual server (test-host warnings are not proof). Test cross-account access, role permissions, rate limiting, registration/reset abuse, cookie HTTPS and session revocation. Test no auto demo records, no public sample-data endpoint, and restart persistence. Verify all features including resume matching, mobile view and application workflow. Record each gate with date, tester and sanitized evidence. Release only after Cole approves all gates. This guide and script are not a claim of deployment success or a completed security audit.
