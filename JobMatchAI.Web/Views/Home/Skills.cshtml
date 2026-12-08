@@ -1,0 +1,66 @@
+@model CatalogModel
+@{
+    var filtered = !string.IsNullOrWhiteSpace(Model.Query) || !string.IsNullOrEmpty(Model.Filter);
+    var groups = Model.Skills.GroupBy(s => s.Category).OrderBy(g => g.Key).ToList();
+    var candidate = User.IsInRole("Student");
+}
+<section class="page-container jobs-page skills30">
+    <header class="s30-hero jm54-banner"><div class="jm54-copy"><div class="s30-intro">
+            <p class="s30-kicker">WCC · CAREER DEVELOPMENT</p>
+            <h1>Build skills.<br><span>Unlock your potential.</span></h1>
+            <p>Explore the skills employers ask for, discover new strengths and prepare for your next career opportunity.</p>
+            <div class="s30-actions"><a class="s30-gold" href="#s30-search">Explore skills</a>@if (candidate) { <a class="s30-outline" href="/portal/skills">My skills</a> } else { <a class="s30-outline" href="/getting-started">Career guide</a> }</div>
+        </div></div><div class="jm54-art" aria-hidden="true"><div class="jm54-robot"><partial name="_CareerGuideMascot" model='"workspace"' /></div><div class="jm54-greeting"><strong>Hi, I’m Jay-Jay!</strong><p>I’m here to help you take your next step.</p></div></div></header>
+    <div class="s30-stats">
+        <div><span class="s30-icon">@await Html.PartialAsync("_Icon", "skills")</span><strong>@(Model.Error == null ? Model.Skills.Count.ToString() : "—")</strong><small>@(filtered ? "Matching skills" : "Skills in catalog")</small></div>
+        <div><span class="s30-icon">@await Html.PartialAsync("_Icon", "briefcase")</span><strong>@(Model.Error == null ? groups.Count.ToString() : "—")</strong><small>Categories shown</small></div>
+        <div><span class="s30-icon">@await Html.PartialAsync("_Icon", "target")</span><strong>All programs</strong><small>Explore across industries</small></div>
+    </div>
+    <section class="s30-panel" id="s30-search">
+        <p class="s30-kicker">DISCOVER YOUR STRENGTHS</p><h2>Find a skill</h2>
+        <form class="jobs-search skills-search s30-form" role="search" method="get" action="/skills">
+            <label><span>Skill</span><input name="q" value="@Model.Query" placeholder="e.g. SQL, Customer Service" autocomplete="off"></label>
+            <label><span>Category</span><select name="category"><option value="">All categories</option>@foreach (var category in Enum.GetValues<Category>()) { <option selected="@(Model.Filter == category.ToString())" value="@category">@category</option> }</select></label>
+            <button class="button">Search</button>
+        </form>
+        <nav class="s30-filters" aria-label="Skill categories">
+            <a href="/skills?q=@Uri.EscapeDataString(Model.Query ?? "")" aria-current="@(string.IsNullOrEmpty(Model.Filter) ? "true" : null)">All categories</a>
+            @foreach (var category in Enum.GetValues<Category>())
+            {
+                <a href="/skills?q=@Uri.EscapeDataString(Model.Query ?? "")&amp;category=@category" aria-current="@(Model.Filter == category.ToString() ? "true" : null)">@category</a>
+            }
+        </nav>
+    </section>
+    @if (Model.Error != null) { <p class="csharp-alert" role="alert">@Model.Error</p> }
+    <div class="s30-toolbar"><div><p class="s30-kicker">WCC SKILLS DIRECTORY</p><h2>Browse skills by category</h2><p role="status">@if (Model.Error == null) { <strong>@Model.Skills.Count</strong><text> @(Model.Skills.Count == 1 ? "skill" : "skills")@(filtered ? " match" : " in the catalog")</text> } else { <text>Catalog availability could not be checked.</text> } @if (filtered) { <a href="/skills">Clear filters</a> }</p></div>
+        @if (candidate) { <a class="button outline" href="/portal/skills">Add skills to my profile</a> }
+    </div>
+    @if (!Model.Skills.Any() && Model.Error == null)
+    {
+        <section class="s30-panel s30-empty"><div class="s30-empty-art"><partial name="_CareerGuideMascot" model='"empty"' /></div><div>
+            @if (!filtered) { <h2>The skills catalog is empty</h2><p>The Placement Office has not added skills yet. Explore the career guide in the meantime.</p><a href="/getting-started">Getting started →</a> }
+            else { <h2>No skills match this search</h2><p>Try another name or category.</p><a class="button outline" href="/skills">Clear filters</a> }
+        </div></section>
+    }
+    @foreach (var group in groups)
+    {
+        <details class="s30-panel s30-category" open="@((groups.Count == 1 || filtered || group == groups.First()) ? "open" : null)">
+            <summary><span class="s30-icon">@await Html.PartialAsync("_Icon", "skills")</span><span class="s30-category-name">@group.Key<small>Alphabetical directory · Select a skill to find jobs</small></span><span class="s30-count">@group.Count() skills</span><span class="s30-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="s30-category-body">
+                <ul class="s31-skill-grid" aria-label="Skills in this category">
+                    @foreach (var skill in group.OrderBy(s => s.Name, StringComparer.OrdinalIgnoreCase))
+                    {
+                        <li class="s31-skill-card">
+                            <a href="/jobs?q=@Uri.EscapeDataString(skill.Name)"><span class="s31-skill-name">@skill.Name</span><span class="s31-arrow" aria-hidden="true">↗</span></a>
+                            @if (!string.IsNullOrWhiteSpace(skill.Description))
+                            {
+                                <details class="s30-description"><summary>Skill details</summary><p>@skill.Description</p></details>
+                            }
+                        </li>
+                    }
+                </ul>
+            </div>
+        </details>
+    }
+    <aside class="s30-help"><div class="s30-help-art"><partial name="_CareerGuideMascot" model='"catalog"' /></div><div><p class="s30-kicker">A LITTLE HELP FROM JAY-JAY</p><h2>Not sure which skills to learn next?</h2><p>Explore career paths and identify skills that can help you prepare for your next opportunity.</p><a href="/assistant">Ask Jay-Jay →</a> <a href="/getting-started">Read the career guide →</a></div></aside>
+</section>

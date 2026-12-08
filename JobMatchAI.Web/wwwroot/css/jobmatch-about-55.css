@@ -1,0 +1,30 @@
+/* About only; builds on V1.15.54. */
+body.stitch-ui #main-content .about55 {--a55-navy:#08294e;--a55-gold:#ffcf47;--a55-line:#d8e5f2;}
+.about55 .a55-values {margin:36px 0;}
+.about55 .a55-section-head {padding:28px 32px;border-radius:20px 20px 0 0;background:linear-gradient(100deg,#08294ef5,#164b78dc,#4383acb8),url('/images/jobmatch/current/campus.jpg') center/cover;color:white;border-bottom:3px solid #ffcf47;}
+body.stitch-ui #main-content .about55 .a55-section-head h2 {color:white!important;margin:6px 0;font-size:clamp(23px,2.5vw,34px);}
+body.stitch-ui #main-content .about55 .a55-section-head p {color:#edf5ff!important;margin:6px 0;}
+body.stitch-ui #main-content .about55 .a55-section-head .eyebrow {color:#ffcf47!important;}
+body.stitch-ui #main-content .about55 .info-grid {display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0!important;padding:20px;background:#f5f8fc;border:1px solid var(--a55-line);border-top:0;border-radius:0 0 20px 20px;}
+body.stitch-ui #main-content .about55 .info-grid .info-card {position:relative;min-width:0;min-height:0!important;padding:24px!important;margin:0!important;border:1px solid var(--a55-line);border-top:3px solid #e7b536;border-radius:15px;background:#fff;box-shadow:0 4px 14px #08294e08;}
+.about55 .a55-index {position:absolute;top:24px;right:22px;color:#8a650b;font-size:12px;font-weight:800;letter-spacing:.08em;}
+body.stitch-ui #main-content .about55 .info-card h3 {font-size:21px;color:#08294e;margin:18px 0 10px;}
+body.stitch-ui #main-content .about55 .info-card p {font-size:15px;line-height:1.65;margin:0;color:#405a74;overflow-wrap:anywhere;}
+body.stitch-ui #main-content .about55 .info-card .info-icon {background:#fff0c8;color:#10365f;}
+body.stitch-ui #main-content .about55 .info-location {display:grid!important;grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr)!important;gap:0!important;padding:0!important;overflow:hidden;border-radius:20px!important;margin:30px 0!important;align-items:stretch!important;}
+body.stitch-ui #main-content .about55 .a55-location-copy {min-width:0;padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;justify-content:center;background:linear-gradient(110deg,#08294ef5,#164b78e5),url('/images/jobmatch/current/campus.jpg') center/cover;}
+body.stitch-ui #main-content .about55 .a55-location-copy h2 {color:white!important;font-size:clamp(24px,2.6vw,34px);margin:10px 0;}
+body.stitch-ui #main-content .about55 .a55-location-copy p {color:#edf5ff!important;line-height:1.6;}
+body.stitch-ui #main-content .about55 .a55-location-copy .eyebrow {color:#ffcf47!important;}
+.about55 .a55-location-copy .page-actions {display:flex;flex-wrap:wrap;gap:10px;margin-top:15px;}
+body.stitch-ui #main-content .about55 .a55-location-copy .button {background:#ffcf47!important;color:#08294e!important;border:1px solid #ffcf47!important;border-radius:10px;white-space:normal;}
+body.stitch-ui #main-content .about55 .a55-location-copy .button + .button {background:transparent!important;color:white!important;border-color:#a9c7e3!important;}
+.about55 .a55-map {min-width:0;padding:18px;background:#fff;}
+.about55 .a55-map-head {display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;padding:4px 0 14px;color:#08294e;}
+.about55 .a55-map-head span {font-size:13px;color:#526b84;}
+body.stitch-ui #main-content .about55 .a55-map iframe {display:block;width:100%!important;height:320px!important;min-height:280px;border:1px solid var(--a55-line);border-radius:12px;}
+.about55 .a55-help {margin-top:30px;}
+.about55 a:focus-visible {outline:3px solid #e2a916;outline-offset:3px;}
+@media(max-width:1050px){body.stitch-ui #main-content .about55 .info-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:720px){body.stitch-ui #main-content .about55 .info-location{grid-template-columns:minmax(0,1fr)!important;} .about55 .a55-section-head{padding:22px;} }
+@media(max-width:480px){body.stitch-ui #main-content .about55 .info-grid{grid-template-columns:minmax(0,1fr);padding:12px;}.about55 .a55-map{padding:12px;}}

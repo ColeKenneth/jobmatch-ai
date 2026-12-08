@@ -1,0 +1,29 @@
+@model WorkspaceModel
+@{
+    var records = Model.Placements.OrderByDescending(p => p.PlacementDate).ToList();
+    string StatusLabel(string value) => value switch { "OfferAccepted" => "Offer accepted", "OfferDeclined" => "Offer declined", "Internship" => "Internship / OJT", _ => value };
+    string StatusStyle(string value) => value switch { "Hired" or "OfferAccepted" => "positive", "Internship" => "training", "Rejected" or "OfferDeclined" => "closed", _ => "pending" };
+}
+<div class="place27">
+<section class="pl27-hero jm54-banner"><div class="jm54-copy"><div><p class="pl27-kicker">WCC · YOUR CAREER JOURNEY</p><h1>Every milestone matters.</h1><p>Track your OJT and employment placement records, from your next opportunity to your next achievement.</p><div class="pl27-actions"><a class="pl27-gold" href="/portal/applications">My applications</a><a class="pl27-outline" href="/portal/recommendations">Explore job matches</a></div></div></div><div class="jm54-art" aria-hidden="true"><div class="jm54-robot"><partial name="_CareerGuideMascot" model='"workspace"' /></div><div class="jm54-greeting"><strong>Hi, I’m Jay-Jay!</strong><p>I’m here to help you take your next step.</p></div></div></section>
+@if (Model.Error != null) { <p class="csharp-alert" role="alert">@Model.Error</p> }
+else {
+<div class="pl27-stats" aria-label="Placement summary">
+<div><span class="pl27-icon">@await Html.PartialAsync("_Icon", "briefcase")</span><strong>@records.Count</strong><small>Total records</small></div>
+<div><span class="pl27-icon">@await Html.PartialAsync("_Icon", "graduation-cap")</span><strong>@records.Count(p => p.PlacementStatus.ToString() == "Internship")</strong><small>Internship / OJT</small></div>
+<div><span class="pl27-icon">@await Html.PartialAsync("_Icon", "check")</span><strong>@records.Count(p => p.PlacementStatus.ToString() == "Hired")</strong><small>Hired</small></div>
+<div><span class="pl27-icon">@await Html.PartialAsync("_Icon", "clock")</span><strong>@records.Count(p => p.PlacementStatus.ToString() == "Pending")</strong><small>Pending review</small></div>
+</div>
+}
+<div class="pl27-grid"><section class="pl27-panel"><header class="pl27-heading"><div><p class="pl27-kicker">PLACEMENT HISTORY</p><h2>My career milestones</h2></div>@if(Model.Error == null){<span class="pl27-count">@records.Count records</span>}</header>
+@if(Model.Error != null){<p class="pl27-muted">Placement records may be incomplete. Refresh the page or contact the Placement Office for assistance.</p>}
+else if(!records.Any()){
+<div class="pl27-empty"><span class="pl27-empty-icon">@await Html.PartialAsync("_Icon", "briefcase")</span><div><h3>No placements yet</h3><p>Your OJT or employment records appear here when the Placement Office records a placement or an employer marks you as hired.</p><a class="button" href="/portal/recommendations">See job matches</a></div></div>
+}
+<div class="pl27-records">
+@foreach(var placement in records){
+    var status = placement.PlacementStatus.ToString();
+    <article class="pl27-record"><span class="pl27-marker" aria-hidden="true">@await Html.PartialAsync("_Icon", "briefcase")</span><div class="pl27-record-body"><div class="pl27-record-title"><h3>@StatusLabel(status)</h3><span class="pl27-status @StatusStyle(status)">@StatusLabel(status)</span></div><time datetime="@placement.PlacementDate.ToString("yyyy-MM-dd")">Recorded @placement.PlacementDate.ToString("MMMM d, yyyy")</time>@if(!string.IsNullOrWhiteSpace(placement.Notes)){<details><summary>Placement notes</summary><p class="pl27-notes">@placement.Notes</p></details>}<a href="/jobs/@placement.JobPostingId">View the vacancy →</a></div></article>
+}
+</div></section>
+<aside class="pl27-side"><section class="pl27-panel"><p class="pl27-kicker">YOUR NEXT STEPS</p><h2>Career roadmap</h2><p class="pl27-muted">A guide to getting placed, not a record of completed steps.</p><ol class="pl27-roadmap"><li><span>01</span><div><a href="/portal/profile">Build your profile</a><small>Keep your career details accurate.</small></div></li><li><span>02</span><div><a href="/portal/recommendations">Find an opportunity</a><small>Explore jobs and internships.</small></div></li><li><span>03</span><div><a href="/portal/applications">Track your application</a><small>Follow actual recruitment updates.</small></div></li><li><span>04</span><div><a href="/portal/contact-placement">Coordinate your placement</a><small>Confirm OJT requirements with WCC.</small></div></li></ol></section><section class="pl27-panel pl27-help"><p class="pl27-kicker">A LITTLE HELP FROM JAY-JAY</p><h2>Ready for your next step?</h2><p>Get career guidance or contact the Placement Office about your records.</p><a class="button outline" href="/portal/assistant">Ask Jay-Jay</a><a href="/portal/contact-placement">Contact Placement Office →</a></section></aside></div></div>

@@ -1,0 +1,174 @@
+/* Responsive finishing layer shared by the PHP and C# portals. */
+.stitch-ui :where(.card, .hero-copy, .section-heading > *, .workflow-hero > *, .workflow-review-row > *, .ib-thread-text, .assistant-conversation, .assistant-message) { min-width: 0; }
+.stitch-ui :where(h1,h2,h3,p,.workflow-thread-link,.ib-thread-text,.account-name) { overflow-wrap: anywhere; }
+.stitch-ui :where(img,video,iframe) { max-width: 100%; }
+.stitch-ui video { height: auto; }
+.stitch-ui :where(input,select,textarea) { max-width: 100%; box-sizing: border-box; }
+.stitch-ui :where(.button, .compact-menu > summary, .account-menu > summary, .ib-nav-link, .inbox-shortcut) { min-height: 44px; }
+.stitch-ui .compact-menu-panel { max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px); overflow-y: auto; overscroll-behavior: contain; }
+.stitch-ui .assistant-message { max-width: 100%; overflow-wrap: anywhere; }
+.stitch-ui .assistant-message pre { max-width: 100%; overflow-x: auto; white-space: pre; }
+.stitch-ui .assistant-message table { display: block; max-width: 100%; overflow-x: auto; }
+.stitch-ui :where(.workflow-message,.ib-message) { overflow-wrap: anywhere; }
+.stitch-ui :where(.workflow-actions,.workflow-list-heading,.ib-chat-header) { flex-wrap: wrap; }
+/* Bubble dismissal never changes the cat's anchor or scrolls the page. */
+.stitch-ui .assistant-companion { display: block; width: 120px; max-width: calc(100vw - 24px); padding: 0 0 24px; right: max(16px,env(safe-area-inset-right,0px)); bottom: calc(16px + env(safe-area-inset-bottom,0px)); }
+.stitch-ui .assistant-companion > .companion-bubble { position: absolute; right: calc(100% + 12px); bottom: 48px; width: 245px; box-sizing: border-box; }
+.stitch-ui .assistant-companion > .companion-character { width: 100%; }
+.stitch-ui .assistant-companion .cat-walkway { display: grid; place-items: center; width: 100%; }
+.stitch-ui .assistant-companion .cat-traveler { animation: none; transform: none; }
+.stitch-ui .assistant-companion .robot-cat .robot-body { animation: none; }
+.stitch-ui .assistant-companion .companion-guide-link { position: absolute; right: 0; bottom: 0; width: 100%; text-align: center; padding: 0; white-space: nowrap; }
+.stitch-ui .assistant-companion.is-editing { display: none; }
+.stitch-ui .assistant-workspace { height: calc(100vh - 188px); height: calc(100dvh - 188px); }
+@media (max-width: 1024px) {
+ .stitch-ui .workflow-metrics { grid-template-columns: repeat(3,minmax(0,1fr)); }
+ .stitch-ui .workflow-contact { grid-template-columns: minmax(0,1fr); }
+ .stitch-ui .workflow-contact-aside { margin-top: 0; }
+}
+@media (max-width: 820px) {
+ .stitch-ui .workflow-inbox, .stitch-ui .ib-shell { grid-template-columns: minmax(0,1fr); }
+ .stitch-ui .ib-sidebar { border-right: 0; border-bottom: 1px solid #e1e9f3; }
+ .stitch-ui .ib-thread-list { max-height: 250px; overflow-y: auto; }
+ .stitch-ui .workflow-thread-list { padding: 20px; }
+ .stitch-ui .workflow-hero { align-items: flex-start; flex-direction: column; gap: 18px; }
+ .stitch-ui .workflow-hero h1 { font-size: clamp(26px,5vw,38px); }
+}
+@media (max-width: 640px) {
+ .stitch-ui :where(input:not([type='checkbox']):not([type='radio']),select,textarea) { font-size: 16px !important; }
+ .stitch-ui .site-header { padding: 12px; gap: 8px; }
+ .stitch-ui .site-header:where(.has-account,.has-inbox) { grid-template-columns: minmax(0,1fr) auto auto auto; }
+ .stitch-ui .site-header > .brand { max-width: 165px; }
+ .stitch-ui .site-header:where(.has-account,.has-inbox) > :where(.ib-nav-link,.inbox-shortcut) { grid-column: 3; grid-row: 1; width: auto; margin: 0; padding: 10px; }
+ .stitch-ui .site-header:where(.has-account,.has-inbox) > .account-menu { grid-column: 4; grid-row: 1; }
+ .stitch-ui :where(.ib-nav-label,.inbox-shortcut > span,.account-name) { display: none; }
+ .stitch-ui :where(.inbox-shortcut,.ib-nav-link) { min-width: 44px; justify-content: center; }
+ .stitch-ui .compact-menu > summary { min-width: 44px; padding: 10px; }
+ .stitch-ui .compact-menu-panel { right: 12px; width: calc(100vw - 24px); padding: 18px; }
+ .stitch-ui .compact-menu nav { grid-template-columns: minmax(0,1fr); }
+ .stitch-ui .compact-menu nav > a { min-height: 48px; font-size: 13px; }
+ .stitch-ui .stitch-hero .search-bar { display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; }
+ .stitch-ui .stitch-hero .search-bar > :where(input,select,.button,.choices) { width: 100%; min-width: 0; margin: 0; }
+ .stitch-ui .hero-quick-links { flex-wrap: wrap; gap: 8px; }
+ .stitch-ui :where(.hero-quick-links a,.guide-tabs a) { min-height: 44px; display: inline-flex; align-items: center; }
+ .stitch-ui .section-heading { flex-wrap: wrap; gap: 14px; }
+ .stitch-ui .csharp-form-grid { grid-template-columns: minmax(0,1fr); gap: 16px; }
+ .stitch-ui .workflow-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+ .stitch-ui .workflow-metrics article { padding: 18px; }
+ .stitch-ui .workflow-message { max-width: 100%; }
+ .stitch-ui .workflow-thread-header h1 { font-size: 23px; }
+ .stitch-ui .workflow-composer textarea { font-size: 16px; }
+ .stitch-ui .assistant-companion { width: 96px; right: max(12px,env(safe-area-inset-right,0px)); }
+ .stitch-ui .assistant-companion > .companion-bubble { right: 0; bottom: calc(100% + 8px); width: min(230px,calc(100vw - 24px)); }
+ .stitch-ui .assistant-companion .companion-guide-link { font-size: 9px; }
+ .stitch-ui .assistant-companion .cat-walkway { height: 78px; }
+ .stitch-ui .assistant-companion .jobmatch-robot { width: 65px; }
+ .stitch-ui .companion-bubble button { min-width: 44px; min-height: 44px; }
+ .stitch-ui .assistant-heading { flex-wrap: wrap; gap: 8px; }
+ .stitch-ui .assistant-chat-header { padding: 12px 14px; gap: 8px; }
+ .stitch-ui .assistant-chat-header h2 { font-size: 17px; }
+ .stitch-ui .assistant-messages { padding: 14px; }
+ .stitch-ui .assistant-message { padding: 14px; }
+ .stitch-ui .assistant-message p { font-size: 15px; }
+ .stitch-ui .assistant-composer { padding: 12px 14px calc(12px + env(safe-area-inset-bottom,0px)); }
+ .stitch-ui .assistant-consent > :where(strong,span), .stitch-ui .assistant-privacy-details > summary { font-size: 12px; }
+ .stitch-ui .assistant-composer .cat-encouragement > span { display: none; }
+ .stitch-ui .assistant-copy, .stitch-ui .assistant-latest { min-height: 44px; }
+ .stitch-ui .assistant-privacy-details { grid-column: 1 / -1; grid-row: auto; }
+ .stitch-ui .assistant-composer-actions { grid-column: 1 / -1; grid-row: auto; }
+ .stitch-ui .assistant-conversation { min-width: 0; }
+ .stitch-ui .assistant-guide .assistant-prompts { scrollbar-width: thin; }
+ .stitch-ui .assistant-workspace { min-height: 0; }
+ .stitch-ui .assistant-input-row { gap: 8px; }
+ .stitch-ui .assistant-input-row > .button { min-width: 64px; padding: 12px; }
+ .stitch-ui :where(.rc-table,.csharp-table) { display: block; max-width: 100%; overflow-x: auto; }
+}
+@media (max-width: 380px) {
+ .stitch-ui .site-header { gap: 5px; padding: 10px; }
+ .stitch-ui .site-header > .brand { max-width: 125px; }
+ .stitch-ui .compact-menu > summary .menu-closed-label { display: none; }
+ .stitch-ui .workflow-list-heading { align-items: flex-start; }
+}
+/* A usable transcript remains when the virtual keyboard shortens the viewport. */
+@media (max-width: 820px) and (max-height: 560px) {
+ .stitch-ui .portal-main:has([data-assistant]) { height: auto; min-height: 0; }
+ .stitch-ui .assistant-workspace { height: auto; min-height: 0; }
+ .stitch-ui .assistant-conversation { overflow: visible; }
+ .stitch-ui .assistant-messages { flex: none; height: 42vh; height: 42dvh; min-height: 180px; overflow-y: auto; }
+ .stitch-ui .assistant-composer .composer-companion { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .stitch-ui *, .stitch-ui *::before, .stitch-ui *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+@media (max-width: 640px) {
+ .stitch-ui .assistant-workspace { height: auto; min-height: 0; }
+ .stitch-ui .assistant-conversation { overflow: visible; }
+ .stitch-ui .assistant-messages { flex: none; height: 45vh; height: clamp(260px,45dvh,520px); overflow-y: auto; }
+ .stitch-ui .assistant-input-row > textarea { font-size: 16px; }
+ .stitch-ui .workflow-chip { white-space: normal; }
+}
+
+@media (max-width: 640px) {
+ .stitch-ui :where(.workflow-hero > .button,.workflow-empty .button,.ib-hero .button,.ib-welcome .button) { max-width: 100%; white-space: normal; text-align: center; }
+}
+@media (max-width: 1024px) { .stitch-ui .workflow-contact-aside { display: block; } }
+
+.stitch-ui .about-location iframe { width: 100%; min-width: 0; height: 360px; border: 0; border-radius: 18px; background: #edf3fb; }
+@media (max-width: 760px) {
+ .stitch-ui .about-location { grid-template-columns: minmax(0,1fr); gap: 24px; }
+ .stitch-ui .about-location iframe { height: 300px; }
+ .stitch-ui .about-location .map-google-link { margin-left: 0; display: block; }
+}
+
+/* Room to read on phones: simplify the chrome before shrinking the conversation. */
+.stitch-ui :where(.workflow-tabs,.workflow-filter-bar) { display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:20px 0; }
+.stitch-ui .workflow-tabs > a { min-height:44px;display:inline-flex;align-items:center;padding:10px 16px;border:1px solid #dce6f4;border-radius:12px;background:#fff; }
+.stitch-ui .workflow-filter-bar label { flex:1;min-width:min(200px,100%); }
+.stitch-ui .workflow-filter-bar select { margin-bottom:0; }
+@media(max-width:900px) {
+ .stitch-ui .assistant-workspace { display:flex;flex-direction:column;height:auto;min-height:0; }
+ .stitch-ui .assistant-guide { border-right:0;border-bottom:1px solid #e2eaf5;padding:12px 16px;overflow:visible; }
+ .stitch-ui .assistant-ideas > summary { display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:14px;cursor:pointer; }
+ .stitch-ui .assistant-ideas > h2,.stitch-ui .assistant-ideas > p,.stitch-ui .assistant-guide .assistant-note { display:none; }
+ .stitch-ui .assistant-ideas[open] .assistant-prompts { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:230px;overflow-y:auto;overflow-x:hidden;margin:10px 0 0; }
+ .stitch-ui .assistant-ideas[open] .assistant-prompts > * { width:auto;min-width:0;white-space:normal;min-height:48px;flex:none; }
+ .stitch-ui .assistant-conversation { overflow:visible;min-height:0; }
+ .stitch-ui .assistant-messages { flex:none;height:48vh;height:clamp(280px,48dvh,620px);min-height:0;overflow-y:auto; }
+ .stitch-ui .assistant-heading { margin-bottom:14px; }
+}
+@media(max-width:640px) {
+ .stitch-ui .site-header { position:relative; }
+ .stitch-ui .portal-main { padding-left:14px;padding-right:14px; }
+ .stitch-ui :where(.card.guide-section,.workflow-application) { padding:22px 18px; }
+ .stitch-ui .workflow-hero { padding:24px 20px; }
+ .stitch-ui .workflow-hero h1 { font-size:28px;line-height:1.2; }
+ .stitch-ui .assistant-composer { display:flex;flex-direction:column;gap:10px;padding:14px; }
+ .stitch-ui .assistant-input-row { width:100%; }
+ .stitch-ui .assistant-composer .composer-companion { min-height:44px;margin:0; }
+ .stitch-ui .assistant-composer .assistant-consent-row { width:100%;display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px; }
+ .stitch-ui .assistant-consent > strong { font-size:13px; }
+ .stitch-ui .assistant-consent > span { font-size:12px;line-height:1.5; }
+ .stitch-ui .assistant-keyboard-hint { margin:0;font-size:11px; }
+ .stitch-ui .assistant-privacy-details { margin:0;width:100%; }
+ .stitch-ui .assistant-composer-actions { width:100%; }
+ .stitch-ui .assistant-messages { padding:16px 12px; }
+ .stitch-ui .assistant-message { margin-bottom:14px;padding:16px; }
+ .stitch-ui .assistant-message p { font-size:16px;line-height:1.7; }
+ .stitch-ui .assistant-message--user { max-width:94%; }
+ .stitch-ui .workflow-filter-bar { align-items:stretch; }
+ .stitch-ui .workflow-filter-bar .button { width:100%; }
+ .stitch-ui .guide-help { flex-wrap:wrap;gap:14px; }
+ .stitch-ui .guide-help > div { flex-basis:100%; }
+ .stitch-ui .workflow-actions > form { margin:0; }
+ .stitch-ui .ib-chat-header { padding:18px;gap:12px; }
+ .stitch-ui .ib-compose { padding:18px; }
+ .stitch-ui .ib-shell { min-height:0; }
+ .stitch-ui .ib-welcome { min-height:320px; }
+}
+@media(max-width:380px) { .stitch-ui .assistant-ideas[open] .assistant-prompts { grid-template-columns:minmax(0,1fr); } }
+
+@media(max-width:1100px) {
+ .stitch-ui .stitch-hero .search-bar { display:grid;grid-template-columns:minmax(0,1fr);gap:10px; }
+ .stitch-ui .stitch-hero .search-bar > :where(input,select,.button,.choices) { width:100%;min-width:0; }
+}

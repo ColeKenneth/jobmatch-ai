@@ -1,0 +1,14 @@
+@model AlumniDto
+<link rel="stylesheet" href="/css/jobmatch-alumni-52.css" asp-append-version="true" />
+<div class="al52"><header class="al52-hero jm54-banner"><div class="jm54-copy"><div><p class="al52-kicker">WCC · ALUMNI CAREER CENTER</p><h1>Your experience. Your next chapter.</h1><p>Keep your education and professional background current.</p></div></div><div class="jm54-art" aria-hidden="true"><div class="jm54-robot"><partial name="_CareerGuideMascot" model='"workspace"' /></div><div class="jm54-greeting"><strong>Hi, I’m Jay-Jay!</strong><p>I’m here to help you take your next step.</p></div></div></header>
+<div asp-validation-summary="All" class="csharp-alert" role="alert"></div>
+<form method="post" action="/portal/alumni" class="card guide-section">@Html.AntiForgeryToken()
+<h2>Education &amp; professional background</h2>
+@if(ViewData["AlumniResumeSuggestion"] is true){<p class="al52-note">Missing fields were suggested from your private resume. Check every suggestion before saving; your existing details are preserved.</p>}
+<p>Enter your actual graduation year and program. Resume information does not verify alumni eligibility.</p><div class="csharp-form-grid">
+<partial name="_ProgramSelect" model="@(Model.Program ?? string.Empty)" />
+<label>Year graduated<input asp-for="GraduationYear" type="number" value="@(Model.GraduationYear == 0 ? "" : Model.GraduationYear.ToString())" min="1000" max="@DeadlineRules.PhilippineToday.Year" required placeholder="2025"></label>
+<label>Current employer (optional)<input asp-for="CurrentEmployer" maxlength="100"></label>
+<label>Current position (optional)<input asp-for="CurrentPosition" maxlength="50"></label>
+</div><label>Skills and experience summary<textarea asp-for="SkillsSummary" rows="4" maxlength="2000" placeholder="Your strengths, tools and experience"></textarea></label><div class="workflow-actions"><a href="/jobs">Explore opportunities</a><button class="button">Save profile</button></div></form>
+<div class="al52-actions"><a class="button outline" href="/portal/alumni-resume">Manage resume →</a><a class="button outline" href="/portal/profile">View profile</a></div></div>

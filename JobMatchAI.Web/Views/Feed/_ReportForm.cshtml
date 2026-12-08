@@ -1,0 +1,16 @@
+@model (Guid PostId, Guid? CommentId)
+@{ var key = (Model.CommentId ?? Model.PostId).ToString("N"); }
+<form method="post" action="/feed/@Model.PostId/report" class="report-form">@Html.AntiForgeryToken()
+    <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)">
+    @if (Model.CommentId is { } comment) { <input type="hidden" name="commentId" value="@comment"> }
+    <fieldset>
+        <legend>Report this @(Model.CommentId == null ? "post" : "comment")</legend>
+        @foreach (var reason in ReportReasons.All)
+        {
+            <label class="criteria-option"><input type="radio" name="reason" value="@reason" required> @reason</label>
+        }
+    </fieldset>
+    <label for="report-details-@key">Details (optional)</label>
+    <input id="report-details-@key" name="details" maxlength="300" placeholder="What should the Placement Office know?">
+    <button class="button outline">@await Html.PartialAsync("_Icon", "flag") Send report</button>
+</form>

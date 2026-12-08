@@ -1,0 +1,125 @@
+@model CatalogModel
+@{
+    var filtered = !string.IsNullOrWhiteSpace(Model.Query) || !string.IsNullOrWhiteSpace(Model.Where) || !string.IsNullOrEmpty(Model.Filter) || Model.ProgramFilter != null;
+    var examples = CareerExamples.Search(Model.ProgramFilter, Model.Filter, Model.Query, Model.Where);
+    var quickTypes = new[] { EmploymentType.FullTime, EmploymentType.PartTime, EmploymentType.Internship };
+}
+<section class="page-container jobs-page jobs28 jobs29">
+    <header class="jobs-head j28-head">
+        <div class="j28-hero jm54-banner"><div class="jm54-copy"><div class="j28-intro"><p class="j28-kicker">WCC · JOBMATCHAI · JOBS</p><h1>Discover your next opportunity.</h1><p>Browse WCC vacancies, external openings and career paths that fit your skills and academic program.</p><div class="j29-actions"><a href="#j28-search" class="j28-cta">Find jobs</a><a href="/portal/recommendations" class="j29-outline">Explore job matches</a></div></div></div><div class="jm54-art" aria-hidden="true"><div class="jm54-robot"><partial name="_CareerGuideMascot" model='"workspace"' /></div><div class="jm54-greeting"><strong>Hi, I’m Jay-Jay!</strong><p>I’m here to help you take your next step.</p></div></div></div>
+        <div class="j28-summary" aria-label="Opportunity overview">
+            <div><span class="j29-stat-icon">@await Html.PartialAsync("_Icon", "briefcase")</span><strong>@(Model.Error == null ? Model.Board.Count.ToString() : "—")</strong><small>WCC vacancies</small></div>
+            <div><span class="j29-stat-icon">@await Html.PartialAsync("_Icon", "briefcase")</span><strong>@examples.Count</strong><small>Career examples</small></div>
+            <div><span class="j29-stat-icon">@await Html.PartialAsync("_Icon", "briefcase")</span><strong>@examples.Count(x => x.Type == EmploymentType.Internship)</strong><small>OJT career examples</small></div>
+            <div><span class="j29-stat-icon">@await Html.PartialAsync("_Icon", "briefcase")</span><strong>@(Model.ProgramFilter == null && Model.External != null && Model.External.Error == null ? Model.External.Jobs.Count.ToString() : "—")</strong><small>External openings</small></div>
+        </div>
+        <div class="j28-searchbox" id="j28-search"><p class="j28-kicker">PERSONALIZE YOUR SEARCH</p><h2>Find jobs that fit you</h2><p>Browse WCC-reviewed vacancies, external listings and clearly labeled career examples.</p>
+        @if (Model.ProgramFilter != null)
+        {
+            <p>Showing opportunities for @JobMatchAI.Domain.AcademicPrograms.Label(Model.ProgramFilter). <a href="/jobs?program=all">Explore all programs</a> to see cross-course vacancies and match scores.</p>
+        }
+        <form class="jobs-search j28-form" role="search" method="get" action="/jobs">
+            <label><span>What</span><input name="q" value="@Model.Query" placeholder="Job title, skill or company" autocomplete="off"></label>
+            <label><span>Where</span><input name="where" value="@Model.Where" placeholder="City or Remote" autocomplete="off"></label>
+            <label><span>Job type</span><select name="type"><option value="">Any type</option>@foreach (var type in Enum.GetValues<EmploymentType>()) { <option value="@type" selected="@(Model.Filter == type.ToString())">@Labels.Of(type)</option> }</select></label>
+            <label><span>Accepted course</span><select name="program"><option value="all" selected="@(Model.ProgramFilter == null)">All programs</option>@foreach (var program in JobMatchAI.Domain.AcademicPrograms.All) { <option value="@program.Code" selected="@(Model.ProgramFilter == program.Code)">@program.Name</option> }</select></label>
+            @if (Model.Sort != "newest") { <input type="hidden" name="sort" value="@Model.Sort"> }
+            <button class="button">Search</button>
+        </form>
+        <nav class="filter-chips" aria-label="Quick filters">
+            @foreach (var type in quickTypes)
+            {
+                var active = Model.Filter == type.ToString();
+                <a href="/jobs?type=@(active ? "" : type.ToString())@(string.IsNullOrWhiteSpace(Model.Query) ? "" : "&q=" + Uri.EscapeDataString(Model.Query))@("&program=" + Uri.EscapeDataString(Model.ProgramFilter ?? "all"))@("&where=" + Uri.EscapeDataString(Model.Where ?? ""))@("&sort=" + Uri.EscapeDataString(Model.Sort ?? "newest"))" aria-pressed="@(active ? "true" : "false")">@Labels.Of(type)</a>
+            }
+            <a href="/jobs?where=Remote&amp;program=@(Model.ProgramFilter ?? "all")&amp;q=@Uri.EscapeDataString(Model.Query ?? "")&amp;type=@Uri.EscapeDataString(Model.Filter ?? "")&amp;sort=@Uri.EscapeDataString(Model.Sort ?? "newest")" aria-pressed="@(string.Equals(Model.Where, "Remote", StringComparison.OrdinalIgnoreCase) ? "true" : "false")">Remote</a>
+        </nav>
+    
+    </div>
+</header>
+
+    @if (Model.Error != null) { <p class="csharp-alert" role="alert">@Model.Error</p> }
+
+    @if (Model.Board.Count == 0 && examples.Count > 0)
+    {
+        <p role="status"><strong>@examples.Count</strong> matching career examples · @(Model.Error == null ? "No matching verified WCC vacancies." : "WCC vacancy availability could not be checked.") <a href="/jobs?program=all">Clear filters</a></p>
+        <partial name="_CareerExamples" model="examples" />
+    }
+    @if (Model.Board.Count > 0 || examples.Count == 0)
+    {
+    <div class="jobs-toolbar">
+        <p role="status"><strong>@Model.Board.Count</strong> WCC @(Model.Board.Count == 1 ? "vacancy" : "vacancies")@(string.IsNullOrWhiteSpace(Model.Query) ? "" : $" for “{Model.Query}”")@(string.IsNullOrWhiteSpace(Model.Where) ? "" : $" in {Model.Where}")
+            @if (filtered) { <a href="/jobs?program=all">Clear filters</a> }</p>
+        @if (Model.Board.Count > 1)
+        {
+            <form method="get" action="/jobs" class="jobs-sort">
+                <input type="hidden" name="program" value="@(Model.ProgramFilter ?? "all")"><input type="hidden" name="q" value="@Model.Query"><input type="hidden" name="where" value="@Model.Where"><input type="hidden" name="type" value="@Model.Filter">
+                <label>Sort by
+                    <select name="sort" data-autosubmit>
+                        <option value="newest" selected="@(Model.Sort == "newest")">Newest</option>
+                        <option value="closing" selected="@(Model.Sort == "closing")">Closing soon</option>
+                        @if (Model.MySkills != null || Model.MatchScores != null) { <option value="match" selected="@(Model.Sort == "match")">Best match</option> }
+                    </select>
+                </label>
+                <noscript><button class="button outline">Sort</button></noscript>
+            </form>
+        }
+    </div>
+
+    }
+
+    @if (Model.Board.Count > 0)
+    {
+        <div class="jobs-layout">
+            <div class="jobs-list">
+                @foreach (var item in Model.Board)
+                {
+                    <partial name="_JobCard" model='new JobCardView(item, Model.MySkills, item == Model.Selected, "/jobs/" + item.Job.Id, Model.JobsUrl(item.Job.Id), Model.ScoreFor(item.Job.Id))' />
+                }
+            </div>
+            @if (Model.Selected != null)
+            {
+                <aside class="jobs-panel card" aria-label="Selected job">
+                    <partial name="_JobDetail" model="new JobDetailView(Model.Selected.Job, Model.Selected.CompanyName, Model.Selected.Industry, Model.Selected.RequiredSkills, Model.MySkills, true, Model.ScoreFor(Model.Selected.Job.Id), true)" />
+                </aside>
+            }
+        </div>
+    }
+    else if (Model.Error == null && examples.Count == 0 && (Model.External == null || Model.External.Jobs.Count == 0))
+    {
+        <div class="card empty jobs-empty j28-empty"><span class="j28-empty-icon" aria-hidden="true">@await Html.PartialAsync("_Icon", "briefcase")</span>
+            @if (filtered)
+            {
+                <h2>No WCC vacancies match your search</h2>
+                <p>Try fewer words, another location or any job type.</p>
+                <a class="button outline" href="/jobs?program=all">Clear filters</a>
+            }
+            else
+            {
+                <h2>No vacancies are published right now</h2>
+                <p>New WCC vacancies appear after Placement Office approval. Try another search or explore career paths.</p>
+            }
+        <a class="button outline" href="/jobs?program=all">Browse all programs</a>
+        </div>
+    }
+
+    @if (Model.Board.Count > 0) { <partial name="_CareerExamples" model="examples" /> }
+    @if (Model.ProgramFilter != null) { <p>External openings are not included in course-filtered results because their accepted programs are not verified. <a href="/jobs?program=all&amp;q=@Uri.EscapeDataString(Model.Query ?? "")&amp;where=@Uri.EscapeDataString(Model.Where ?? "")&amp;type=@Uri.EscapeDataString(Model.Filter ?? "")#remote-title">Search external openings with these keywords</a>.</p> }
+    @if (Model.External != null && Model.ProgramFilter == null)
+    {
+        <partial name="_ExternalJobs" model="Model" />
+    }
+    @if (Model.ProgramFilter == null && Model.External != null && Model.External.Error == null && Model.External.Jobs.Count > 0)
+    {
+        <section class="j29-companies" aria-label="Companies in external results">
+            <div class="j29-section-head"><div><h2>Companies in external results</h2><p>Listed by Remotive · Not WCC verified.</p></div><a href="/employers">See employers →</a></div>
+            <div class="j29-company-grid">
+                @foreach (var company in Model.External.Jobs.Select(x => x.Company).Distinct(StringComparer.OrdinalIgnoreCase).Take(12))
+                {
+                    <a href="/jobs?program=all&amp;q=@Uri.EscapeDataString(company)#remote-title" class="j29-company"><partial name="_JobCompanyLogo" model="company" /><strong>@company</strong></a>
+                }
+            </div>
+        </section>
+    }
+    <aside class="j28-help"><div><p class="j28-kicker">CAREER GUIDANCE</p><h2>Not sure where to start?</h2><p>Explore your options with Jay-Jay or learn how to prepare for your next application.</p></div><a class="button outline" href="/getting-started">Getting started</a></aside>
+</section>

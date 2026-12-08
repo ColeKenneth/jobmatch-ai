@@ -1,0 +1,82 @@
+@* Jay-Jay, the JobMatch robot cat: an animated mascot that opens a Messenger-style chat with the AI assistant. *@
+@{ var signedIn = User.Identity?.IsAuthenticated == true; }
+<div class="catchat" data-catchat data-signed-in="@(signedIn ? "true" : "false")" data-mood="idle">
+    <section class="catchat-panel" id="catchat-panel" role="dialog" aria-modal="false" aria-labelledby="catchat-title" hidden data-catchat-panel>
+        <header class="catchat-head">
+            <span class="catchat-avatar" aria-hidden="true">@await Html.PartialAsync("_Robot")</span>
+            <div class="catchat-id">
+                <strong id="catchat-title">Jay-Jay <small>AI</small></strong>
+                <span data-catchat-status><i class="catchat-dot" aria-hidden="true"></i>WCC career companion</span>
+            </div>
+            <div class="catchat-tools">
+                @if (signedIn)
+                {
+                    <a href="/portal/assistant" title="Open full screen" aria-label="Open the assistant full screen">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                    </a>
+                }
+                <button type="button" data-catchat-close title="Close" aria-label="Close chat with Jay-Jay">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+                </button>
+            </div>
+        </header>
+
+        <div class="catchat-log" data-catchat-log role="log" aria-live="polite" aria-label="Conversation" tabindex="0">
+            <div class="catchat-hello" data-catchat-hello>
+                <div class="cc39-welcome">
+                    <span class="cc39-robot" aria-hidden="true">@await Html.PartialAsync("_Robot")</span>
+                    <span class="cc39-kicker">YOUR CAREER STARTS HERE</span>
+                    <h2>Hi, I’m Jay-Jay!</h2>
+                    <p>Let’s work on your resume, interview preparation or next career move.</p>
+                    <small>English · Filipino · Taglish</small>
+                </div>
+                @if (signedIn)
+                {
+                    <p class="catchat-msg bot">Choose a topic below or ask your own question. Never pay a recruiter to apply; report suspicious requests to the Placement Office.</p>
+                    <div class="catchat-chips" aria-label="Suggested questions">
+                        <button type="button" data-catchat-prompt="How is my job match score calculated?">How is my match score calculated?</button>
+                        <button type="button" data-catchat-prompt="Help me write a short self-introduction for an entry-level interview.">Practice an interview intro</button>
+                        <button type="button" data-catchat-prompt="How can I describe a school project on my resume honestly and clearly?">Improve my resume</button>
+                        <button type="button" data-catchat-prompt="Which JobMatchAI pages can I use with my account?">Find my way around</button>
+                    </div>
+                }
+                else
+                {
+                    <p class="catchat-msg bot">Sign in so we can chat privately. You can also explore career resources below.</p>
+                    <div class="catchat-chips">
+                        <a href="/login?ReturnUrl=@Uri.EscapeDataString(Context.Request.Path + Context.Request.QueryString)">Sign in</a>
+                        <a href="/register">Create an account</a>
+                        <a href="/getting-started">Getting started guide</a>
+                        <a href="/jobs">Browse jobs</a>
+                    </div>
+                }
+            </div>
+        </div>
+
+        @if (signedIn)
+        {
+            <form class="catchat-compose" data-catchat-form novalidate action="/portal/assistant" method="post">@Html.AntiForgeryToken()
+                <div class="catchat-input">
+                    <label class="sr-only" for="catchat-message">Message</label>
+                    <textarea id="catchat-message" name="message" rows="1" maxlength="2000" placeholder="Type a message…" enterkeyhint="send"></textarea>
+                    <button class="catchat-send" type="submit" disabled aria-label="Send message">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z" fill="currentColor" /></svg>
+                    </button>
+                </div>
+                <p class="jay45-privacy">Powered by Google Gemini · Messages and recent chat history are sent to Google. <a href="/privacy">Privacy</a></p>
+                <p class="catchat-note" data-catchat-note role="status">AI can make mistakes. Check important advice.</p>
+            </form>
+        }
+    </section>
+
+    <p class="catchat-tip" data-catchat-tip hidden>
+        <span data-cat-phrase>Hi, I'm Jay-Jay! Need a hand?</span>
+        <button type="button" data-catchat-tip-close aria-label="Hide tips">×</button>
+    </p>
+    <button class="catchat-launcher" type="button" aria-expanded="false" aria-controls="catchat-panel" data-catchat-toggle>
+        
+        <span class="catchat-cat" aria-hidden="true">@await Html.PartialAsync("_Robot")</span>
+        <span class="sr-only">Chat with Jay-Jay, the JobMatch assistant</span>
+        <span class="catchat-badge" data-catchat-badge hidden>1<span class="sr-only"> new reply</span></span>
+    </button>
+</div>

@@ -1,0 +1,90 @@
+@model WorkspaceModel
+@{
+    var resumeText = string.IsNullOrWhiteSpace(Model.Student?.ResumeText) ? Model.DraftResumeText : Model.Student?.ResumeText;
+    var detected = JobMatchAI.Web.Services.ResumeReview.CertificationCandidates(resumeText)
+        .Where(line => !Model.Certifications.Any(c => string.Equals(c.Name.Trim(), line.Trim(), StringComparison.OrdinalIgnoreCase)))
+        .Take(12).ToList();
+    var manual = string.Equals(Context.Request.Query["addCertification"].ToString(), "true", StringComparison.OrdinalIgnoreCase);
+    var showForm = Model.Student != null && (detected.Count > 0 || manual);
+}
+<div class="skills23">
+<header class="page-head jm16-head jm16-skills jm54-banner"><div class="jm54-copy"><div><p class="eyebrow">My career</p><h1>Skills &amp; certifications</h1><p>Skills and certifications count toward job matches and appear on your profile.</p></div><div class="page-actions"><a class="button outline" href="/skills">Browse all skills</a></div></div><div class="jm54-art" aria-hidden="true"><div class="jm54-robot"><partial name="_CareerGuideMascot" model='"workspace"' /></div><div class="jm54-greeting"><strong>Hi, I’m Jay-Jay!</strong><p>I’m here to help you take your next step.</p></div></div></header>@if(Model.Error != null) { <p class="csharp-alert">@Model.Error</p> }
+<div class="csharp-two-col jm-skills-grid">
+<section class="card guide-section">
+<h2>Add a skill</h2>@if(Model.Student == null){<p class="csharp-alert">Choose your <a href="/portal/profile/edit">career program</a> or upload your resume to start recording skills and certifications.</p>}@if(!Model.Skills.Any() && Model.Error == null) { <div class="jm-skill-notice"><div><strong>Skills catalog is currently empty</strong><p>There are no skills to choose from yet. The Placement Office can add starter skills for all WCC programs.</p><a class="button outline" href="/portal/contact-placement?topic=skills">Request starter skills</a></div><div class="jm-skill-mascot">@await Html.PartialAsync("_Robot")</div></div> }
+<form action="/portal/skills" method="post">@Html.AntiForgeryToken()<label>Skill<select name="skillId" data-native-control required disabled="@(!Model.Skills.Any() || Model.Student == null)">
+<option value="">@(Model.Skills.Any() ? "Choose a skill" : "No skills available")</option>@foreach(var skill in Model.Skills.OrderBy(s => s.Name).GroupBy(s => s.Category).OrderBy(g => g.Key)) { <optgroup label="@skill.Key">@foreach(var entry in skill) { <option value="@entry.Id">@entry.Name</option> }</optgroup> }</select>
+</label>
+<div class="csharp-form-grid"><label>Proficiency<select name="proficiencyLevel" data-native-control required>
+<option value="1">1 · Beginner</option>
+<option value="2">2 · Developing</option>
+<option value="3">3 · Intermediate</option>
+<option value="4">4 · Advanced</option>
+<option value="5">5 · Expert</option>
+</select>
+</label>
+<label>Years of experience<input type="number" name="yearsOfExperience" min="0" max="50" placeholder="e.g. 0, 1, 2">
+</label></div>
+<div class="jm-skill-actions"><button class="button" disabled="@(!Model.Skills.Any() || Model.Student == null)">Add skill</button><a href="/portal/contact-placement">Contact Placement Office</a></div>
+</form>
+</section>
+<section class="card guide-section">
+<div class="jm-skill-heading"><h2>Skills on your profile</h2><span class="workflow-chip">@Model.StudentSkills.Count skills</span></div>
+@if(Model.StudentSkills.Any()) {
+<div class="skills23-chips">@foreach(var item in Model.StudentSkills.Take(9)) { <span>@(Model.Skills.FirstOrDefault(s => s.Id == item.SkillId)?.Name ?? "Recorded skill")</span> }
+@if(Model.StudentSkills.Count > 9) { <span>+@(Model.StudentSkills.Count - 9) more</span> }</div>
+<details class="skills23-manage"><summary>Manage skills (@Model.StudentSkills.Count)</summary>
+@foreach(var entry in Model.StudentSkills) { <div class="csharp-record">
+<strong>@(Model.Skills.FirstOrDefault(s => s.Id == entry.SkillId)?.Name ?? "Recorded skill")</strong>
+<span>Level @entry.ProficiencyLevel · @(entry.YearsOfExperience ?? 0) years experience</span>
+<details><summary>Update skill</summary><form method="post" action="/portal/skills/@entry.Id/edit">@Html.AntiForgeryToken()<label>Proficiency<input type="number" name="proficiencyLevel" value="@entry.ProficiencyLevel" min="1" max="5" required></label><label>Experience in years<input type="number" name="yearsOfExperience" value="@entry.YearsOfExperience" min="0" max="50"></label><button class="button outline">Save skill</button></form></details><form method="post" action="/portal/skills/@entry.Id/remove">@Html.AntiForgeryToken()<button class="button outline" data-confirm-action="Remove this recorded skill?">Remove</button></form>
+</div> }
+</details> }
+@if(!Model.StudentSkills.Any()) { <div class="jm-skill-empty"><div class="jm-skill-mascot">@await Html.PartialAsync("_Robot")</div><h3>No skills added yet</h3><p>Your skills will appear here once you add them. Build your profile to get more relevant job recommendations.</p></div> }</section>
+</div>
+@if (!string.IsNullOrWhiteSpace(resumeText)) {
+    var resumeSkillLines = JobMatchAI.Web.Services.ResumeReview.Extract(resumeText)["Skills"];
+    if(resumeSkillLines.Count > 0){<section class="card guide-section"><p class="eyebrow">Private resume review</p><h2>Skills detected in your resume</h2><p>These original skill lines are available even if the shared catalog does not contain them. Confirm accuracy before adding new skill names to the catalog.</p><div class="skills23-detected">@foreach(var skillLine in resumeSkillLines){
+    var separator = skillLine.IndexOf(':');
+    var heading = separator > 0 && separator < 65 ? skillLine.Substring(0, separator) : "Detected skill";
+    var content = separator > 0 && separator < 65 ? skillLine.Substring(separator + 1).Trim() : skillLine;
+    <div class="skills23-group"><strong>@heading</strong><p>@content</p></div>
+}</div><a class="button outline" href="/portal/resume">Review or re-upload resume</a></section>}
+}
+
+<section class="card guide-section skills23-cert" id="certifications">
+@if(showForm){
+<p class="eyebrow">Optional credentials</p><h2>Add a certification</h2>
+@if(detected.Count > 0){<p>Certification or training details were detected in your resume. Choose a suggested name and confirm the issuer and dates before saving.</p><div class="jm-cert-suggestions">@foreach(var line in detected){if(line.Length <= 100){<button type="button" class="button outline" data-jm-cert-name="@line">@line</button>}else{<p>@line</p>}}</div>}
+<p>Only add credentials you actually hold. You may skip this step.</p>
+<form action="/portal/certifications" method="post">@Html.AntiForgeryToken()<div class="csharp-form-grid">
+<label>Certification name<input id="jm-cert-name" name="Name" maxlength="100" value="@(detected.Count == 1 && detected[0].Length <= 100 ? detected[0] : "")" required>
+</label>
+<label>Issuing authority<input name="IssuingAuthority" maxlength="100" required>
+</label>
+<label>Issued date<input type="date" name="DateIssued" required>
+</label>
+<label>Expiry date (optional)<input type="date" name="ExpiryDate">
+</label>
+<label>Verification URL (optional)<input type="url" name="VerificationUrl" maxlength="500">
+</label>
+<label>Credential ID (optional)<input name="CredentialId" maxlength="50">
+</label>
+</div>
+<button class="button">Add certification</button>
+</form>
+} else if(Model.Student != null) {
+<div class="skills23-cert-copy"><p class="eyebrow">Optional credentials</p><h2>Certifications</h2>
+<p>@(string.IsNullOrWhiteSpace(resumeText) ? "Upload your resume to check for certifications, or add one later." : "No new certification details detected in your resume. You can continue without adding any.")</p>
+</div><a class="button outline" href="/portal/skills?addCertification=true#certifications">Add a certification manually</a>
+} else { <p>Upload your resume or choose a career program before adding credentials.</p> }
+<div class="jm-skill-actions"><a class="button" href="/portal/recommendations">Continue to job matches</a></div>
+</section>
+@if(Model.Certifications.Any()){<section class="card guide-section">
+<h2>Your certifications</h2>@foreach(var cert in Model.Certifications) { <div class="csharp-record">
+<strong>@cert.Name</strong><span class="status-pill wait">Self-reported · issuer verification required</span>
+<span>@cert.IssuingAuthority · @cert.DateIssued.ToString("MMM d, yyyy")</span><form method="post" action="/portal/certifications/@cert.Id/remove">@Html.AntiForgeryToken()<button class="button outline" data-confirm-action="Remove this certification?">Remove</button></form>
+</div> }</section>}
+@if(showForm || Model.Certifications.Any()){<section class="card guide-section"><p class="eyebrow">Credential integrity</p><h2>Review your certification with Jay-Jay</h2><p>AI can identify missing details and suggest issuer checks; it cannot authenticate a credential. Do not share private IDs or documents in chat. For official confirmation, contact the Placement Office.</p><a class="button outline" href="/portal/assistant">Ask Jay-Jay</a> <a class="button outline" href="/portal/contact-placement">Request human assistance</a></section>}
+
+</div>

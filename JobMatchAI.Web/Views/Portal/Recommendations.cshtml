@@ -1,0 +1,153 @@
+@model WorkspaceModel
+@{
+    var alumni = User.IsInRole("Alumni");
+    var ranked = Model.Ranked ?? [];
+    var scored = ranked.Where(r => r.Match.HasCriteria).ToList();
+    var unscored = ranked.Where(r => !r.Match.HasCriteria).ToList();
+    var selected = ranked.FirstOrDefault(r => r.JobId == Model.SelectedJobId);
+    string Pct(double score) => score.ToString("0", System.Globalization.CultureInfo.InvariantCulture);
+}
+<div class="matches24">
+<header class="page-head jm16-head jm16-matches jm54-banner"><div class="jm54-copy"><div>
+        <p class="eyebrow">My career</p>
+        <h1>Job matches</h1>
+        <p>Every open WCC vacancy, ranked by how well your profile meets its required skills, program, certifications and experience. All courses are welcome; matching does not exclude cross-industry opportunities.</p>
+    </div>
+    @if (Model.Student != null || Model.Alumni != null)
+    {
+        <div class="page-actions">
+            <a class="button outline" href="@(alumni ? "/portal/alumni-resume" : "/portal/resume")">Update resume</a>
+            <a class="button outline" href="@(alumni ? "/portal/employment" : "/portal/skills")">@(alumni ? "Employment history" : "Edit skills")</a>
+        </div>
+    }</div><div class="jm54-art" aria-hidden="true"><div class="jm54-robot"><partial name="_CareerGuideMascot" model='"workspace"' /></div><div class="jm54-greeting"><strong>Hi, I’m Jay-Jay!</strong><p>I’m here to help you take your next step.</p></div></div></header>
+<section id="match-filters" class="card guide-section jm-career-filter"><h2>Find opportunities for your career</h2><p>Your registered program is selected by default when available. Switch to all programs to explore opportunities across industries. OJT is listed under Internship; confirm school requirements before applying.</p><form method="get" action="/portal/recommendations"><label>Employment type <select name="type"><option value="">All types</option>@foreach (var kind in Enum.GetValues<EmploymentType>()) { <option value="@kind" selected="@(Model.MatchType == kind.ToString())">@Labels.Of(kind)</option> }</select></label><label>Career program <select name="courseOnly"><option value="true" selected="@Model.CourseOnly">My registered program</option><option value="false" selected="@(!Model.CourseOnly)">All programs</option></select></label><button class="button">Find matches</button> <a href="/portal/recommendations?courseOnly=false">Show all programs</a></form></section>
+@if (Model.Error != null) { <p class="csharp-alert">@Model.Error</p> }
+
+@if (Model.Student == null && Model.Alumni == null)
+{
+    <section class="card guide-section jobs-empty">
+        <h2>Set up your profile first</h2>
+        <p>Your program, skills and experience are what we match against each vacancy.</p>
+        <a class="button" href="@(alumni ? "/portal/alumni" : "/portal/profile/edit")">Add your details</a>
+    </section>
+}
+else if (ranked.Count == 0)
+{
+    <section class="match24-empty" aria-labelledby="match24-title">
+        <div class="match24-art" aria-hidden="true">
+            <div class="match24-paper"><span></span><span></span><span></span></div>
+            <partial name="_CareerGuideMascot" model='"empty"' />
+            <div class="match24-lens"></div>
+        </div>
+        <div class="match24-content">
+            <p class="match24-kicker">✦ YOUR NEXT OPPORTUNITY</p>
+            <h2 id="match24-title">@(Model.Error != null ? "Job matching is temporarily unavailable" : "No vacancies match these criteria")</h2>
+            <p>@(Model.Error != null ? "Try again after the service recovers. You can still explore career paths below." : "Let's explore your next steps while you wait for approved vacancies. Try broader filters or review your career profile.")</p>
+            <div class="match24-tips">
+                <a href="#match-filters"><span class="match24-icon">@await Html.PartialAsync("_Icon", "briefcase")</span><strong>Adjust your filters</strong><small>Try other job types or all programs.</small></a>
+                <a href="@(alumni ? "/portal/alumni" : "/portal/profile")"><span class="match24-icon">@await Html.PartialAsync("_Icon", "user")</span><strong>Update your profile</strong><small>Review your skills and background.</small></a>
+                <a href="/feed"><span class="match24-icon">@await Html.PartialAsync("_Icon", "briefcase")</span><strong>Stay informed</strong><small>Check employer and Placement Office updates.</small></a>
+            </div>
+            <div class="match24-actions"><a class="button" href="/jobs">Browse all jobs</a><a class="button outline" href="@(alumni ? "/portal/alumni" : "/portal/profile")">Update my profile</a><a class="button outline" href="/feed">Open the feed</a></div>
+        </div>
+    </section>
+}
+else
+{
+    <div class="jobs-toolbar">
+        @{ var strongCount = scored.Count(r => r.Match.MatchScore >= 70); }
+        <p role="status"><strong>@scored.Count</strong> scored @(scored.Count == 1 ? "vacancy" : "vacancies")@(strongCount > 0 ? $" · {strongCount} strong {(strongCount == 1 ? "match" : "matches")}" : "")</p>
+    </div>
+    <div class="jobs-layout match-layout">
+        <ol class="jobs-list match-list" aria-label="Vacancies ranked by match">
+            @foreach (var item in scored.Concat(unscored))
+            {
+                var band = MatchBands.Of(item.Match.MatchScore);
+                var isSelected = item.JobId == Model.SelectedJobId;
+                <li class="job-item match-item @(isSelected ? "is-selected" : "")" id="match-@item.JobId">
+                    @if (item.Match.HasCriteria)
+                    {
+                        <span class="match-score @band.Css" aria-hidden="true"><strong>@Pct(item.Match.MatchScore)%</strong></span>
+                    }
+                    else
+                    {
+                        <span class="match-score none" aria-hidden="true"><strong>–</strong></span>
+                    }
+                    <div class="job-item-body">
+                        <h3><a class="job-item-link" href="/portal/recommendations?jobId=@item.JobId&amp;type=@Model.MatchType&amp;courseOnly=@(Model.CourseOnly ? "true" : "false")#match-detail" aria-current="@(isSelected ? "true" : null)">@item.Title<span class="sr-only">, @(item.Match.HasCriteria ? $"{Pct(item.Match.MatchScore)} percent, {band.Label}" : "not scored")</span></a></h3>
+                        <p class="job-company">@item.CompanyName <span class="jm-company-trust">@((item.CompanyName ?? "").StartsWith("[DEMO] ") ? "Demo approval · fictional" : "✓ WCC reviewed employer")</span></p>
+                        <p class="job-meta">@item.Location · @Labels.Of(item.EmploymentType)@(Labels.Closes(item.Deadline) is string closes ? " · " + closes : "")</p>
+                        @if (item.Match.HasCriteria)
+                        {
+                            <p class="job-foot"><span class="match-band @band.Css">@band.Label</span>
+                                @if (item.Match.Weaknesses.Count > 0) { <span>Missing: @string.Join(", ", item.Match.Weaknesses.Take(3))@(item.Match.Weaknesses.Count > 3 ? "…" : "")</span> }
+                                else if (item.Match.Strengths.Count > 0) { <span>All required skills ✓</span> }
+                            </p>
+                        }
+                        else
+                        {
+                            <p class="job-foot"><span>Not scored: this vacancy lists no matching criteria</span></p>
+                        }
+                    </div>
+                </li>
+            }
+        </ol>
+
+        @if (selected is { } pick && Model.Comparison is { } result)
+        {
+            <section class="card jobs-panel match-panel" id="match-detail" aria-labelledby="match-title">
+                <p class="eyebrow">How you match</p>
+                <h2 id="match-title">@pick.Title</h2>
+                <p class="job-meta">@pick.CompanyName · @pick.Location · @Labels.Posted(pick.PostedDate)</p>
+                @if (result.HasCriteria)
+                {
+                    var band = MatchBands.Of(result.MatchScore);
+                    <div class="match-hero">
+                        <span class="match-score large @band.Css"><strong>@Pct(result.MatchScore)%</strong></span>
+                        <div><strong class="match-band @band.Css">@band.Label</strong><p>@result.Summary</p></div>
+                    </div>
+                    <h3>Score breakdown</h3>
+                    <ul class="match-breakdown">
+                    @foreach (var component in result.FeatureContributions)
+                    {
+                        var weight = component.Importance * 100;
+                        <li class="@(component.IsSpecified ? "" : "not-specified")">
+                            <div class="match-row"><strong>@component.FeatureName</strong><span>@(component.IsSpecified ? $"{component.Value:0.##} / {weight:0} points" : "Not specified")</span></div>
+                            @if (component.IsSpecified)
+                            {
+                                <div class="match-meter" aria-hidden="true"><span style="width:@((weight == 0 ? 0 : component.Value / weight * 100).ToString("0", System.Globalization.CultureInfo.InvariantCulture))%"></span></div>
+                            }
+                            <small>@component.HumanReadableImpact</small>
+                        </li>
+                    }
+                    </ul>
+                    <h3>Matched skills</h3>
+                    @if (result.Strengths.Count == 0) { <p>None yet</p> }
+                    else { <ul class="skill-tags matched">@foreach (var skill in result.Strengths) { <li>@skill</li> }</ul> }
+                    <h3>Skill gaps</h3>
+                    @if (result.Weaknesses.Count == 0) { <p>None. You have every required skill.</p> }
+                    else
+                    {
+                        <ul class="skill-tags missing">@foreach (var skill in result.Weaknesses) { <li>@skill</li> }</ul>
+                        <p class="post-sub">Have one of these? @(alumni ? "Mention it in your profile summary or resume." : "Add it on your Skills page.") Learning one also raises your score for every vacancy that asks for it.</p>
+                    }
+                }
+                else
+                {
+                    <p>@result.Summary</p>
+                }
+                <div class="job-actions">
+                    <a class="button" href="/jobs/@pick.JobId#apply">View and apply</a>
+                    @if (result.Weaknesses.Count > 0 && !alumni) { <a class="button outline" href="/portal/skills">Add skills</a> }
+                </div>
+            </section>
+        }
+    </div>
+}
+
+@if (Model.Student != null || Model.Alumni != null)
+{
+    <partial name="_CareerExamples" model="CareerExamples.Search(Model.CourseOnly ? (Model.Student?.Program ?? Model.Alumni?.Program) : null, Model.MatchType)" />
+}
+
+</div>

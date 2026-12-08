@@ -1,0 +1,29 @@
+@model List<FeedReportView>
+<header class="page-head jm54-banner"><div class="jm54-copy"><div>
+        <p class="eyebrow">Placement office</p>
+        <h1>Feed reports</h1>
+        <p>Posts appear immediately, so check reports promptly. Hiding removes the content from the feed; dismissing keeps it visible.</p>
+    </div>
+    <div class="page-actions"><a class="button outline" href="/feed">Open feed</a></div></div><div class="jm54-art" aria-hidden="true"><div class="jm54-robot"><partial name="_CareerGuideMascot" model='"workspace"' /></div><div class="jm54-greeting"><strong>Hi, I’m Jay-Jay!</strong><p>I’m here to help you take your next step.</p></div></div></header>
+<section class="card guide-section">
+    <div class="workflow-list-heading"><h2>Open reports</h2><span class="workflow-chip">@Model.Count</span></div>
+    @if (Model.Count == 0) { <p>No open reports. Reported posts and comments will appear here.</p> }
+    @foreach (var report in Model)
+    {
+        <div class="report-row">
+            <div>
+                <p class="post-sub">@(report.CommentId == null ? "Post" : "Comment") by <strong>@report.AuthorName</strong> · reported <time datetime="@report.CreatedAt.ToString("O")">@Labels.Ago(report.CreatedAt)</time>@(report.ContentHidden ? " · already hidden" : "")</p>
+                <blockquote class="preserve-lines">@report.ContentPreview</blockquote>
+                <p><strong>Reason:</strong> @report.Reason</p>
+            </div>
+            <div class="page-actions">
+                <form method="post" action="/staff/feed/@report.PostId/hide">@Html.AntiForgeryToken()
+                    @if (report.CommentId is { } comment) { <input type="hidden" name="commentId" value="@comment"> }
+                    <input type="hidden" name="hidden" value="true"><input type="hidden" name="reason" value="@report.Reason">
+                    <button class="button">Hide @(report.CommentId == null ? "post" : "comment")</button>
+                </form>
+                <form method="post" action="/staff/feed/reports/@report.Id/dismiss">@Html.AntiForgeryToken()<button class="button outline">Dismiss</button></form>
+            </div>
+        </div>
+    }
+</section>

@@ -1,0 +1,54 @@
+/* V1.15.15 | WCC career portal design system. Existing business logic stays intact. */
+body.stitch-ui { --jm16-navy:#10365f; --jm16-deep:#092a4e; --jm16-gold:#e5ae28; --jm16-soft:#fff2ce; --jm16-line:#dce5f1; --jm16-paper:#fff; --jm16-bg:#edf3fa; }
+body.stitch-ui.has-sidebar main { min-width:0; }
+body.stitch-ui.has-sidebar { background:var(--jm16-bg); }
+body.stitch-ui.has-sidebar main .jm16-head { position:relative; isolation:isolate; overflow:hidden; border:1px solid var(--jm16-line); border-radius:20px; padding:clamp(20px,2.5vw,34px); margin-bottom:22px; box-shadow:0 9px 30px #173b6510; background:radial-gradient(ellipse at 95% 10%,#fff1c7 0,transparent 42%),linear-gradient(125deg,#fff 25%,#e8f1fc 100%); }
+body.stitch-ui.has-sidebar main .jm16-head h1 { color:var(--jm16-deep); font-size:clamp(26px,2.7vw,39px); letter-spacing:-.035em; line-height:1.15; }
+body.stitch-ui.has-sidebar main .jm16-head > div:not(.jm16-mascot):not(.page-actions) { min-width:0; }
+body.stitch-ui.has-sidebar main .jm16-head :is(p,.eyebrow) { position:relative; }
+body.stitch-ui.has-sidebar main :is(.jm16-workspace,.jm16-applications,.jm16-employers) { background:radial-gradient(ellipse at 100% 100%,#a7853f 0,transparent 48%),linear-gradient(120deg,#092b50,#164d80); border:0; color:#fff; }
+body.stitch-ui.has-sidebar main :is(.jm16-workspace,.jm16-applications,.jm16-employers) :is(h1,p) { color:#fff; }
+body.stitch-ui.has-sidebar main :is(.jm16-workspace,.jm16-applications,.jm16-employers) .eyebrow { color:#ffda78; }
+body.stitch-ui.has-sidebar main :is(.jm16-workspace,.jm16-applications) .button { background:#ffda78; color:#092a4e; border-color:#ffda78; }
+body.stitch-ui main .jm16-head .jm16-mascot { flex:0 0 auto; align-self:center; }
+body.stitch-ui.has-sidebar main :is(.jm16-head.page-head,.jm16-head.workflow-hero) { display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px; }
+body.stitch-ui.has-sidebar main :is(.jm16-head.page-head,.jm16-head.workflow-hero) > div:first-child { flex:1 1 260px; }
+body.stitch-ui.has-sidebar main .jm16-head .page-actions { margin:0; flex:0 1 auto; }
+.jm16-mascot { position:relative; display:grid; place-items:center; width:clamp(85px,11vw,142px); height:clamp(85px,11vw,142px); border:0; background:transparent; pointer-events:none; }
+.jm16-mascot::before { content:""; position:absolute; inset:10%; border-radius:50%; background:radial-gradient(ellipse,#9acaff55,transparent 70%); z-index:-1; }
+.jm16-robot { width:100%; filter:drop-shadow(0 7px 8px #14365f25); }
+.jm16-spark { position:absolute; color:#e5ae28; font-size:22px; line-height:1; z-index:1; }
+.jm16-spark-a { top:12%; left:3%; }.jm16-spark-b { right:2%; bottom:23%; font-size:15px; }
+body.stitch-ui main .jm16-head.jobs-head { display:block; padding-inline-end:clamp(20px,2.5vw,34px); }
+body.stitch-ui main .jm16-head.jobs-head > :is(h1,p) { padding-inline-end:155px; }
+body.stitch-ui main .jm16-head.jobs-head > .jm16-mascot { position:absolute; top:12px; right:22px; }
+body.stitch-ui main .jm16-head.jobs-head .jobs-search { position:relative; margin-top:20px; background:#ffffffed; border-radius:14px; }
+body.stitch-ui main .jm16-head.jobs-head .jobs-search :is(input,select) { min-width:0; width:100%; }
+body.stitch-ui main .jm16-profile-cover { position:relative; overflow:hidden; height:145px; background:radial-gradient(ellipse at 90% 100%,#d8b45c,transparent 44%),linear-gradient(125deg,#0a315a,#2865a1 72%,#d6b15b); }
+.jm16-profile-cover .jm16-mascot { position:absolute; right:24px; bottom:3px; width:128px; height:128px; }
+body.stitch-ui.has-sidebar main :is(.card,.job-item,.stat-row>a,.workflow-metrics>article) { border-color:var(--jm16-line); border-radius:16px; box-shadow:0 5px 20px #14385f0c; }
+body.stitch-ui main .stat-row>a { position:relative; border-top:1px solid var(--jm16-line); padding:18px 16px 18px 60px; min-width:0; }
+.jm16-stat-icon { position:absolute; top:20px; left:14px; display:grid!important; place-items:center; width:36px; height:36px; background:#fff2ce; color:#966a06; border-radius:10px; }
+.jm16-stat-icon svg { width:21px; height:21px; }
+body.stitch-ui main .stat-row>a:nth-child(2) .jm16-stat-icon { background:#eee7ff; color:#6748a2; }
+body.stitch-ui main .stat-row>a:nth-child(4) .jm16-stat-icon { background:#e3efff; color:#205b9e; }
+body.stitch-ui main .strength-meter > span { background:linear-gradient(90deg,#ba8619,#efbf47); }
+body.stitch-ui main :is(.jm-action-grid>a,.job-item,.stat-row>a) { transition:box-shadow .18s, border-color .18s; }
+body.stitch-ui main :is(.jm-action-grid>a,.job-item,.stat-row>a):hover { border-color:#d7af54; box-shadow:0 7px 22px #173b6518; }
+body.stitch-ui main .feed-tabs a[aria-current=page] { border-radius:9px 9px 0 0; }
+body.stitch-ui main .jm16-empty-art { display:grid; place-items:center; margin:0 auto 10px; }
+.jm16-empty-art .jm16-mascot { width:150px; height:150px; }
+body.stitch-ui main .workflow-cat { background:transparent!important; border:0!important; box-shadow:none!important; }
+body.stitch-ui main .assistant-heading.jm16-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; }
+body.stitch-ui main .assistant-workspace { border-radius:20px; overflow:hidden; border-color:var(--jm16-line); box-shadow:0 8px 24px #173b6510; }
+body.stitch-ui main .assistant-welcome:not([hidden]) { background:radial-gradient(ellipse at 90% 0,#fff2ce99,transparent 60%),linear-gradient(135deg,#fff,#edf4fe); border-radius:18px; padding:20px; margin:12px auto; max-width:620px; color:var(--jm16-deep); }
+.jm16-chat-art { display:grid; place-items:center; margin:0 auto 10px; }.jm16-chat-art .jm16-mascot { width:140px;height:140px; }
+body.stitch-ui main .assistant-welcome h3 { color:var(--jm16-deep); font-size:clamp(20px,2.4vw,28px); }
+body.stitch-ui main .assistant-prompts button:hover:not(:disabled) { background:#fff2ce; color:#10365f; }
+body.stitch-ui main .assistant-composer { border-top:1px solid var(--jm16-line); }
+body.stitch-ui .companion-character { background:transparent!important; border:0!important; box-shadow:none!important; }
+body.stitch-ui main input[type=file] { border:1px dashed #9bb5d5; background:#f2f7fd; border-radius:12px; padding:16px; max-width:100%; }
+body.stitch-ui main :is(a,button,input,select,textarea):focus-visible { outline:2px solid #98700e; outline-offset:3px; }
+@media(max-width:900px){body.stitch-ui.has-sidebar main .jm16-head {padding:20px;}body.stitch-ui main .jm16-head.jobs-head > :is(h1,p){padding-inline-end:100px;}body.stitch-ui main .jm16-head.jobs-head > .jm16-mascot{width:85px;height:85px;right:12px;}body.stitch-ui main .stat-row>a{padding-inline-start:54px;}}
+@media(max-width:560px){body.stitch-ui.has-sidebar main :is(.jm16-head.page-head,.jm16-head.workflow-hero){gap:10px;}body.stitch-ui.has-sidebar main :is(.jm16-head.page-head,.jm16-head.workflow-hero)>div:first-child{flex-basis:100%;}body.stitch-ui main .jm16-head .jm16-mascot{width:82px;height:82px;margin-inline-start:auto;}body.stitch-ui main .jm16-head.jobs-head > :is(h1,p){padding-inline-end:0;}body.stitch-ui main .jm16-head.jobs-head > .jm16-mascot{position:relative;top:auto;right:auto;margin:8px 0 0 auto;}body.stitch-ui main .jm16-head .page-actions{flex-wrap:wrap;}body.stitch-ui main .stat-row>a{padding:12px;}.jm16-stat-icon{position:static;margin-bottom:6px;}body.stitch-ui main .jm16-profile-cover{height:112px;}.jm16-profile-cover .jm16-mascot{width:98px;height:98px;right:10px;}.jm16-chat-art .jm16-mascot{width:105px;height:105px;}}
+@media(prefers-reduced-motion:reduce){.jm16-mascot *{animation:none!important;transition:none!important;}body.stitch-ui main :is(.jm-action-grid>a,.job-item,.stat-row>a){transition:none;}}

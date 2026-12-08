@@ -1,0 +1,17 @@
+<section class="card guide-section">
+<p class="eyebrow">YOUR ACCOUNT</p>
+<h1>My Profile</h1>
+<div class="csharp-form-grid">
+<label>Full name<input value="@User.Identity?.Name" readonly>
+</label>
+<label>Email<input value="@User.FindFirstValue(ClaimTypes.Email)" readonly>
+</label>
+<label>Account type<input value="@User.FindFirstValue(ClaimTypes.Role)" readonly>
+</label>
+</div>
+<p>Student educational details and resume tools are available to Student accounts. Your account details here come from your signed-in session.</p>
+<div class="guide-actions">
+<a class="button" href="/jobs">Explore Jobs</a>
+<a class="button outline" href="/portal/assistant">AI Assistant</a>
+</div>
+</section>

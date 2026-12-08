@@ -1,0 +1,53 @@
+@model CatalogModel
+@{
+    var companies = Model.External?.Jobs.GroupBy(j => j.Company, StringComparer.OrdinalIgnoreCase).OrderByDescending(g => g.Count()).ThenBy(g => g.Key).Take(30).ToList();
+    var externalCount = companies?.Count ?? 0;
+    var openingCount = companies?.Sum(g => g.Count()) ?? 0;
+}
+<section class="page-container jobs-page skills30 employers32">
+    <header class="s30-hero jm54-banner"><div class="jm54-copy"><div class="s30-intro"><p class="s30-kicker">WCC · EMPLOYER NETWORK</p><h1>Meet your future.<br><span>Discover employers.</span></h1><p>Explore companies, discover career opportunities and connect with employers through the WCC career portal.</p>
+            <div class="s30-actions"><a class="s30-gold" href="#e32-remote">Explore companies</a><a class="s30-outline" href="/jobs">Find jobs</a></div>
+        </div></div><div class="jm54-art" aria-hidden="true"><div class="jm54-robot"><partial name="_CareerGuideMascot" model='"workspace"' /></div><div class="jm54-greeting"><strong>Hi, I’m Jay-Jay!</strong><p>I’m here to help you take your next step.</p></div></div></header>
+    <div class="s30-stats">
+        <div><span class="s30-icon">@await Html.PartialAsync("_Icon", "briefcase")</span><strong>@(Model.Error == null ? Model.Employers.Count.ToString() : "—")</strong><small>WCC reviewed employers</small></div>
+        <div><span class="s30-icon">@await Html.PartialAsync("_Icon", "target")</span><strong>@(Model.External?.Error == null && Model.External != null ? externalCount.ToString() : "—")</strong><small>External companies shown</small></div>
+        <div><span class="s30-icon">@await Html.PartialAsync("_Icon", "skills")</span><strong>@(Model.External?.Error == null && Model.External != null ? openingCount.ToString() : "—")</strong><small>External listings shown</small></div>
+    </div>
+    @if (Model.Error != null) { <p class="csharp-alert" role="alert">@Model.Error</p> }
+    <section class="s30-panel e32-section" aria-labelledby="e32-wcc">
+        <div class="e32-heading"><div><p class="s30-kicker">WCC EMPLOYER NETWORK</p><h2 id="e32-wcc">Verified hiring partners</h2></div><a class="button outline" href="/jobs">Browse jobs</a></div>
+        @if (Model.Employers.Any()) {
+            <div class="e32-grid">
+            @foreach (var employer in Model.Employers) {
+                var fictional = (employer.CompanyName ?? "").StartsWith("[DEMO] ");
+                <article class="e32-card"><div class="e32-company"><span class="e32-logo" aria-hidden="true">@Labels.Initials(employer.CompanyName)</span><div><h3><a href="/employers/@employer.Id">@employer.CompanyName</a></h3><p>@employer.Industry</p></div></div><p class="e32-trust">@(fictional ? "Demo approval · fictional" : "✓ WCC reviewed employer")</p><a class="e32-link" href="/employers/@employer.Id">View company profile →</a></article>
+            }
+            </div>
+        } else if (Model.Error == null) {
+            <div class="e32-notice"><div><h3>Discover more career opportunities</h3><p>No WCC-approved hiring companies are listed right now. Explore external employers below or browse career paths by your academic program.</p></div><a class="button outline" href="#e32-remote">Explore external companies ↓</a></div>
+        }
+    </section>
+    <section class="s30-panel e32-section" id="e32-remote" aria-labelledby="remote-companies">
+        <div class="e32-heading"><div><p class="s30-kicker">GLOBAL CAREER DISCOVERY</p><h2 id="remote-companies">Companies hiring remotely</h2><p>Listings from <a href="https://remotive.com/remote-jobs" target="_blank" rel="noopener noreferrer">Remotive</a>. External employers are not WCC verified; confirm availability and location eligibility before applying.</p></div><span class="e32-count">@externalCount companies shown</span></div>
+        @if (Model.External?.Error != null) { <p class="csharp-alert" role="alert">@Model.External.Error</p> }
+        @if (companies != null && companies.Any()) {
+            <div class="e32-grid">
+            @foreach (var company in companies) {
+                <article class="e32-card">
+                    <div class="e32-company"><span class="e32-logo" aria-hidden="true">@Labels.Initials(company.Key)</span><div><h3><a href="@company.First().Url" target="_blank" rel="noopener noreferrer">@company.Key</a></h3><p>@company.Count() listed @(company.Count() == 1 ? "opening" : "openings")</p></div></div>
+                    <p class="e32-external">External · Not WCC verified</p>
+                    <details class="e32-roles"><summary>View opportunities <span aria-hidden="true">⌄</span></summary><ul>
+                    @foreach (var job in company) { <li><a href="@job.Url" target="_blank" rel="noopener noreferrer">@job.Title ↗</a><small>@job.Location</small></li> }
+                    </ul></details>
+                </article>
+            }
+            </div>
+        } else {
+            <div class="e32-notice"><div><h3>Explore career paths by industry</h3><p>External listings are currently unavailable. You can still browse career examples and check the source directly.</p></div><a class="button outline" href="https://remotive.com/remote-jobs" target="_blank" rel="noopener noreferrer">Visit Remotive ↗</a></div>
+        }
+    </section>
+    <section class="s30-panel e32-section"><div class="e32-heading"><div><p class="s30-kicker">CAREER EXPLORATION</p><h2>Discover industries</h2><p>Career planning categories, not employer vacancies.</p></div></div><div class="e32-industries">
+        @foreach (var industry in new[] { "Information technology", "Healthcare", "Business and finance", "Hospitality", "Education", "Engineering", "Customer service", "Creative and media" }) { <a href="/jobs?q=@Uri.EscapeDataString(industry)">@industry <span aria-hidden="true">↗</span></a> }
+    </div></section>
+    <aside class="s30-help"><div class="s30-help-art"><partial name="_CareerGuideMascot" model='"employers"' /></div><div><p class="s30-kicker">A LITTLE HELP FROM JAY-JAY</p><h2>Find the right employer for you.</h2><p>Research companies, check recruitment requirements and never pay an upfront fee to apply.</p><a href="/assistant">Ask Jay-Jay →</a> <a href="/getting-started">Career guide →</a></div></aside>
+</section>

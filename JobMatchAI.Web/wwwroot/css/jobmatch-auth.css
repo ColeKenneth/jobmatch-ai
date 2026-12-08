@@ -1,0 +1,106 @@
+.jm-auth {
+    padding: 56px 20px;
+}
+.jm-auth .jm-login-shell {
+    max-width: 560px;
+    padding: 32px;
+}
+.jm-auth-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 28px;
+    color: #0b2545 !important;
+    font-size: 12px;
+    font-weight: 700;
+}
+.jm-auth-brand img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+.jm-auth-brand small {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    color: #7c5800;
+}
+.jm-auth .jm-login-intro {
+    margin-bottom: 26px;
+}
+.jm-auth .jm-login-intro > p {
+    max-width: 390px;
+}
+.jm-auth .jm-input {
+    padding-left: 12px;
+}
+.jm-auth select {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid #e8e8ef;
+    border-radius: 8px;
+    padding: 8px 12px;
+    background: white;
+    font: inherit;
+}
+.jm-auth-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+.jm-auth small {
+    color: #636875;
+}
+.jm-auth-errors {
+    background: #fff0ef;
+    padding: 14px;
+    border-radius: 8px;
+    color: #9e2525;
+    margin-bottom: 18px;
+}
+.jm-auth-status {
+    background: #eaf7ef;
+    color: #175b36;
+    padding: 14px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+}
+.jm-auth-home,
+.jm-auth-switch {
+    text-align: center;
+    margin-top: 20px;
+}
+.jm-auth .jm-remember {
+    align-items: flex-start;
+    font-weight: 400;
+}
+.jm-auth .jm-remember input {
+    flex-shrink: 0;
+    margin-top: 3px;
+}
+.jm-auth-password {
+    display: flex;
+    gap: 6px;
+}
+.jm-auth-password button {
+    border: 1px solid #e8e8ef;
+    border-radius: 8px;
+    padding: 0 10px;
+    background: #f2f3ff;
+    color: #0b2545;
+}
+.jm-auth-password input {
+    min-width: 0;
+}
+@media (max-width: 540px) {
+    .jm-auth {
+        padding: 24px 14px;
+    }
+    .jm-auth .jm-login-shell {
+        padding: 24px 18px;
+    }
+    .jm-auth-grid {
+        grid-template-columns: 1fr;
+    }
+}

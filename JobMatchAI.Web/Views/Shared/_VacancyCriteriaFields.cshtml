@@ -1,0 +1,42 @@
+@using JobMatchAI.Domain
+@model VacancyCriteriaForm
+<fieldset class="criteria-fieldset">
+    <legend>Matching criteria</legend>
+    <p class="criteria-help">Candidates are scored only on the criteria you set here and on the minimum experience above: required skills (50 points), accepted programs (25), certifications (15) and experience (10). Anything you leave blank is not counted.</p>
+
+    <h3 class="criteria-heading">Required skills <small>Up to @VacancyCriteria.MaxRequiredSkills</small></h3>
+    @if (Model.Catalog.Count == 0)
+    {
+        <p class="csharp-alert">The skills catalog is empty, so required skills cannot be chosen yet. Ask the Placement Office to add skills to the catalog.</p>
+    }
+    else
+    {
+        @foreach (var group in Model.Catalog.GroupBy(skill => skill.Category).OrderBy(group => group.Key))
+        {
+            <div class="criteria-group" role="group" aria-label="@group.Key skills">
+                <p class="criteria-group-name">@group.Key</p>
+                <div class="criteria-options">
+                    @foreach (var skill in group.OrderBy(skill => skill.Name))
+                    {
+                        <label class="criteria-option"><input type="checkbox" name="RequiredSkillIds" value="@skill.Id" checked="@Model.SelectedSkills.Contains(skill.Id)"> @skill.Name</label>
+                    }
+                </div>
+            </div>
+        }
+    }
+
+    <h3 class="criteria-heading">Accepted programs</h3>
+    <div class="criteria-options" role="group" aria-label="Accepted programs">
+        @foreach (var program in AcademicPrograms.All)
+        {
+            <label class="criteria-option"><input type="checkbox" name="Programs" value="@program.Code" checked="@Model.Criteria.HasProgram(program.Code)"> @program.Name (@program.Code)</label>
+        }
+    </div>
+    <label>Other accepted programs (optional) <small>Separate programs with semicolons.</small>
+        <input name="OtherPrograms" value="@Model.Criteria.OtherPrograms" maxlength="300">
+    </label>
+
+    <label>Required certifications (optional) <small>One per line, using the exact certificate name candidates record, for example Azure Fundamentals.</small>
+        <textarea name="RequiredCertifications" rows="3" maxlength="500">@string.Join("\n", Model.Criteria.Certifications)</textarea>
+    </label>
+</fieldset>

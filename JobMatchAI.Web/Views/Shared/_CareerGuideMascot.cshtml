@@ -1,0 +1,5 @@
+@model string
+<div class="jm16-mascot jm16-mascot-@Model" aria-hidden="true">
+    <span class="jm16-spark jm16-spark-a">✦</span><span class="jm16-spark jm16-spark-b">✧</span>
+    <div class="jm16-robot" data-mood="idle">@await Html.PartialAsync("_Robot")</div>
+</div>

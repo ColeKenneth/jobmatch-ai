@@ -1,0 +1,308 @@
+/* Scoped additions for Razor account and career forms; shared visual tokens stay intact. */
+.validation-summary-valid {
+  display: none;
+}
+.csharp-alert {
+  margin: 16px 0;
+  padding: 14px 18px;
+  border: 1px solid #efd9d3;
+  border-radius: 12px;
+  background: #fff8f5;
+  color: #914c40;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.csharp-alert.success {
+  border-color: #d2e9df;
+  color: #276c55;
+  background: #f1faf6;
+}
+.csharp-alert ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.csharp-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin: 22px 0;
+}
+.csharp-form-grid label,
+.card.guide-section form > label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: #3d5878;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.card.guide-section form > label {
+  margin: 14px 0;
+}
+.csharp-form-grid input,
+.csharp-form-grid select {
+  min-width: 0;
+  width: 100%;
+}
+.csharp-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.preserve-lines {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.csharp-record {
+  padding: 16px 0;
+  border-bottom: 1px solid #e4ebf4;
+}
+.csharp-record > strong,
+.csharp-record > span {
+  display: block;
+  margin-bottom: 7px;
+}
+.csharp-record > span {
+  color: #637b96;
+  font-size: 14px;
+}
+.csharp-resume-text {
+  max-height: 420px;
+  overflow: auto;
+}
+.menu-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #f0f5fc;
+  color: #6689b1;
+}
+.menu-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.campus-photo {
+  background-image: url("/images/jobmatch/current/campus.jpg");
+  background-size: cover;
+  background-position: center;
+}
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.auth-card .csharp-form-grid {
+  margin: 0;
+  gap: 14px;
+}
+.auth-card .csharp-form-grid label {
+  gap: 8px;
+}
+.auth-card .button.stretch {
+  margin-top: 12px;
+}
+.stitch-ui .csharp-alert:focus {
+  outline: 3px solid #98bce7;
+}
+@media (max-width: 700px) {
+  .csharp-form-grid,
+  .csharp-two-col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Recruitment and placement workspaces share the WCC palette and spacing. */
+.workflow-hero{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:36px 40px;margin:12px 0 28px;border:1px solid #dce6f4;border-radius:26px;background:linear-gradient(120deg,#eaf3ff 0%,#f9fbff 65%,#fffdf6 100%)}
+.workflow-hero h1{font-size:clamp(26px,3vw,40px);line-height:1.18;letter-spacing:-1px;margin:12px 0 16px}.workflow-hero p{max-width:720px;line-height:1.7;margin-bottom:0}.workflow-hero .button{flex-shrink:0}
+.workflow-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:24px 0}.workflow-actions .button:last-child{margin-left:auto}
+.workflow-inbox{display:grid;grid-template-columns:330px minmax(0,1fr);gap:24px}.workflow-thread-list{padding:24px;align-self:start}.workflow-list-heading{display:flex;justify-content:space-between;align-items:center;gap:16px}.workflow-list-heading h2{margin:0 0 18px}.workflow-chip{display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;background:#edf4ff;color:#315c94;font-size:12px;font-weight:600;white-space:nowrap}.workflow-thread-link{display:flex;flex-direction:column;gap:10px;padding:20px 0;border-bottom:1px solid #e6edf7;text-decoration:none}.workflow-thread-link strong{font-size:16px;overflow-wrap:anywhere}.workflow-thread-link:hover strong{color:#477dbb}.workflow-thread-link .workflow-chip{align-self:flex-start}.workflow-thread-link small{color:#7185a2}.workflow-search input{margin-bottom:12px}.workflow-small-empty{padding:24px 0;line-height:1.8}.workflow-empty{padding:64px 36px;display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;gap:12px;min-height:390px}.workflow-empty h2{max-width:460px;font-size:30px;line-height:1.3;letter-spacing:-.6px;margin:0}.workflow-empty p{max-width:510px;line-height:1.8}.workflow-cat{width:100px;max-width:100%;margin:0 auto 12px}.workflow-cat svg{width:100%;height:auto}.workflow-cat:hover .robot-head{transform:rotate(-3deg);transform-origin:center}.workflow-symbol{font-size:36px;color:#6089b8;background:#edf4ff;border-radius:24px;width:76px;height:76px;display:grid;place-items:center}.workflow-back{display:inline-block;margin:10px 0 24px}.workflow-application{padding:28px;margin:20px 0}.workflow-application>header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}.workflow-application h2{margin:12px 0 6px}.workflow-application details{margin:20px 0;line-height:1.8}.workflow-status-form{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;padding-top:18px;border-top:1px solid #e7eef7}.workflow-status-form label{flex:1;min-width:180px}.workflow-status-form .button{margin-bottom:0}.workflow-contact{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px}.workflow-contact .workflow-hero{padding:30px}.workflow-contact-aside{padding:30px;align-self:start;margin-top:12px;line-height:1.8;background:#f8fbff}.workflow-contact-aside h2{font-size:23px}.workflow-contact-aside ul{padding-left:20px}.workflow-contact-aside li{margin-bottom:14px}.workflow-context{margin:24px 0;padding:20px;border:1px solid #dce6f4;background:#f8fbff;border-radius:18px}.workflow-context p{font-size:13px;line-height:1.8}.workflow-check{display:flex!important;gap:12px;align-items:center;margin:14px 0}.workflow-check input{width:auto!important;margin:0!important}.workflow-conversation{overflow:hidden}.workflow-thread-header{display:flex;justify-content:space-between;align-items:center;gap:22px;padding:24px 30px;border-bottom:1px solid #e4ebf5}.workflow-thread-header h1{font-size:27px;margin:8px 0;overflow-wrap:anywhere}.workflow-messages{height:clamp(320px,48dvh,650px);overflow-y:auto;padding:28px;background:#f8fbff;display:flex;flex-direction:column;gap:20px;scrollbar-width:thin;scrollbar-color:#c1d2e7 transparent}.workflow-message{max-width:85%;width:fit-content;padding:18px 22px;background:white;border:1px solid #e0e8f4;border-radius:18px;overflow-wrap:anywhere;box-shadow:0 3px 12px #183f7510}.workflow-message.is-mine{align-self:flex-end;background:#eaf2ff;border-color:#d6e5fc}.workflow-message header{display:flex;gap:22px;align-items:center;justify-content:space-between;font-size:12px}.workflow-message time{color:#7185a2;font-size:11px}.workflow-message p{margin:12px 0 0;line-height:1.8}.workflow-composer{padding:22px 30px;background:#fff}.workflow-composer>div{display:flex;gap:14px;align-items:flex-end}.workflow-composer textarea{margin:0;resize:vertical;min-height:56px;max-height:160px}.workflow-composer small{display:block;margin-top:12px;color:#7185a2}.workflow-resolved{padding:24px 30px}.workflow-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:26px 0}.workflow-metrics article{padding:24px;display:flex;flex-direction:column;gap:14px}.workflow-metrics span{font-size:13px;color:#6a7f9c}.workflow-metrics strong{font-size:34px;line-height:1}.workflow-review-row{display:flex;justify-content:space-between;align-items:center;gap:22px;padding:22px 0;border-top:1px solid #e5edf7}.workflow-review-row p{font-size:13px;margin:8px 0;line-height:1.6}.workflow-review-row form{flex-shrink:0}.workflow-audit>div{padding:15px 0;border-bottom:1px solid #edf1f7;display:flex;flex-direction:column;gap:8px}.workflow-audit small{font-size:11px;color:#7185a2;overflow-wrap:anywhere}.inbox-shortcut{white-space:nowrap}
+.assistant-message--model{max-width:100%!important;width:100%;box-sizing:border-box}.assistant-message--model .assistant-message-content{max-width:none}.assistant-messages{scrollbar-width:thin;scrollbar-color:#c1d2e7 transparent}
+@media(max-width:1050px){.workflow-contact{grid-template-columns:1fr}.workflow-contact-aside{display:none}.workflow-inbox{grid-template-columns:280px minmax(0,1fr)}.workflow-metrics{grid-template-columns:repeat(3,1fr)}.workflow-hero{padding:28px;align-items:flex-start;flex-direction:column}}
+@media(max-width:700px){.workflow-inbox{grid-template-columns:1fr}.workflow-inbox>.workflow-empty{display:none}.workflow-hero{border-radius:20px;padding:24px}.workflow-application>header,.workflow-review-row{flex-direction:column;align-items:flex-start}.workflow-metrics{grid-template-columns:repeat(2,1fr);gap:12px}.workflow-metrics article{padding:20px}.workflow-thread-header{padding:20px;flex-direction:column;align-items:flex-start}.workflow-messages{padding:16px}.workflow-message{max-width:95%;padding:14px}.workflow-message header{flex-direction:column;gap:6px;align-items:flex-start}.workflow-composer{padding:18px}.workflow-composer>div{flex-direction:column;align-items:stretch}.workflow-actions .button:last-child{margin-left:0}.inbox-shortcut{font-size:12px;padding:10px!important}}
+@media(prefers-reduced-motion:reduce){.workflow-cat *{animation:none!important;transition:none!important}}
+
+/* Keep account actions on the same row as the compact menu. */
+.stitch-ui .site-header.has-account {
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+}
+.stitch-ui .site-header.has-account > .inbox-shortcut {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+    padding: 11px 16px;
+}
+.stitch-ui .site-header.has-account > .account-menu {
+    grid-column: 4;
+    grid-row: 1;
+}
+.inbox-shortcut .jm-icon { width: 19px; height: 19px; }
+@media (max-width: 640px) {
+    .stitch-ui .site-header.has-account { gap: 8px; }
+    .stitch-ui .site-header.has-account > .brand { max-width: 170px; }
+    .stitch-ui .site-header.has-account > .inbox-shortcut { padding: 10px; }
+    .stitch-ui .site-header.has-account > .inbox-shortcut span { display: none; }
+}
+@media (max-width: 380px) {
+    .stitch-ui .site-header.has-account { padding: 10px; gap: 5px; }
+    .stitch-ui .site-header.has-account > .brand { max-width: 130px; }
+}
+
+/* Anchor the shortcut independently of the optional help bubble. */
+.assistant-companion {
+    display: block;
+    width: 140px;
+    max-width: calc(100vw - 24px);
+    padding: 0 0 24px;
+}
+.assistant-companion > .companion-bubble {
+    position: absolute;
+    right: calc(100% + 12px);
+    bottom: 48px;
+    width: 255px;
+    box-sizing: border-box;
+}
+.assistant-companion > .companion-character { width: 100%; }
+.assistant-companion .companion-guide-link {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+    white-space: nowrap;
+}
+.assistant-companion .cat-walkway {
+    display: grid;
+    place-items: center;
+    width: 100%;
+}
+.assistant-companion .cat-traveler {
+    animation: none;
+    transform: none;
+}
+.assistant-companion .companion-character:hover .jobmatch-robot,
+.assistant-companion .companion-character:focus .jobmatch-robot {
+    transform: none;
+}
+.assistant-companion:has(.companion-bubble:hover) .robot-cat *,
+.assistant-companion:focus-within .robot-cat * { animation-play-state: paused; }
+@media (max-width: 640px) {
+    .assistant-companion { width: 110px; right: 12px; }
+    .assistant-companion > .companion-bubble {
+        right: 0;
+        bottom: calc(100% + 8px);
+        width: min(240px, calc(100vw - 24px));
+    }
+    .assistant-companion .companion-guide-link { font-size: 9px; }
+}
+
+.assistant-companion .robot-cat .robot-body { animation: none; }
+
+.demo-notice { padding: .65rem 1rem; background: #fff4d6; color: #634713; font-size: 13px; text-align: center; line-height: 1.5; }
+.demo-notice a { color: inherit; font-weight: 600; margin-left: .5rem; }
+
+.auth-form .registration-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: .65rem;
+}
+.auth-form .registration-consent input {
+    flex: 0 0 auto;
+    width: 1rem;
+    height: 1rem;
+    margin: .15rem 0 0;
+}
+
+.registration-shell {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    max-width: 1080px;
+    width: calc(100% - 2rem);
+    margin: clamp(1.5rem, 5vw, 4rem) auto;
+    border: 1px solid #d9e4f0;
+    border-radius: 1.75rem;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 24px 64px #14365116;
+}
+.registration-campus {
+    display: grid;
+    place-items: center;
+    padding: clamp(1.25rem, 4vw, 3rem);
+    background: radial-gradient(ellipse at 8% 0%, #2c5c81, #082949 67%);
+}
+.registration-campus figure {
+    width: 100%;
+    max-width: 440px;
+    margin: 0;
+}
+.registration-campus img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: .85rem;
+}
+.registration-campus figcaption {
+    display: grid;
+    gap: .2rem;
+    padding-top: .9rem;
+    color: #fff;
+    font-weight: 700;
+}
+.registration-campus figcaption span { color: #ffe39a; font-weight: 500; }
+.registration-form-panel { padding: clamp(1.4rem, 5vw, 3.25rem); }
+.registration-card { max-width: 34rem; margin: auto; text-align: left; }
+.registration-card h1 {
+    margin-block: .55rem 1rem;
+    font-size: clamp(1.85rem, 4vw, 2.7rem);
+    line-height: 1.1;
+    color: #082949;
+}
+.registration-step { color: #325c7b; font-size: .875rem; font-weight: 700; }
+.registration-card .auth-form { margin-block: 1.25rem; }
+.registration-card .auth-form .registration-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: .65rem;
+}
+.registration-card .auth-form .registration-consent input {
+    flex: 0 0 1rem;
+    width: 1rem;
+    height: 1rem;
+    margin: .2rem 0 0;
+}
+/* The old CSS companion robot was replaced by the cat chat (jobmatch-catchat.css). */
+@media (max-width: 700px) {
+    .registration-shell { grid-template-columns: 1fr; }
+    .registration-campus { padding: .85rem; }
+    .registration-campus figure { max-width: 280px; }
+    .registration-campus img { max-height: 145px; object-fit: cover; object-position: center 30%; }
+}
+
+.career-companion-link .robot-cat {
+    width: 100%;
+    filter: drop-shadow(0 5px 8px #1c64a02b);
+}
+.career-companion-link:is(:hover, :focus-visible) {
+    background: linear-gradient(110deg, #e8f4ff, #fff9ec);
+}
+.career-companion-link:is(:hover, :focus-visible) .cat-expression--happy { display: block; }
+.career-companion-link:is(:hover, :focus-visible) :is(.robot-eyes, .cat-mouth-default) { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+    .career-companion-link:is(:hover, :focus-visible) .robot-wave {
+        animation: career-cat-wave .65s ease-in-out 3;
+    }
+    .career-companion-link:is(:hover, :focus-visible) .robot-body { animation: none; }
+    @keyframes career-cat-wave {
+        0%, 100% { transform: rotate(0); }
+        35% { transform: rotate(-23deg); }
+        70% { transform: rotate(8deg); }
+    }
+}

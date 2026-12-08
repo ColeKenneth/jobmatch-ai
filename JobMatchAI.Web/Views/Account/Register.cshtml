@@ -1,0 +1,63 @@
+@model RegisterForm
+@using JobMatchAI.Domain
+@{
+    var codeRequested = !string.IsNullOrWhiteSpace(Model.VerificationId);
+}
+<section class="jm-future-registration @(codeRequested ? "jm-registration-details" : "jm-registration-email")" data-jm-register>
+    <aside class="jm-future-hero">
+        <div class="jm-hero-sticky">
+            <img class="jm-campus-photo" src="/images/jobmatch/current/campus.jpg" alt="World Citi Colleges Quezon City campus">
+            <div class="jm-hero-shade"></div>
+            <div class="jm-hero-heading"><strong>WCC JobMatch<span>AI</span></strong><p>Career opportunities for<br>the WCC community</p></div>
+            <div class="jm-hero-bottom">
+                <div class="jm-hero-benefits">
+                    <span>@await Html.PartialAsync("_Icon", "briefcase") Discover opportunities</span>
+                    <span>@await Html.PartialAsync("_Icon", "chart") Build your career path</span>
+                    <span>@await Html.PartialAsync("_Icon", "team") Connect with industry partners</span>
+                </div>
+                <div class="jm-hero-jay" data-registration-mood="happy"><p data-jm-jay-text>Hi! I'm Jay-Jay, your career buddy at WCC!</p>@await Html.PartialAsync("_Robot")</div>
+            </div>
+        </div>
+    </aside>
+    <div class="jm-future-form">
+        <ol class="jm-stepper" aria-label="Registration progress"><li data-step="1" class="@(codeRequested ? "done" : "active")"><b>1</b> Account details</li><li data-step="2" class="@(codeRequested ? "active" : "")"><b>2</b> Verify account</li><li data-step="3"><b>3</b> Complete</li></ol>
+        <h1>Create your account</h1><p class="jm-register-intro">Choose your account type, provide your information, and verify your email at the final step.</p>
+        <div asp-validation-summary="All" class="csharp-alert" role="alert"></div>
+        <form method="post" action="/register" class="jm-new-register-form" data-code-url="/registration/code">
+            @Html.AntiForgeryToken()
+            <fieldset class="jm-register-section"><legend>Account type</legend>
+                <div class="jm-role-choices">
+                @foreach (var choice in new[] { (Value: 1, Name: "Student", Icon: "graduation", Description: "Currently enrolled at WCC"), (Value: 2, Name: "Alumni", Icon: "certificate", Description: "A WCC graduate"), (Value: 3, Name: "Employer", Icon: "briefcase", Description: "Company or hiring partner") })
+                {
+                    <label class="jm-role-choice jm-choice-@choice.Value"><input type="radio" name="Role" value="@choice.Value" checked="@((int)Model.Role == choice.Value)" required><span class="jm-choice-body">@await Html.PartialAsync("_Icon", choice.Icon)<span><strong>@choice.Name</strong><small>@choice.Description</small></span></span></label>
+                }
+                </div>
+            </fieldset>
+            <fieldset class="jm-register-section"><legend>Personal information</legend><div class="jm-fields-three">
+                <label>First name <input asp-for="FirstName" required maxlength="100" autocomplete="given-name"></label>
+                <label>Middle name (optional)<input asp-for="MiddleName" maxlength="100" autocomplete="additional-name"></label>
+                <label>Last name <input asp-for="LastName" required maxlength="100" autocomplete="family-name"></label>
+            </div></fieldset>
+            <div class="jm-role-details" data-role-details="1"><strong>Student career details</strong><label>Course / Program (optional)<select asp-for="Program"><option value="">Choose your program later</option>@foreach(var program in AcademicPrograms.All){<option value="@program.Code">@program.Name (@program.Code)</option>}</select></label><small>School records are verified separately by authorized staff.</small></div>
+            <div class="jm-role-details" data-role-details="2" hidden><strong>Alumni career details</strong><p>Set up your graduate program and career information after registration.</p></div>
+            <div class="jm-role-details" data-role-details="3" hidden><strong>Employer details</strong><p>Complete your company profile and employer verification after registration.</p></div>
+            <fieldset class="jm-register-section"><legend>Account contact &amp; security</legend>
+                <label>Email address<input asp-for="Email" type="email" required maxlength="255" autocomplete="email"></label>
+                <div class="jm-fields-two"><label>Password <span class="jm-password-wrap"><input asp-for="Password" type="password" minlength="8" maxlength="100" required autocomplete="new-password"><button type="button" data-show-password aria-label="Show password">@await Html.PartialAsync("_Icon", "eye")</button></span></label><label>Confirm password<input asp-for="ConfirmPassword" type="password" minlength="8" maxlength="100" required autocomplete="new-password"></label></div>
+                <div class="jm-password-meter" aria-hidden="true"><span></span></div><small data-password-hint>Use at least eight characters.</small>
+                <label class="jm-consent"><input name="PrivacyAccepted" type="checkbox" value="true" checked="@Model.PrivacyAccepted" required> <span>I agree to the <a href="/privacy">Privacy Notice</a>.</span></label>
+            </fieldset>
+            <div class="jm-final-code"><strong>@await Html.PartialAsync("_Icon", "certificate") Verify your email</strong><p>Send a six-digit code to your email after completing your details. Codes expire in 10 minutes.</p>
+                <input asp-for="VerificationId" type="hidden">
+                <div data-code-status role="status" aria-live="polite">@(codeRequested ? "Enter the latest code sent to your email." : "")</div>
+                <small>Already have an account? <a href="/login">Sign in</a> or <a href="/forgot-password">reset your password</a>.</small>
+                <label class="jm-code-label" data-code-entry hidden="@(!codeRequested)">Email verification code<input asp-for="VerificationCode" class="jm-six-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="@(codeRequested ? "one-time-code" : "off")" disabled="@(!codeRequested)" required></label>
+                <button type="button" class="button outline" data-send-code>@(codeRequested ? "Resend code" : "Send verification code")</button>
+                <small data-code-timer></small><noscript>Enable JavaScript to request your email verification code.</noscript>
+                <p class="jm-security-note">Never share your code. A successful resend invalidates previous codes.</p>
+            </div>
+            <div class="jm-register-actions"><a href="/login">Back to Login</a><button type="submit" class="button" data-create-account disabled="@(!codeRequested)">Create account →</button></div>
+        </form>
+        <a class="jm-register-help" href="/getting-started#register-guide">Registration guide</a>
+    </div>
+</section>

@@ -1,0 +1,71 @@
+@model JobMatchAI.Web.Controllers.SampleDataStatus?
+<link rel="stylesheet" href="/css/jobmatch-sample-57.css" asp-append-version="true" />
+<div class="sd57">
+    <header class="sd57-hero">
+        <div class="sd57-copy">
+            <p class="sd57-kicker">WCC · Placement Office</p>
+            <h1>Sample data management</h1>
+            <p>Create a practice-ready workspace with fictional companies, vacancies, students, alumni and recruitment activity.</p>
+            <span class="sd57-tag">Demonstration and training only</span>
+        </div>
+        <div class="sd57-art" aria-hidden="true">
+            <div class="sd57-robot"><partial name="_CareerGuideMascot" model='"workspace"' /></div>
+            <div><strong>Hi, I’m Jay-Jay!</strong><p>Let’s keep practice and real recruitment separate.</p></div>
+        </div>
+    </header>
+    <section class="sd57-note" aria-labelledby="sd57-practice">
+        <div class="sd57-icon" aria-hidden="true">◇</div>
+        <div>
+            <h2 id="sd57-practice">Manage your practice workspace</h2>
+            <p>Sample records use the same job search, feed and application workflows. In the automatic demo workspace, the launcher seeds only on first setup. Removed examples stay removed on restart.</p>
+            <p><strong>Use an isolated defense database only.</strong> All sample approvals are simulated. Use the normal launcher for real recruitment and personal information.</p>
+            <nav class="sd57-actions" aria-label="Practice workspace shortcuts"><a class="button" href="/jobs">View jobs</a><a class="button outline" href="/feed">View feed</a><a class="button outline" href="/staff/skills">Manage skills</a></nav>
+        </div>
+    </section>
+    @if (Model != null)
+    {
+        <section class="sd57-stats" aria-label="Current sample record counts">
+            <div><span>Sample accounts</span><strong>@Model.Accounts</strong></div>
+            <div><span>Companies</span><strong>@Model.Companies</strong></div>
+            <div><span>Vacancies</span><strong>@Model.Vacancies</strong></div>
+            <div><span>Feed posts</span><strong>@Model.Posts</strong></div>
+            <div><span>Applications</span><strong>@Model.Applications</strong></div>
+        </section>
+        <div class="sd57-grid">
+            <section class="sd57-card sd57-add">
+                <div class="sd57-card-head"><div class="sd57-icon" aria-hidden="true">+</div><div><p class="sd57-label">Practice setup</p><h2>Add sample data</h2></div></div>
+                <p>Adds 7 fictional companies, 150 vacancies with matching criteria, 7 graduating students, 3 alumni, applications at every hiring stage, inbox conversations, placements and feed posts with comments. Registrar rows are for simulated verification only.</p>
+                <ul><li>Sample account email domain: <strong>@@sample.wcc-jobmatch.test</strong>.</li><li>Registrar IDs use the reserved <strong>SD</strong> range, for example 22-SD10001.</li><li>Shared sample password is stored on the server in <strong>Data/SAMPLE-ACCOUNTS.txt</strong>.</li><li>Skills added to the catalog remain after removal.</li></ul>
+                @if (!Model.Present)
+                {
+                    <form method="post" action="/staff/sample-data">@Html.AntiForgeryToken()<button class="button sd57-primary" type="submit">+ Add sample data</button></form>
+                }
+                else
+                {
+                    <p class="sd57-state">Sample data is already present. Remove it before restoring a fresh set.</p>
+                }
+            </section>
+            <section class="sd57-card sd57-remove">
+                <div class="sd57-card-head"><div class="sd57-icon" aria-hidden="true">−</div><div><p class="sd57-label">Workspace cleanup</p><h2>Remove sample data</h2></div></div>
+                <p>Deletes sample accounts and attached companies, vacancies, applications, messages, placements, feed posts and registrar rows.</p>
+                <p>Real accounts are retained, but their likes, comments, follows and applications on sample content are also removed.</p>
+                <p class="sd57-warning"><strong>Back up first.</strong> This action cannot be undone.</p>
+                @if (Model.Present)
+                {
+                    <form method="post" action="/staff/sample-data/remove">@Html.AntiForgeryToken()
+                        <label class="sd57-confirm"><input type="checkbox" name="confirm" value="true" required /> <span>I understand the sample data will be permanently removed.</span></label>
+                        <button class="button danger sd57-delete" type="submit">Remove sample data</button>
+                    </form>
+                }
+                else
+                {
+                    <p class="sd57-state">No sample data to remove.</p>
+                }
+            </section>
+        </div>
+    }
+    else
+    {
+        <section class="sd57-card" role="status"><h2>Sample data status unavailable</h2><p>Refresh this page after checking the server connection. Data actions are unavailable until the status is loaded.</p><a class="button outline" href="/staff/sample-data">Refresh status</a></section>
+    }
+</div>

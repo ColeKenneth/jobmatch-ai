@@ -1,0 +1,608 @@
+/* Shared guides and accessible, optional dashboard welcome. */
+[data-start-tour][hidden] {
+    display: none !important;
+}
+.welcome-tour .button {
+    border-radius: 12px;
+    padding: 12px 18px;
+    border-color: #d6e2f0;
+}
+.welcome-tour .button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+.welcome-tour button:focus-visible,
+.welcome-tour a:focus-visible {
+    outline: 3px solid #90b5e5;
+    outline-offset: 3px;
+}
+.guide-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 180px;
+    gap: 40px;
+    align-items: center;
+    padding: 42px 0;
+}
+.guide-hero h1 {
+    max-width: 800px;
+    font-size: clamp(30px, 4vw, 50px);
+    line-height: 1.14;
+    letter-spacing: -1.4px;
+    margin: 12px 0 18px;
+    color: #093563;
+}
+.guide-hero p {
+    max-width: 700px;
+    color: #637995;
+    line-height: 1.8;
+}
+.guide-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 22px 0 10px;
+}
+.guide-mascot {
+    text-align: center;
+}
+.guide-mascot .jobmatch-robot {
+    width: 130px;
+    margin: auto;
+}
+.guide-mascot p {
+    font-size: 12px;
+    font-weight: 600;
+}
+.guide-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+.guide-tabs a {
+    padding: 10px 16px;
+    border: 1px solid #dbe6f2;
+    border-radius: 24px;
+    background: #fff;
+    font-size: 13px;
+    text-decoration: none;
+}
+.guide-section {
+    margin-bottom: 24px;
+    padding: clamp(20px, 3vw, 36px);
+    scroll-margin-top: 115px;
+}
+.guide-section h2,
+.guide-help h2 {
+    margin: 8px 0 16px;
+    font-size: clamp(22px, 3vw, 28px);
+    color: #123b68;
+}
+.guide-section h3 {
+    color: #24466c;
+    font-size: 16px;
+    margin: 0 0 8px;
+}
+.guide-section p,
+.guide-help p {
+    line-height: 1.8;
+    color: #637995;
+    margin: 0 0 14px;
+}
+.guide-steps {
+    padding: 0;
+    list-style: none;
+    counter-reset: guide;
+    margin: 28px 0;
+}
+.guide-steps li {
+    counter-increment: guide;
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 20px;
+    padding: 0 0 24px;
+}
+.guide-steps li:last-child {
+    padding-bottom: 0;
+}
+.guide-steps li::before {
+    content: counter(guide, decimal-leading-zero);
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: #edf4fd;
+    color: #315e91;
+    font-size: 13px;
+    font-weight: 700;
+}
+.guide-help {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    padding: 28px;
+    margin-bottom: 24px;
+}
+.guide-help > .jm-icon {
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    color: #587eac;
+}
+.guide-help > div {
+    flex: 1;
+    min-width: 0;
+}
+.guide-help h2 {
+    font-size: 22px;
+}
+.guide-question-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 24px;
+}
+.guide-question-grid .card {
+    padding: 24px;
+}
+.guide-question-grid .jm-icon {
+    width: 28px;
+    height: 28px;
+    margin-bottom: 16px;
+    color: #587eac;
+}
+.guide-question-grid a {
+    font-size: 13px;
+}
+.guide-caption {
+    font-size: 11px;
+    color: #7d8fa5;
+    line-height: 1.7;
+}
+.guide-section summary {
+    cursor: pointer;
+    color: #24466c;
+    font-weight: 700;
+}
+.guide-section[open] summary {
+    margin-bottom: 24px;
+}
+.welcome-tour {
+    width: min(520px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    padding: 28px;
+    border: 1px solid #dce6f2;
+    border-radius: 22px;
+    color: #24466c;
+    background: #fff;
+    box-shadow: 0 25px 100px #183b6b33;
+}
+.welcome-tour:not([open]) {
+    display: none;
+}
+.welcome-tour::backdrop {
+    background: #0f294d66;
+}
+.tour-topline,
+.tour-actions,
+.tour-actions > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+.tour-topline .eyebrow {
+    font-size: 10px;
+}
+.tour-close {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #e0e8f2;
+    border-radius: 50%;
+    background: #f8fafd;
+    color: #466487;
+    cursor: pointer;
+    font-size: 24px;
+}
+.tour-character .jobmatch-robot {
+    width: 80px;
+    margin: 10px auto;
+}
+.tour-progress {
+    color: #7187a2;
+    font-size: 12px;
+}
+.welcome-tour h2 {
+    margin: 12px 0;
+    font-size: 26px;
+    line-height: 1.25;
+}
+.welcome-tour h2:focus {
+    outline: none;
+}
+.welcome-tour #tour-description {
+    line-height: 1.8;
+    color: #637995;
+}
+.tour-step-link {
+    display: inline-block;
+    margin: 10px 0 26px;
+    font-size: 13px;
+}
+.tour-actions {
+    padding-top: 20px;
+    border-top: 1px solid #e8eef5;
+    flex-wrap: wrap;
+}
+.tour-actions button {
+    min-height: 44px;
+}
+.welcome-tour .guide-caption {
+    margin: 18px 0 0;
+}
+.menu-cat {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+}
+.menu-cat .jobmatch-robot {
+    width: 36px;
+}
+.compact-menu nav > a > span > small {
+    display: block;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #7187a2;
+    margin-top: 3px;
+}
+.assistant-companion {
+    flex-wrap: wrap;
+    width: max-content;
+    max-width: min(360px, calc(100vw - 24px));
+}
+.companion-guide-link {
+    width: 100%;
+    text-align: right;
+    pointer-events: auto;
+    font-size: 10px;
+    padding-right: 8px;
+    color: #446587;
+    text-decoration: none;
+}
+.assistant-companion.is-editing {
+    display: none;
+}
+@media (max-width: 640px) {
+    .guide-hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        padding: 26px 0;
+    }
+    .guide-mascot {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-align: left;
+    }
+    .guide-mascot .jobmatch-robot {
+        width: 64px;
+        margin: 0;
+        flex-shrink: 0;
+    }
+    .guide-question-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .guide-help {
+        flex-wrap: wrap;
+        padding: 22px;
+    }
+    .guide-help .button {
+        width: 100%;
+    }
+    .guide-steps li {
+        gap: 12px;
+    }
+    .welcome-tour {
+        padding: 22px;
+    }
+    .assistant-companion {
+        width: 90px;
+    }
+    .assistant-companion .companion-character {
+        width: 82px;
+        flex-basis: 82px;
+    }
+    .assistant-companion .cat-walkway {
+        width: 82px;
+        height: 68px;
+    }
+    .assistant-companion .cat-traveler,
+    .assistant-companion .jobmatch-robot {
+        width: 55px;
+    }
+    .assistant-companion .companion-bubble {
+        position: absolute;
+        right: 88px;
+        bottom: 44px;
+        width: 165px;
+    }
+    .companion-guide-link {
+        font-size: 9px;
+        text-align: center;
+        padding: 0;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .guide-mascot *,
+    .tour-character * {
+        animation: none !important;
+    }
+}
+
+/* A deliberate, on-demand introduction before the practical guides. */
+.guide-overview {
+    display: grid;
+    grid-template-columns: minmax(240px, 0.85fr) minmax(0, 1.65fr);
+    gap: clamp(24px, 4vw, 48px);
+    align-items: center;
+    padding: clamp(20px, 3vw, 36px);
+    margin: 0 0 32px;
+    border: 1px solid #dbe6f2;
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: 0 16px 44px #163b6810;
+    scroll-margin-top: 110px;
+}
+.guide-overview-copy h2 {
+    margin: 12px 0 16px;
+    color: #103b68;
+    font-size: clamp(24px, 2.5vw, 34px);
+    line-height: 1.2;
+    letter-spacing: -0.8px;
+}
+.guide-overview-copy > p:not(.eyebrow) {
+    color: #566d88;
+    font-size: 16px;
+    line-height: 1.75;
+}
+.guide-overview-media {
+    margin: 0;
+    min-width: 0;
+}
+.guide-overview-media video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    border-radius: 16px;
+    background: #0c233e;
+    box-shadow: 0 8px 24px #173d6b14;
+}
+.guide-overview-media figcaption {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #60758e;
+    line-height: 1.65;
+}
+.guide-overview :focus-visible {
+    outline: 3px solid #6399d8;
+    outline-offset: 4px;
+}
+@media (max-width: 820px) {
+    .guide-overview {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+    }
+    .guide-overview-copy h2 {
+        max-width: 24ch;
+    }
+}
+@media (max-width: 480px) {
+    .guide-overview {
+        border-radius: 18px;
+        padding: 18px;
+    }
+    .guide-overview-media video {
+        border-radius: 12px;
+    }
+}
+
+/* A restrained editorial card: useful next steps beside an on-demand film. */
+.guide-overview {
+    position: relative;
+    overflow: hidden;
+}
+.guide-overview::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: linear-gradient(#d4ae53, #e8d4a2 45%, #dce8f5);
+}
+.guide-overview .guide-overview-copy > .eyebrow {
+    font-size: 12px;
+    letter-spacing: 1.4px;
+    color: #40638a;
+}
+.guide-overview-highlights {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0;
+    display: grid;
+    gap: 13px;
+}
+.guide-overview-highlights li {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: #365575;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.guide-highlight-icon {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    display: grid;
+    place-items: center;
+    background: #edf4fc;
+    border: 1px solid #e1eaf5;
+    border-radius: 10px;
+    color: #4776a7;
+}
+.guide-highlight-icon .jm-icon {
+    width: 18px;
+    height: 18px;
+}
+.guide-overview-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+}
+.guide-overview-actions .button {
+    min-height: 44px;
+    border-radius: 12px;
+    padding: 12px 17px;
+    font-size: 14px;
+}
+.guide-overview .guide-overview-copy > .guide-overview-footnote {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #71839a;
+    margin: 14px 0 0;
+}
+.guide-video-frame {
+    border: 1px solid #dbe5ef;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 14px 34px #173d6b14;
+}
+.guide-video-topline {
+    display: flex;
+    align-items: center;
+    padding: 13px 17px;
+    background: #12365e;
+    color: #fff;
+    font-size: 11px;
+    letter-spacing: 1.1px;
+    font-weight: 600;
+}
+.guide-video-divider {
+    margin: 0 8px;
+    color: #d9b862;
+}
+.guide-video-screen {
+    position: relative;
+    background: #0c233e;
+}
+.guide-overview-media .guide-video-screen video {
+    border-radius: 0;
+    box-shadow: none;
+}
+.guide-video-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    width: 68px;
+    height: 68px;
+    border: 1px solid #ffffffcf;
+    border-radius: 50%;
+    background: #fffffff2;
+    color: #153f70;
+    cursor: pointer;
+    box-shadow: 0 8px 28px #0c233e3d;
+    transition:
+        background 0.18s ease,
+        box-shadow 0.18s ease;
+}
+.guide-video-play svg {
+    width: 30px;
+    height: 30px;
+    margin-left: 3px;
+}
+.guide-video-play:hover {
+    background: #fff;
+    box-shadow: 0 8px 30px #0c233e66;
+}
+.guide-video-play:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+.guide-video-play[hidden],
+.guide-video-error[hidden],
+.guide-video-finish[hidden] {
+    display: none !important;
+}
+.guide-video-bottomline {
+    padding: 11px 17px;
+    color: #58718d;
+    font-size: 12px;
+    background: #f8fafd;
+}
+.guide-video-error {
+    color: #8d483d;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 12px 0 0;
+}
+.guide-video-finish {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #edf4fc;
+    border: 1px solid #dce8f5;
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 16px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #365575;
+}
+.guide-video-finish strong {
+    display: block;
+    color: #24486e;
+}
+.guide-video-finish a {
+    font-weight: 600;
+    color: #214f83;
+    text-underline-offset: 4px;
+}
+@media (max-width: 480px) {
+    .guide-overview-actions .button {
+        flex: 1 1 auto;
+        text-align: center;
+    }
+    .guide-video-play {
+        width: 54px;
+        height: 54px;
+    }
+    .guide-video-topline {
+        font-size: 10px;
+        letter-spacing: 0.7px;
+        padding: 12px;
+    }
+    .guide-video-bottomline {
+        padding: 10px 12px;
+    }
+    .guide-video-frame {
+        border-radius: 13px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .guide-video-play {
+        transition: none;
+    }
+}

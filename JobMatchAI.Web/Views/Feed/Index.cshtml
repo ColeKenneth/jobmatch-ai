@@ -1,0 +1,129 @@
+@model FeedPageModel
+@{
+    var employer = User.IsInRole("Employer");
+    var draft = TempData["PostDraft"] as string;
+    var tab = (string filter) => Model.EmployerFilter == null && Model.Filter == filter ? "page" : null;
+}
+<div class="feed18">
+<header class="feed18-hero jm54-banner"><div class="jm54-copy"><div class="feed18-copy">
+        <p class="eyebrow">WCC COMMUNITY</p>
+        @if (Model.EmployerFilterName != null) { <h1>@Model.EmployerFilterName</h1> }
+        else { <h1>WCC Community <span>Feed</span></h1> }
+        <p>@(Model.EmployerFilterName != null ? "Updates from this company." : "Discover hiring updates, career tips, campus announcements and Placement Office guidance.")</p>
+    </div></div><div class="jm54-art" aria-hidden="true"><div class="jm54-robot"><partial name="_CareerGuideMascot" model='"workspace"' /></div><div class="jm54-greeting"><strong>Hi, I’m Jay-Jay!</strong><p>I’m here to help you take your next step.</p></div></div></header>
+@if (Model.Error != null) { <p class="csharp-alert" role="alert">@Model.Error</p> }
+
+<div class="feed-layout">
+    <div class="feed-main">
+        @if (Model.CanPost)
+        {
+            @if (!employer)
+            {
+                <details class="card feed18-staff-templates"><summary>Placement Office · ready-to-review post templates</summary>
+                    <p>Copy and review a template in the announcement form below. Publish only information approved for your institution.</p>
+                    <p><strong>Resume preparation:</strong> Before applying, review your resume for accuracy, confirm your skills and tailor it to the vacancy. Visit Getting Started for guidance.</p>
+                    <p><strong>OJT preparation:</strong> Check your program's internship requirements with the school before accepting an offer. Use Find jobs to explore opportunities and verify the employer.</p>
+                    <p><strong>Recruitment safety:</strong> Never share passwords or pay recruitment fees in response to unverified job messages. Report suspicious posts to the Placement Office.</p>
+                </details>
+            }
+            <form method="post" action="/feed" class="card composer">@Html.AntiForgeryToken()
+                <label for="post-body" class="composer-label">@(employer ? "Share a hiring update" : "Post an announcement")</label>
+                <textarea id="post-body" name="body" rows="3" maxlength="3000" required placeholder="@(employer ? "We're hiring… / Meet us at the job fair… / Internship slots open for…" : "Job fair, OJT reminders, workshops…")">@draft</textarea>
+                <details class="jm-draft-preview"><summary>Preview your post</summary><article class="jm-feed-example"><span class="jm-role-badge">Draft · not published</span><h3>@(employer ? "Hiring update" : "Placement Office announcement")</h3><p class="preserve-lines" data-jm-post-preview>Write your announcement above to see how it will look.</p><p class="post-sub" data-jm-job-preview hidden></p></article></details><div class="composer-foot">
+                    @if (employer && Model.MyJobs.Count > 0)
+                    {
+                        <label class="composer-attach">Attach a vacancy
+                            <select name="jobId"><option value="">None</option>@foreach (var item in Model.MyJobs) { <option value="@item.Job.Id">@item.Job.Title</option> }</select>
+                        </label>
+                    }
+                    <p class="post-sub">Posts appear right away. Keep fees, passwords and personal details out of posts.</p>
+                    <button class="button">Post</button>
+                </div>
+            </form>
+        }
+        else if (Model.PostBlockedReason != null)
+        {
+            <p class="csharp-alert" role="status">@Model.PostBlockedReason</p>
+        }
+
+        <nav class="feed-tabs" aria-label="Feed filter">
+            <a href="/feed" aria-current="@tab("all")">All posts</a>
+            <a href="/feed?filter=following" aria-current="@tab("following")">Following</a>
+            <a href="/feed#career-resources">Career resources</a>
+            @if (Model.EmployerFilterName != null) { <a href="/feed?company=@Model.EmployerFilter" aria-current="page">@Model.EmployerFilterName</a> }
+        </nav>
+
+        @if (Model.Posts.Count == 0 && Model.Error == null)
+        {
+            <div class="card feed18-notice">
+                <strong>@(Model.Filter == "following" ? "No updates from followed companies yet" : "No published community updates yet")</strong>
+                <p>@(Model.Filter == "following" ? "Follow verified companies to receive their updates." : Model.EmployerFilter != null ? "This company has not published any visible updates yet." : "Official announcements and employer posts will appear here. Explore the career resources below in the meantime.")</p>
+                @if (Model.Filter == "following") { <a href="/feed">See all posts →</a> }
+            </div>
+        }
+        @foreach (var post in Model.Posts)
+        {
+            <partial name="_Post" model="post" />
+        }
+        @if (Model.NextBefore is { } next)
+        {
+            <a class="button outline feed-more" href="/feed?@(Model.Filter == "following" ? "filter=following&" : "")@(Model.EmployerFilter is { } c ? $"company={c}&" : "")before=@Uri.EscapeDataString(next.ToString("O"))">Show older posts</a>
+        }
+        @if (Model.Filter == "all" && Model.EmployerFilter == null)
+        {
+            <section id="career-resources" class="feed18-resources" aria-label="Career resources">
+                <div class="feed18-section-heading"><h2>Career resources</h2><p>Practical guidance for every WCC program.</p></div>
+                <partial name="_CareerResources" />
+            </section>
+        }
+    </div>
+
+    <aside class="feed-rail" aria-label="Suggestions">
+        @if (Model.Jobs.Count > 0)
+        {
+            <section class="card guide-section">
+                <h2>@(Model.MatchScores is { Count: > 0 } ? "Jobs for you" : "Latest jobs")</h2>
+                <ul class="rail-list">
+                    @foreach (var item in Model.Jobs)
+                    {
+                        <li>
+                            <a href="/jobs/@item.Job.Id"><strong>@item.Job.Title</strong></a>
+                            <span>@item.CompanyName · @item.Job.Location</span>
+                            @if (Model.MatchScores != null && Model.MatchScores.TryGetValue(item.Job.Id, out var score))
+                            {
+                                var band = MatchBands.Of(score);
+                                <span class="match-score-badge @band.Css">@score.ToString("0", System.Globalization.CultureInfo.InvariantCulture)% match</span>
+                            }
+                        </li>
+                    }
+                </ul>
+                <a href="@(Model.MatchScores is { Count: > 0 } ? "/portal/recommendations" : "/jobs")">@(Model.MatchScores is { Count: > 0 } ? "See all job matches →" : "See all jobs →")</a>
+            </section>
+        }
+        <section class="card guide-section">
+            <h2>Companies to follow</h2><p>Discover verified employers and follow their recruitment updates.</p>
+            @if (Model.Companies.Count == 0) { <p>Verified companies will appear here.</p> }
+            <ul class="rail-list">
+                @foreach (var company in Model.Companies.Take(6))
+                {
+                    <li class="rail-company">
+                        <span class="job-logo" aria-hidden="true">@Labels.Initials(company.CompanyName)</span>
+                        <span><a href="/feed?company=@company.EmployerId"><strong>@company.CompanyName</strong></a><span>@company.Industry · @company.Posts @(company.Posts == 1 ? "post" : "posts")</span></span>
+                        <form method="post" action="/feed/follow/@company.EmployerId">@Html.AntiForgeryToken()<input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)">
+                            <button class="button outline" aria-pressed="@(company.Following ? "true" : "false")" aria-label="@(company.Following ? "Unfollow" : "Follow") @company.CompanyName">@(company.Following ? "Following" : "+ Follow")</button>
+                        </form>
+                    </li>
+                }
+            </ul>
+            <a class="feed18-link" href="/employers">Explore companies →</a>
+        </section>
+        <section class="card feed18-topics"><h2>Explore career topics</h2><div class="feed18-chips"><a href="/getting-started"># Resume tips</a><a href="/getting-started"># Interview prep</a><a href="/jobs"># OJT opportunities</a><a href="/skills"># In-demand skills</a><a href="/jobs"># Career growth</a></div></section>
+        <section class="card feed18-help"><div class="feed18-help-art"><partial name="_CareerGuideMascot" model='"feedhelp"' /></div><div><h2>Hi, I’m Jay-Jay!</h2><p>Need help finding opportunities or preparing for interviews?</p><a class="feed18-gold" href="/portal/assistant">Ask Jay-Jay →</a></div></section>
+        @if (User.IsInRole("Admin") || User.IsInRole("PlacementOfficer"))
+        {
+            <section class="card guide-section"><h2>Moderation</h2><p>Review posts and comments people have reported.</p><a class="button outline" href="/staff/feed">Open reports</a></section>
+        }
+    </aside>
+</div>
+
+</div>
