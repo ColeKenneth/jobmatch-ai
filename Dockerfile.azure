@@ -1,14 +1,12 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 COPY . .
-RUN dotnet publish JobMatchAI/JobMatchAI.csproj -c Release -o /publish/api --no-self-contained && dotnet publish JobMatchAI.Web/JobMatchAI.Web.csproj -c Release -o /publish/web --no-self-contained
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS api
-WORKDIR /app
-COPY --from=build /publish/api/ .
-USER $APP_UID
-ENTRYPOINT ["dotnet","JobMatchAI.dll"]
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS web
+RUN dotnet publish JobMatchAI.Web/JobMatchAI.Web.csproj -c Release -o /publish/web --no-self-contained
+
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
 WORKDIR /app
 COPY --from=build /publish/web/ .
+EXPOSE 8080
+ENV ASPNETCORE_URLS=http://+:8080
 USER $APP_UID
-ENTRYPOINT ["dotnet","JobMatchAI.Web.dll"]
+ENTRYPOINT ["dotnet", "JobMatchAI.Web.dll"]
